@@ -340,73 +340,89 @@ a { color: inherit; }
 .person__parents .amp { margin: 2px 0; font-size: 1.6rem; line-height: 1; }
 
 
-/* ---------- intro + doors ---------- */
-.gate { display: none; }
-.js .gate { position: fixed; inset: 0; z-index: 35; display: block; overflow: hidden; perspective: 1800px; touch-action: none; overscroll-behavior: contain; cursor: pointer; }
+/* ---------- intro: glimpse → envelope → card ---------- */
+.stage { display: none; }
+.js .stage { position: fixed; inset: 0; z-index: 35; display: block; overflow: hidden; touch-action: none; cursor: pointer;
+  background: radial-gradient(ellipse at 50% 42%, #8a2424 0%, #5e1111 55%, #3b0909 100%); transition: background-color .6s; }
+.stage__dust { position: absolute; inset: -10%; opacity: .55; pointer-events: none;
+  background-image:
+    radial-gradient(circle, #ffe9a8 0 1px, transparent 1.6px),
+    radial-gradient(circle, #d9b36a 0 1.2px, transparent 2px),
+    radial-gradient(circle, #fff6d8 0 .8px, transparent 1.4px);
+  background-size: 140px 160px, 210px 190px, 90px 110px; background-position: 0 0, 60px 80px, 30px 20px;
+  animation: dust 14s linear infinite, twinkle 3s ease-in-out infinite alternate; }
+@keyframes dust { to { transform: translateY(-8%); } }
+@keyframes twinkle { from { opacity: .35; } to { opacity: .7; } }
+.stage::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 50%, transparent 55%, #00000059 100%); }
 
-/* doors: paper panels with gold frames, arched inner panels and handles */
-.gate__door {
-  position: absolute; top: 0; bottom: 0; width: 50.2%;
-  background:
-    radial-gradient(circle at var(--hx) 84%, #fff3c4 0 4px, #c99327 5px 9px, #8d5c15 10px 11px, transparent 12px),
-    url('/art/texture-720.webp') center / cover, var(--paper);
-  backface-visibility: hidden; will-change: transform;
-  transition: transform 1.9s cubic-bezier(.62, 0, .18, 1), filter 1.9s ease;
-}
-.gate__door::before, .gate__door::after { content: ''; position: absolute; pointer-events: none; opacity: 0; transition: opacity .6s ease; }
-.gate__door::before { inset: 14px; border: 1px solid #b98a2f99; box-shadow: inset 0 0 0 4px #fdf8ea99, inset 0 0 0 5px #b98a2f55; }
-.gate__door::after { inset: 13% 15% 10%; border: 1px solid #b98a2f80; border-radius: 999px 999px 10px 10px / 34% 34% 10px 10px; box-shadow: inset 0 0 0 6px #fdf8ea66, inset 0 0 0 7px #b98a2f40, inset 0 0 60px #e8d5ac66; }
-.gate__door--l { left: 0; --hx: 92%; transform-origin: left center; }
-.gate__door--r { right: 0; --hx: 8%; transform-origin: right center; }
-.gate__handle { display: none; }
-.gate__seam { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; opacity: 0;
-  background: linear-gradient(transparent, #fff1c2 20%, #ffd98a 50%, #fff1c2 80%, transparent); box-shadow: 0 0 18px 4px #ffd98acc; }
-.gate__light { position: absolute; inset: 0; opacity: 0; background: radial-gradient(ellipse at 50% 55%, #fffaf0 0%, #ffe7a8cc 30%, #ffd98a44 60%, transparent 80%); transition: opacity 1.2s ease .2s; }
-.gate__toran { z-index: 3; }
-.gate__toran .toran__drop { animation: drop 1.2s var(--ease) both; }
-
-/* intro text */
-.intro { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: calc(var(--garland-w) * .2) 24px 0; text-align: center; transition: opacity .5s ease, transform .7s ease; }
+/* glimpse text (gold foil on velvet) */
+.intro { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 24px; text-align: center; }
 .intro > * { opacity: 0; }
-.intro__hash { font-family: var(--f-script); font-size: 3rem; line-height: 1.1; color: var(--gold-700); }
-.intro__hash b, .intro__name b { font-weight: 400; color: var(--maroon-700); }
-.intro__of { margin-top: 18px; font-family: var(--f-num); font-size: 11.5px; letter-spacing: .4em; text-transform: uppercase; color: var(--gold-700); }
-.intro__name { margin-top: 6px; font-family: var(--f-script); font-size: clamp(3rem, 15vw, 4.4rem); line-height: 1.1; white-space: nowrap; }
-.intro__name span { display: inline-block; color: var(--gold-700); clip-path: inset(-20% 100% -20% 0); }
-.intro__amp { font-family: var(--f-script); font-size: 2.2rem; line-height: 1; color: var(--gold-500); }
-.intro__date { margin-top: 18px; font-family: var(--f-num); font-size: 13px; letter-spacing: .38em; color: var(--maroon-700); }
+.foil, .intro__hash, .intro__name b {
+  background: linear-gradient(100deg, #a8741f 10%, #f7dc8f 30%, #fff6d8 40%, #d9b36a 52%, #9a6b1f 70%, #f1cf7a 90%);
+  background-size: 260% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: foil 3.2s linear infinite; }
+@keyframes foil { from { background-position: 100% 0; } to { background-position: -160% 0; } }
+.intro__hash { font-family: var(--f-script); font-size: 3.1rem; line-height: 1.2; padding: 0 .15em; }
+.intro__of { margin-top: 16px; font-family: var(--f-num); font-size: 11.5px; letter-spacing: .42em; text-transform: uppercase; color: #e8cf98; }
+.intro__name { margin-top: 4px; font-family: var(--f-script); font-size: clamp(3rem, 15vw, 4.6rem); line-height: 1.15; white-space: nowrap; color: #f6e6c4; }
+.intro__name b { font-weight: 400; padding-left: .08em; }
+.intro__name span { display: inline-block; clip-path: inset(-20% 100% -20% 0); }
+.intro__amp { font-family: var(--f-script); font-size: 2.2rem; line-height: 1; color: #d9b36a; }
+.intro__date { margin-top: 16px; font-family: var(--f-num); font-size: 13px; letter-spacing: .4em; color: #e8cf98; }
 
-/* timeline (starts when .run is added; fonts are ready by then) */
-.run .intro__hash { animation: hash-in 1s var(--ease) .1s both, hash-settle .9s cubic-bezier(.65, 0, .25, 1) 1.35s both; }
-.run .intro__hash b:nth-child(1), .run .intro__hash b:nth-child(2) { animation: glint 1.2s ease 2.1s both; }
-.run .intro__of { animation: fade-up .7s var(--ease) 1.9s both; }
+.run .intro__hash { animation: hash-in 1.2s var(--ease) .1s both, hash-settle .9s cubic-bezier(.65, 0, .25, 1) 1.45s both, foil 3.2s linear infinite; }
+.run .intro__of { animation: fade-up .7s var(--ease) 1.95s both; }
 .run .intro__name--1 { animation: fade-up .6s var(--ease) 2.1s both; }
-.run .intro__name--1 span { animation: wipe .9s cubic-bezier(.5, 0, .2, 1) 2.45s both; }
-.run .intro__amp { animation: fade-up .5s var(--ease) 2.9s both; }
-.run .intro__name--2 { animation: fade-up .6s var(--ease) 3.05s both; }
-.run .intro__name--2 span { animation: wipe .8s cubic-bezier(.5, 0, .2, 1) 3.35s both; }
-.run .intro__date { animation: fade-up .6s var(--ease) 3.7s both; }
-.run .gate__door::before, .run .gate__door::after { opacity: 1; transition-delay: 3.9s; }
-.run .gate__seam { animation: seam 1s ease 4s both; }
-@keyframes hash-in { from { opacity: 0; filter: blur(8px); transform: translateY(var(--hash-off, 120px)) scale(2.4); letter-spacing: .2em; } to { opacity: 1; filter: none; transform: translateY(var(--hash-off, 120px)) scale(1.9); } }
+.run .intro__name--1 span { animation: wipe .85s cubic-bezier(.5, 0, .2, 1) 2.4s both; }
+.run .intro__amp { animation: fade-up .5s var(--ease) 2.75s both; }
+.run .intro__name--2 { animation: fade-up .6s var(--ease) 2.85s both; }
+.run .intro__name--2 span { animation: wipe .75s cubic-bezier(.5, 0, .2, 1) 3.1s both; }
+.run .intro__date { animation: fade-up .6s var(--ease) 3.3s both; }
+.run .intro { animation: intro-out .5s ease-in 3.75s forwards; }
+@keyframes hash-in { from { opacity: 0; filter: blur(10px); transform: translateY(var(--hash-off, 120px)) scale(2.5); } to { opacity: 1; filter: none; transform: translateY(var(--hash-off, 120px)) scale(1.9); } }
 @keyframes hash-settle { from { opacity: 1; transform: translateY(var(--hash-off, 120px)) scale(1.9); } to { opacity: 1; transform: none; } }
-@keyframes glint { 50% { color: #c99327; text-shadow: 0 0 14px #ffd98a; } }
 @keyframes fade-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @keyframes wipe { to { clip-path: inset(-20% 0 -20% 0); } }
-@keyframes seam { from { opacity: 0; transform: scaleY(0); } to { opacity: 1; transform: none; } }
+@keyframes intro-out { to { opacity: 0; transform: translateY(-24px) scale(.96); filter: blur(4px); } }
 
-/* opening */
-.gate.is-open { pointer-events: none; }
-.gate.is-open .intro { opacity: 0; transform: scale(1.06); transition-delay: 0s; }
-.gate.is-open .gate__seam { opacity: 0; transition: opacity .3s; animation: none; }
-.gate.is-open .gate__light { opacity: 1; }
-.gate.is-open .gate__door--l { transform: rotateY(-112deg); filter: brightness(.82); transition-delay: .35s; }
-.gate.is-open .gate__door--r { transform: rotateY(112deg); filter: brightness(.82); transition-delay: .35s; }
-.gate.is-open .gate__light { animation: light-out 1s ease 1.5s forwards; }
-.gate.is-open .gate__toran { animation: light-out .4s ease 2.1s forwards; }
-@keyframes light-out { to { opacity: 0; } }
+/* envelope: positioned without transforms/z-index on the wrapper, so the card can
+   sit between its back and the front pocket in one stacking context */
+.env { position: absolute; left: calc(50% - var(--env-w, 300px) / 2); top: calc(54% - var(--env-h, 300px) / 2); width: var(--env-w, 300px); height: var(--env-h, 300px); }
+.env > * { opacity: 0; }
+.run .env > * { animation: env-in .9s var(--ease) 4.15s both; }
+@keyframes env-in { from { opacity: 0; transform: translateY(90px); } to { opacity: 1; transform: none; } }
+.env__back, .env__pocket-wrap, .env__flap-wrap { position: absolute; inset: 0; }
+.env__back { z-index: 1; border-radius: 12px; background: linear-gradient(#4d0d0d, #3c0909); box-shadow: 0 40px 70px -24px #000000b3, inset 0 0 0 1px #d9b36a66; }
+.env__pocket-wrap { z-index: 3; filter: drop-shadow(0 -1.5px 0 #e7c77a) drop-shadow(0 12px 20px #0006); }
+.env__pocket { position: absolute; inset: 0; border-radius: 12px;
+  clip-path: polygon(0 0, 50% 50%, 100% 0, 100% 100%, 0 100%);
+  background:
+    linear-gradient(to top right, transparent calc(50% - .8px), #e7c77a99 50%, transparent calc(50% + .8px)) left bottom / 50% 56% no-repeat,
+    linear-gradient(to top left, transparent calc(50% - .8px), #e7c77a99 50%, transparent calc(50% + .8px)) right bottom / 50% 56% no-repeat,
+    repeating-linear-gradient(115deg, #ffffff07 0 2px, transparent 2px 7px),
+    linear-gradient(170deg, #8c2323, #6a1515 60%, #561010); }
+.env__flap-wrap { z-index: 4; transform-origin: 50% 0; filter: drop-shadow(0 1.5px 0 #e7c77a) drop-shadow(0 8px 10px #0005); }
+.env__flap { position: absolute; inset: 0; clip-path: polygon(0 0, 100% 0, 50% 54%); border-radius: 12px 12px 0 0;
+  background: repeating-linear-gradient(115deg, #ffffff08 0 2px, transparent 2px 7px), linear-gradient(#962a2a, #741a1a 70%); }
+.env__seal { position: absolute; z-index: 5; left: 50%; top: 54%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: radial-gradient(circle at 35% 30%, #b13636, #7b1e1e 55%, #4d0d0d);
+  box-shadow: 0 0 0 3px #5a1010, 0 0 0 4.5px #d9b36a, 0 0 0 7px #5a101088, 0 8px 18px #0008; }
+.env__seal span { font-family: var(--f-script); font-size: 1.6rem; line-height: 1; background: linear-gradient(100deg, #a8741f 10%, #f7dc8f 35%, #fff6d8 45%, #d9b36a 60%, #9a6b1f 85%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
-/* the page underneath holds still until the doors open */
+/* the card (full viewport size, scaled into the envelope by JS) */
+.unpack-card { position: absolute; left: 0; top: 0; z-index: 2; width: 100vw; height: 100svh; overflow: hidden; opacity: 0;
+  transform-origin: 0 0; border-radius: 18px; box-shadow: 0 0 0 1px #d9b36a, 0 30px 60px -20px #000000b3; will-change: transform; }
+.unpack-card__hero { min-height: 100svh; }
+.stage.is-growing { background-color: transparent; }
+.stage.is-growing .stage__dust, .stage.is-growing::after { opacity: 0; transition: opacity .8s; }
+.stage.is-done { opacity: 0; transition: opacity .4s ease; pointer-events: none; }
+
+/* when the card lands, the page's matching heading is already in place */
+.from-intro .hero .invocation, .from-intro .hero .benediction, .from-intro .hero .lift, .from-intro .hero .names { animation: none; }
+
+/* the page underneath holds still until the card has landed */
 html.gated, html.gated body { overflow: hidden; }
 .gated .hero .enter, .gated .hero .toran__drop { animation-play-state: paused; }
 .js .hero .toran__drop { animation: none; } /* the intro garland already dropped in */
@@ -416,11 +432,9 @@ html.gated, html.gated body { overflow: hidden; }
 .music-started .music { display: grid; }
 
 @media (prefers-reduced-motion: reduce) {
-  .gate__door { display: none; }
-  .js .gate { background: url('/art/texture-720.webp') center / cover, var(--paper); transition: opacity .5s; }
-  .run .intro > * { animation: none !important; opacity: 1; }
+  .run .intro > *, .run .intro { animation: none !important; opacity: 1; }
   .intro__name span { clip-path: none; }
-  .gate.is-open { opacity: 0; }
+  .env, .unpack-card { display: none; }
 }
 
 /* Same look in dark mode: every colour is explicit; restate the page canvas and
