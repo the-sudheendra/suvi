@@ -1,0 +1,54 @@
+---
+// Marigold toran: a wide, periodic centre band (sliced to any viewport width)
+// plus two long corner cascades that frame the heading on every screen size.
+const W = 2400;
+const STEP = 30;
+const ROPE = 26;
+// scallop profile in string lengths (multiples of the 19-unit flower pitch)
+const scallop = [16, 14, 12, 11, 11, 11, 12, 14].map((n) => n * 19 + 2);
+const strings = Array.from({ length: W / STEP }, (_, k) => ({
+  x: k * STEP,
+  len: scallop[(k + 4) % scallop.length],
+  fill: k % 2 ? 'url(#str-y)' : 'url(#str-o)',
+}));
+const leaves = strings
+  .filter((_, k) => k % 2 === 0)
+  .map((s, i) => ({ x: s.x + STEP, rot: i % 2 ? 9 : -9, s: i % 3 === 0 ? 1.05 : 0.9 }));
+
+// corner cascade
+const side = [
+  { x: 0, n: 36 },
+  { x: 30, n: 31 },
+  { x: 60, n: 26 },
+  { x: 90, n: 21 },
+  { x: 120, n: 16 },
+].map((s, i) => ({ ...s, len: s.n * 19 + 2, fill: i % 2 ? 'url(#str-o)' : 'url(#str-y)' }));
+const fronds = [-78, -58, -38, -18, 2].map((a, i) => ({ a, s: 1.9 - i * 0.12 }));
+---
+<div class="toran" aria-hidden="true">
+  <div class="toran__drop">
+    <svg class="toran__band sway" viewBox={`0 0 ${W} 330`} preserveAspectRatio="xMidYMin slice">
+      {strings.map((s) => <rect x={s.x} y={ROPE - 6} width={STEP} height={s.len} fill={s.fill} />)}
+      {strings.map((s) => <use href="#tip" x={s.x + STEP / 2} y={ROPE - 4 + s.len} />)}
+      {leaves.map((l) => <use href="#leaf" transform={`translate(${l.x} ${ROPE - 4}) rotate(${l.rot}) scale(${l.s})`} />)}
+      <rect x="0" y="0" width={W} height={ROPE + 4} fill="url(#rope)" />
+      <rect x="0" y="0" width={W} height="3" fill="#3f6a14" />
+    </svg>
+  </div>
+  <div class="toran__drop toran__drop--side">
+    <svg class="toran__side toran__side--l sway-slow" viewBox="0 0 170 740">
+      {side.map((s) => <rect x={s.x} y="14" width="30" height={s.len} fill={s.fill} />)}
+      {side.map((s) => <use href="#tip" x={s.x + 15} y={16 + s.len} />)}
+      {fronds.map((f) => <use href="#leaf" transform={`translate(8 4) rotate(${f.a}) scale(${f.s})`} />)}
+      <use href="#leaf" transform="translate(70 10) rotate(-8) scale(1.2)" />
+      <use href="#leaf" transform="translate(118 10) rotate(10) scale(1.05)" />
+    </svg>
+    <svg class="toran__side toran__side--r sway-slow" viewBox="0 0 170 740">
+      {side.map((s) => <rect x={s.x} y="14" width="30" height={s.len} fill={s.fill} />)}
+      {side.map((s) => <use href="#tip" x={s.x + 15} y={16 + s.len} />)}
+      {fronds.map((f) => <use href="#leaf" transform={`translate(8 4) rotate(${f.a}) scale(${f.s})`} />)}
+      <use href="#leaf" transform="translate(70 10) rotate(-8) scale(1.2)" />
+      <use href="#leaf" transform="translate(118 10) rotate(10) scale(1.05)" />
+    </svg>
+  </div>
+</div>

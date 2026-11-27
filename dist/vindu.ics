@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Murugula Vivaham//Invitation//TE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:vindu-sudheendra-vidhatri@murugula-vivaham
+DTSTAMP:20261126T183000Z
+DTSTART:20270102T133000Z
+DTEND:20270102T163000Z
+SUMMARY:సుధీంద్ర – విధాత్రి వివాహ విందు
+DESCRIPTION:విందు — శనివారం\, 02-01-2027\, సాయంత్రం 7:00 గంటలకు
+LOCATION:సరస్వతి ఫంక్షన్ హాల్\, బాన్సువాడ
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:సుధీంద్ర – విధాత్రి వివాహ విందు
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,1031 @@
+{
+ "mobile-390": {
+  "nav": {
+   "domContentLoaded": 958,
+   "load": 959,
+   "paints": {
+    "first-paint": 960,
+    "first-contentful-paint": 1652
+   },
+   "res": [
+    {
+     "name": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+     "type": "script",
+     "transfer": 0,
+     "start": 432,
+     "end": 625
+    },
+    {
+     "name": "https://kalyana-mandapam.invitestory.in/assets/index-yVHCWpVH.css",
+     "type": "link",
+     "transfer": 16866,
+     "start": 432,
+     "end": 630
+    },
+    {
+     "name": "https://kalyana-mandapam.invitestory.in/assets/index-BcS--ptf.js",
+     "type": "script",
+     "transfer": 134508,
+     "start": 432,
+     "end": 757
+    },
+    {
+     "name": "https://fonts.googleapis.com/css2?family=Marcellus&family=Great+Vibes&family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap",
+     "type": "css",
+     "transfer": 1141,
+     "start": 630,
+     "end": 938
+    },
+    {
+     "name": "https://www.openstreetmap.org/export/embed.html?bbox=78.4984%2C17.3633%2C78.5384%2C17.3873&layer=mapnik&marker=17.3753%2C78.5184",
+     "type": "iframe",
+     "transfer": 0,
+     "start": 968,
+     "end": 2648
+    },
+    {
+     "name": "https://kalyana-mandapam.invitestory.in/assets/texture-bg.webp",
+     "type": "img",
+     "transfer": 93122,
+     "start": 971,
+     "end": 1197
+    },
+    {
+     "name": "https://media.invitestory.in/kalyana-mandapam/assets/garland-top.webp",
+     "type": "img",
+     "transfer": 0,
+     "start": 971,
+     "end": 1898
+    },
+    {
+     "name": "https://media.invitestory.in/kalyana-mandapam/assets/mandap-footer.webp",
+     "type": "img",
+     "transfer": 0,
+     "start": 971,
+     "end": 1942
+    },
+    {
+     "name": "https://media.invitestory.in/kalyana-mandapam/assets/couple.webp",
+     "type": "img",
+     "transfer": 0,
+     "start": 971,
+     "end": 1916
+    },
+    {
+     "name": "https://kalyana-mandapam.invitestory.in/cdn-cgi/rum?",
+     "type": "xmlhttprequest",
+     "transfer": 300,
+     "start": 1008,
+     "end": 1172
+    },
+    {
+     "name": "https://kalyana-mandapam.invitestory.in/favicon.ico",
+     "type": "other",
+     "transfer": 9693,
+     "start": 1660,
+     "end": 1830
+    }
+   ]
+  },
+  "layout": {
+   "docHeight": 5348,
+   "sections": [
+    {
+     "tag": "SECTION",
+     "path": "src/sections/Hero.tsx:10:5",
+     "top": 0,
+     "height": 1223,
+     "width": 390
+    },
+    {
+     "tag": "SECTION",
+     "path": "src/sections/CountdownSection.tsx:7:5",
+     "top": 1223,
+     "height": 446,
+     "width": 390
+    },
+    {
+     "tag": "SECTION",
+     "path": "src/sections/Invitation.tsx:19:5",
+     "top": 1669,
+     "height": 718,
+     "width": 390
+    },
+    {
+     "tag": "SECTION",
+     "path": "src/sections/Events.tsx:66:5",
+     "top": 2387,
+     "height": 538,
+     "width": 390
+    },
+    {
+     "tag": "SECTION",
+     "path": "src/sections/Venue.tsx:8:5",
+     "top": 2925,
+     "height": 1056,
+     "width": 390
+    },
+    {
+     "tag": "FOOTER",
+     "path": "src/sections/Footer.tsx:11:5",
+     "top": 3981,
+     "height": 1367,
+     "width": 390
+    }
+   ],
+   "typography": {
+    "heroBlessing": {
+     "font": "Jost, ui-sans-serif, system-ui, sans-serif",
+     "size": "13px",
+     "weight": "400",
+     "ls": "2.34px",
+     "lh": "19.5px",
+     "color": "rgb(140, 35, 35)",
+     "top": 219,
+     "height": 20,
+     "width": 210
+    },
+    "h1": {
+     "font": "\"Great Vibes\", cursive",
+     "size": "74.1px",
+     "weight": "400",
+     "ls": "normal",
+     "lh": "77.805px",
+     "color": "rgb(123, 30, 30)",
+     "top": 279,
+     "height": 109,
+     "width": 276
+    },
+    "h1span": {
+     "font": "Marcellus, serif",
+     "size": "29.25px",
+     "weight": "400",
+     "ls": "8.775px",
+     "lh": "30.7125px",
+     "color": "rgb(154, 107, 31)",
+     "top": 357,
+     "height": 31,
+     "width": 276
+    },
+    "h2": {
+     "font": "\"Great Vibes\", cursive",
+     "size": "48px",
+     "weight": "400",
+     "ls": "normal",
+     "lh": "48px",
+     "color": "rgb(243, 227, 195)",
+     "top": 1355,
+     "height": 48,
+     "width": 342
+    },
+    "countdownNum": {
+     "font": "Marcellus, serif",
+     "size": "30px",
+     "weight": "600",
+     "ls": "normal",
+     "lh": "36px",
+     "color": "rgba(0, 0, 0, 0)",
+     "top": 1486,
+     "height": 36,
+     "width": 40
+    },
+    "cardFrame": {
+     "font": "Jost, ui-sans-serif, system-ui, sans-serif",
+     "size": "16px",
+     "weight": "400",
+     "ls": "normal",
+     "lh": "24px",
+     "color": "rgb(61, 43, 31)",
+     "top": 804,
+     "height": 355,
+     "width": 342
+    },
+    "footerOutline": {
+     "font": "Marcellus, serif",
+     "size": "52.65px",
+     "weight": "600",
+     "ls": "-1.31625px",
+     "lh": "52.65px",
+     "color": "rgba(0, 0, 0, 0)",
+     "top": 4121,
+     "height": 53,
+     "width": 546
+    }
+   },
+   "imgs": [
+    {
+     "src": "texture-bg.webp",
+     "natural": [
+      1024,
+      1536
+     ],
+     "top": 0,
+     "height": 1223,
+     "width": 390
+    },
+    {
+     "src": "garland-top.webp",
+     "natural": [
+      1536,
+      1024
+     ],
+     "top": -4,
+     "height": 358,
+     "width": 531
+    },
+    {
+     "src": "mandap-footer.webp",
+     "natural": [
+      1536,
+      1024
+     ],
+     "top": 481,
+     "height": 292,
+     "width": 438
+    },
+    {
+     "src": "couple.webp",
+     "natural": [
+      1024,
+      1536
+     ],
+     "top": 469,
+     "height": 298,
+     "width": 198
+    },
+    {
+     "src": "texture-bg.webp",
+     "natural": [
+      1024,
+      1536
+     ],
+     "top": 1669,
+     "height": 718,
+     "width": 390
+    },
+    {
+     "src": "texture-bg.webp",
+     "natural": [
+      1024,
+      1536
+     ],
+     "top": 2925,
+     "height": 1056,
+     "width": 390
+    },
+    {
+     "src": "texture-bg.webp",
+     "natural": [
+      1024,
+      1536
+     ],
+     "top": 3981,
+     "height": 1367,
+     "width": 390
+    },
+    {
+     "src": "mandap-footer.webp",
+     "natural": [
+      1536,
+      1024
+     ],
+     "top": 3648,
+     "height": 333,
+     "width": 499
+    },
+    {
+     "src": "couple.webp",
+     "natural": [
+      1024,
+      1536
+     ],
+     "top": 3577,
+     "height": 398,
+     "width": 265
+    }
+   ]
+  },
+  "shots": [
+   {
+    "y": 0,
+    "f": "/private/tmp/claude-501/-Users-apple-Desktop-Wedding-Invitation-suvi/7a5ffd93-1cc1-4ecb-9a28-b3034bc99fc1/scratchpad/shots/mobile-390-scroll-00.png"
+   },
+   {
+    "y": 760,
+    "f": "/private/tmp/claude-501/-Users-apple-Desktop-Wedding-Invitation-suvi/7a5ffd93-1cc1-4ecb-9a28-b3034bc99fc1/scratchpad/shots/mobile-390-scroll-01.png"
+   },
+   {
+    "y": 1520,
+    "f": "/private/tmp/claude-501/-Users-apple-Desktop-Wedding-Invitation-suvi/7a5ffd93-1cc1-4ecb-9a28-b3034bc99fc1/scratchpad/shots/mobile-390-scroll-02.png"
+   },
+   {
+    "y": 2280,
+    "f": "/private/tmp/claude-501/-Users-apple-Desktop-Wedding-Invitation-suvi/7a5ffd93-1cc1-4ecb-9a28-b3034bc99fc1/scratchpad/shots/mobile-390-scroll-03.png"
+   },
+   {
+    "y": 3040,
+    "f": "/private/tmp/claude-501/-Users-apple-Desktop-Wedding-Invitation-suvi/7a5ffd93-1cc1-4ecb-9a28-b3034bc99fc1/scratchpad/shots/mobile-390-scroll-04.png"
+   },
+   {
+    "y": 3800,
+    "f": "/private/tmp/claude-501/-Users-apple-Desktop-Wedding-Invitation-suvi/7a5ffd93-1cc1-4ecb-9a28-b3034bc99fc1/scratchpad/shots/mobile-390-scroll-05.png"
+   },
+   {
+    "y": 4560,
+    "f": "/private/tmp/claude-501/-Users-apple-Desktop-Wedding-Invitation-suvi/7a5ffd93-1cc1-4ecb-9a28-b3034bc99fc1/scratchpad/shots/mobile-390-scroll-06.png"
+   },
+   {
+    "y": 5320,
+    "f": "/private/tmp/claude-501/-Users-apple-Desktop-Wedding-Invitation-suvi/7a5ffd93-1cc1-4ecb-9a28-b3034bc99fc1/scratchpad/shots/mobile-390-scroll-07.png"
+   }
+  ],
+  "timeline": [
+   {
+    "t": 100,
+    "f": "/private/tmp/claude-501/-Users-apple-Desktop-Wedding-Invitation-suvi/7a5ffd93-1cc1-4ecb-9a28-b3034bc99fc1/scratchpad/shots/mobile-390-intro-100ms.png"
+   },
+   {
+    "t": 500,
+    "f": "/private/tmp/claude-501/-Users-apple-Desktop-Wedding-Invitation-suvi/7a5ffd93-1cc1-4ecb-9a28-b3034bc99fc1/scratchpad/shots/mobile-390-intro-500ms.png"
+   },
+   {
+    "t": 900,
+    "f": "/private/tmp/claude-501/-Users-apple-Desktop-Wedding-Invitation-suvi/7a5ffd93-1cc1-4ecb-9a28-b3034bc99fc1/scratchpad/shots/mobile-390-intro-900ms.png"
+   },
+   {
+    "t": 1300,
+    "f": "/private/tmp/claude-501/-Users-apple-Desktop-Wedding-Invitation-suvi/7a5ffd93-1cc1-4ecb-9a28-b3034bc99fc1/scratchpad/shots/mobile-390-intro-1300ms.png"
+   },
+   {
+    "t": 1800,
+    "f": "/private/tmp/claude-501/-Users-apple-Desktop-Wedding-Invitation-suvi/7a5ffd93-1cc1-4ecb-9a28-b3034bc99fc1/scratchpad/shots/mobile-390-intro-1800ms.png"
+   },
+   {
+    "t": 2600,
+    "f": "/private/tmp/claude-501/-Users-apple-Desktop-Wedding-Invitation-suvi/7a5ffd93-1cc1-4ecb-9a28-b3034bc99fc1/scratchpad/shots/mobile-390-intro-2600ms.png"
+   }
+  ]
+ },
+ "tablet-768": {
+  "nav": {
+   "domContentLoaded": 495,
+   "load": 495,
+   "paints": {
+    "first-paint": 484,
+    "first-contentful-paint": 556
+   },
+   "res": [
+    {
+     "name": "https://kalyana-mandapam.invitestory.in/assets/index-BcS--ptf.js",
+     "type": "script",
+     "transfer": 300,
+     "start": 292,
+     "end": 467
+    },
+    {
+     "name": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+     "type": "script",
+     "transfer": 0,
+     "start": 292,
+     "end": 294
+    },
+    {
+     "name": "https://kalyana-mandapam.invitestory.in/assets/index-yVHCWpVH.css",
+     "type": "link",
+     "transfer": 300,
+     "start": 292,
+     "end": 463
+    },
+    {
+     "name": "https://fonts.googleapis.com/css2?family=Marcellus&family=Great+Vibes&family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap",
+     "type": "css",
+     "transfer": 0,
+     "start": 463,
+     "end": 466
+    },
+    {
+     "name": "https://www.openstreetmap.org/export/embed.html?bbox=78.4984%2C17.3633%2C78.5384%2C17.3873&layer=mapnik&marker=17.3753%2C78.5184",
+     "type": "iframe",
+     "transfer": 0,
+     "start": 507,
+     "end": 600
+    },
+    {
+     "name": "https://kalyana-mandapam.invitestory.in/assets/texture-bg.webp",
+     "type": "img",
+     "transfer": 300,
+     "start": 509,
+     "end": 650
+    },
+    {
+     "name": "https://media.invitestory.in/kalyana-mandapam/assets/garland-top.webp",
+     "type": "img",
+     "transfer": 0,
+     "start": 509,
+     "end": 511
+    },
+    {
+     "name": "https://media.invitestory.in/kalyana-mandapam/assets/mandap-footer.webp",
+     "type": "img",
+     "transfer": 0,
+     "start": 509,
+     "end": 510
+    },
+    {
+     "name": "https://media.invitestory.in/kalyana-mandapam/assets/couple.webp",
+     "type": "img",
+     "transfer": 0,
+     "start": 509,
+     "end": 511
+    },
+    {
+     "name": "https://kalyana-mandapam.invitestory.in/cdn-cgi/rum?",
+     "type": "xmlhttprequest",
+     "transfer": 300,
+     "start": 510,
+     "end": 634
+    }
+   ]
+  },
+  "layout": {
+   "docHeight": 5725,
+   "sections": [
+    {
+     "tag": "SECTION",
+     "path": "src/sections/Hero.tsx:10:5",
+     "top": 0,
+     "height": 1388,
+     "width": 768
+    },
+    {
+     "tag": "SECTION",
+     "path": "src/sections/CountdownSection.tsx:7:5",
+     "top": 1388,
+     "height": 464,
+     "width": 768
+    },
+    {
+     "tag": "SECTION",
+     "path": "src/sections/Invitation.tsx:19:5",
+     "top": 1851,
+     "height": 670,
+     "width": 768
+    },
+    {
+     "tag": "SECTION",
+     "path": "src/sections/Events.tsx:66:5",
+     "top": 2521,
+     "height": 518,
+     "width": 768
+    },
+    {
+     "tag": "SECTION",
+     "path": "src/sections/Venue.tsx:8:5",
+     "top": 3038,
+     "height": 1028,
+     "width": 768
+    },
+    {
+     "tag": "FOOTER",
+     "path": "src/sections/Footer.tsx:11:5",
+     "top": 4066,
+     "height": 1659,
+     "width": 768
+    }
+   ],
+   "typography": {
+    "heroBlessing": {
+     "font": "Jost, ui-sans-serif, system-ui, sans-serif",
+     "size": "13px",
+     "weight": "400",
+     "ls": "2.34px",
+     "lh": "19.5px",
+     "color": "rgb(140, 35, 35)",
+     "top": 266,
+     "height": 20,
+     "width": 210
+    },
+    "h1": {
+     "font": "\"Great Vibes\", cursive",
+     "size": "96px",
+     "weight": "400",
+     "ls": "normal",
+     "lh": "96px",
+     "color": "rgb(123, 30, 30)",
+     "top": 326,
+     "height": 132,
+     "width": 314
+    },
+    "h1span": {
+     "font": "Marcellus, serif",
+     "size": "30px",
+     "weight": "400",
+     "ls": "9px",
+     "lh": "36px",
+     "color": "rgb(154, 107, 31)",
+     "top": 422,
+     "height": 36,
+     "width": 314
+    },
+    "h2": {
+     "font": "\"Great Vibes\", cursive",
+     "size": "48px",
+     "weight": "400",
+     "ls": "normal",
+     "lh": "48px",
+     "color": "rgb(243, 227, 195)",
+     "top": 1520,
+     "height": 48,
+     "width": 720
+    },
+    "countdownNum": {
+     "font": "Marcellus, serif",
+     "size": "36px",
+     "weight": "600",
+     "ls": "normal",
+     "lh": "40px",
+     "color": "rgba(0, 0, 0, 0)",
+     "top": 1654,
+     "height": 40,
+     "width": 48
+    },
+    "cardFrame": {
+     "font": "Jost, ui-sans-serif, system-ui, sans-serif",
+     "size": "16px",
+     "weight": "400",
+     "ls": "normal",
+     "lh": "24px",
+     "color": "rgb(61, 43, 31)",
+     "top": 969,
+     "height": 355,
+     "width": 448
+    },
+    "footerOutline": {
+     "font": "Marcellus, serif",
+     "size": "76.8px",
+     "weight": "600",
+     "ls": "-1.92px",
+     "lh": "76.8px",
+     "color": "rgba(0, 0, 0, 0)",
+     "top": 4206,
+     "height": 77,
+     "width": 796
+    }
+   },
+   "imgs": [
+    {
+     "src": "texture-bg.webp",
+     "natural": [
+      1024,
+      1536
+     ],
+     "top": 0,
+     "height": 1388,
+     "width": 768
+    },
+    {
+     "src": "garland-top.webp",
+     "natural": [
+      1536,
+      1024
+     ],
+     "top": -8,
+     "height": 527,
+     "width": 778
+    },
+    {
+     "src": "mandap-footer.webp",
+     "natural": [
+      1536,
+      1024
+     ],
+     "top": 555,
+     "height": 382,
+     "width": 573
+    },
+    {
+     "src": "couple.webp",
+     "natural": [
+      1024,
+      1536
+     ],
+     "top": 557,
+     "height": 375,
+     "width": 250
+    },
+    {
+     "src": "texture-bg.webp",
+     "natural": [
+      1024,
+      1536
+     ],
+     "top": 1851,
+     "height": 670,
+     "width": 768
+    },
+    {
+     "src": "texture-bg.webp",
+     "natural": [
+      1024,
+      1536
+     ],
+     "top": 3038,
+     "height": 1028,
+     "width": 768
+    },
+    {
+     "src": "texture-bg.webp",
+     "natural": [
+      1024,
+      1536
+     ],
+     "top": 4066,
+     "height": 1659,
+     "width": 768
+    },
+    {
+     "src": "mandap-footer.webp",
+     "natural": [
+      1536,
+      1024
+     ],
+     "top": 3529,
+     "height": 538,
+     "width": 806
+    },
+    {
+     "src": "couple.webp",
+     "natural": [
+      1024,
+      1536
+     ],
+     "top": 3566,
+     "height": 495,
+     "width": 330
+    }
+   ]
+  },
+  "shots": [
+   {
+    "y": 0,
+    "f": "/private/tmp/claude-501/-Users-apple-Desktop-Wedding-Invitation-suvi/7a5ffd93-1cc1-4ecb-9a28-b3034bc99fc1/scratchpad/shots/tablet-768-scroll-00.png"
+   },
+   {
+    "y": 922,
+    "f": "/private/tmp/claude-501/-Users-apple-Desktop-Wedding-Invitation-suvi/7a5ffd93-1cc1-4ecb-9a28-b3034bc99fc1/scratchpad/shots/tablet-768-scroll-01.png"
+   },
+   {
+    "y": 1844,
+    "f": "/private/tmp/claude-501/-Users-apple-Desktop-Wedding-Invitation-suvi/7a5ffd93-1cc1-4ecb-9a28-b3034bc99fc1/scratchpad/shots/tablet-768-scroll-02.png"
+   },
+   {
+    "y": 2766,
+    "f": "/private/tmp/claude-501/-Users-apple-Desktop-Wedding-Invitation-suvi/7a5ffd93-1cc1-4ecb-9a28-b3034bc99fc1/scratchpad/shots/tablet-768-scroll-03.png"
+   },
+   {
+    "y": 3688,
+    "f": "/private/tmp/claude-501/-Users-apple-Desktop-Wedding-Invitation-suvi/7a5ffd93-1cc1-4ecb-9a28-b3034bc99fc1/scratchpad/shots/tablet-768-scroll-04.png"
+   },
+   {
+    "y": 4610,
+    "f": "/private/tmp/claude-501/-Users-apple-Desktop-Wedding-Invitation-suvi/7a5ffd93-1cc1-4ecb-9a28-b3034bc99fc1/scratchpad/shots/tablet-768-scroll-05.png"
+   },
+   {
+    "y": 5532,
+    "f": "/private/tmp/claude-501/-Users-apple-Desktop-Wedding-Invitation-suvi/7a5ffd93-1cc1-4ecb-9a28-b3034bc99fc1/scratchpad/shots/tablet-768-scroll-06.png"
+   }
+  ],
+  "timeline": []
+ },
+ "desktop-1440": {
+  "nav": {
+   "domContentLoaded": 485,
+   "load": 485,
+   "paints": {
+    "first-paint": 440,
+    "first-contentful-paint": 548
+   },
+   "res": [
+    {
+     "name": "https://kalyana-mandapam.invitestory.in/assets/index-BcS--ptf.js",
+     "type": "script",
+     "transfer": 300,
+     "start": 287,
+     "end": 455
+    },
+    {
+     "name": "https://kalyana-mandapam.invitestory.in/assets/index-yVHCWpVH.css",
+     "type": "link",
+     "transfer": 300,
+     "start": 287,
+     "end": 432
+    },
+    {
+     "name": "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+     "type": "script",
+     "transfer": 0,
+     "start": 287,
+     "end": 289
+    },
+    {
+     "name": "https://fonts.googleapis.com/css2?family=Marcellus&family=Great+Vibes&family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap",
+     "type": "css",
+     "transfer": 0,
+     "start": 432,
+     "end": 434
+    },
+    {
+     "name": "https://www.openstreetmap.org/export/embed.html?bbox=78.4984%2C17.3633%2C78.5384%2C17.3873&layer=mapnik&marker=17.3753%2C78.5184",
+     "type": "iframe",
+     "transfer": 0,
+     "start": 495,
+     "end": 575
+    },
+    {
+     "name": "https://kalyana-mandapam.invitestory.in/assets/texture-bg.webp",
+     "type": "img",
+     "transfer": 300,
+     "start": 497,
+     "end": 659
+    },
+    {
+     "name": "https://media.invitestory.in/kalyana-mandapam/assets/garland-top.webp",
+     "type": "img",
+     "transfer": 0,
+     "start": 498,
+     "end": 500
+    },
+    {
+     "name": "https://media.invitestory.in/kalyana-mandapam/assets/mandap-footer.webp",
+     "type": "img",
+     "transfer": 0,
+     "start": 498,
+     "end": 499
+    },
+    {
+     "name": "https://media.invitestory.in/kalyana-mandapam/assets/couple.webp",
+     "type": "img",
+     "transfer": 0,
+     "start": 498,
+     "end": 500
+    },
+    {
+     "name": "https://kalyana-mandapam.invitestory.in/cdn-cgi/rum?",
+     "type": "xmlhttprequest",
+     "transfer": 300,
+     "start": 499,
+     "end": 624
+    }
+   ]
+  },
+  "layout": {
+   "docHeight": 5492,
+   "sections": [
+    {
+     "tag": "SECTION",
+     "path": "src/sections/Hero.tsx:10:5",
+     "top": 0,
+     "height": 1356,
+     "width": 1440
+    },
+    {
+     "tag": "SECTION",
+     "path": "src/sections/CountdownSection.tsx:7:5",
+     "top": 1356,
+     "height": 464,
+     "width": 1440
+    },
+    {
+     "tag": "SECTION",
+     "path": "src/sections/Invitation.tsx:19:5",
+     "top": 1819,
+     "height": 670,
+     "width": 1440
+    },
+    {
+     "tag": "SECTION",
+     "path": "src/sections/Events.tsx:66:5",
+     "top": 2489,
+     "height": 518,
+     "width": 1440
+    },
+    {
+     "tag": "SECTION",
+     "path": "src/sections/Venue.tsx:8:5",
+     "top": 3006,
+     "height": 1028,
+     "width": 1440
+    },
+    {
+     "tag": "FOOTER",
+     "path": "src/sections/Footer.tsx:11:5",
+     "top": 4034,
+     "height": 1458,
+     "width": 1440
+    }
+   ],
+   "typography": {
+    "heroBlessing": {
+     "font": "Jost, ui-sans-serif, system-ui, sans-serif",
+     "size": "13px",
+     "weight": "400",
+     "ls": "2.34px",
+     "lh": "19.5px",
+     "color": "rgb(140, 35, 35)",
+     "top": 234,
+     "height": 20,
+     "width": 210
+    },
+    "h1": {
+     "font": "\"Great Vibes\", cursive",
+     "size": "96px",
+     "weight": "400",
+     "ls": "normal",
+     "lh": "96px",
+     "color": "rgb(123, 30, 30)",
+     "top": 294,
+     "height": 132,
+     "width": 314
+    },
+    "h1span": {
+     "font": "Marcellus, serif",
+     "size": "30px",
+     "weight": "400",
+     "ls": "9px",
+     "lh": "36px",
+     "color": "rgb(154, 107, 31)",
+     "top": 390,
+     "height": 36,
+     "width": 314
+    },
+    "h2": {
+     "font": "\"Great Vibes\", cursive",
+     "size": "48px",
+     "weight": "400",
+     "ls": "normal",
+     "lh": "48px",
+     "color": "rgb(243, 227, 195)",
+     "top": 1488,
+     "height": 48,
+     "width": 1392
+    },
+    "countdownNum": {
+     "font": "Marcellus, serif",
+     "size": "36px",
+     "weight": "600",
+     "ls": "normal",
+     "lh": "40px",
+     "color": "rgba(0, 0, 0, 0)",
+     "top": 1622,
+     "height": 40,
+     "width": 48
+    },
+    "cardFrame": {
+     "font": "Jost, ui-sans-serif, system-ui, sans-serif",
+     "size": "16px",
+     "weight": "400",
+     "ls": "normal",
+     "lh": "24px",
+     "color": "rgb(61, 43, 31)",
+     "top": 937,
+     "height": 355,
+     "width": 448
+    },
+    "footerOutline": {
+     "font": "Marcellus, serif",
+     "size": "144px",
+     "weight": "600",
+     "ls": "-3.6px",
+     "lh": "144px",
+     "color": "rgba(0, 0, 0, 0)",
+     "top": 4174,
+     "height": 144,
+     "width": 1493
+    }
+   },
+   "imgs": [
+    {
+     "src": "texture-bg.webp",
+     "natural": [
+      1024,
+      1536
+     ],
+     "top": 0,
+     "height": 1356,
+     "width": 1440
+    },
+    {
+     "src": "garland-top.webp",
+     "natural": [
+      1536,
+      1024
+     ],
+     "top": -15,
+     "height": 989,
+     "width": 1459
+    },
+    {
+     "src": "mandap-footer.webp",
+     "natural": [
+      1536,
+      1024
+     ],
+     "top": 523,
+     "height": 382,
+     "width": 573
+    },
+    {
+     "src": "couple.webp",
+     "natural": [
+      1024,
+      1536
+     ],
+     "top": 525,
+     "height": 375,
+     "width": 250
+    },
+    {
+     "src": "texture-bg.webp",
+     "natural": [
+      1024,
+      1536
+     ],
+     "top": 1819,
+     "height": 670,
+     "width": 1440
+    },
+    {
+     "src": "texture-bg.webp",
+     "natural": [
+      1024,
+      1536
+     ],
+     "top": 3006,
+     "height": 1028,
+     "width": 1440
+    },
+    {
+     "src": "texture-bg.webp",
+     "natural": [
+      1024,
+      1536
+     ],
+     "top": 4034,
+     "height": 1458,
+     "width": 1440
+    },
+    {
+     "src": "mandap-footer.webp",
+     "natural": [
+      1536,
+      1024
+     ],
+     "top": 3026,
+     "height": 1008,
+     "width": 1512
+    },
+    {
+     "src": "couple.webp",
+     "natural": [
+      1024,
+      1536
+     ],
+     "top": 3534,
+     "height": 495,
+     "width": 330
+    }
+   ]
+  },
+  "shots": [
+   {
+    "y": 0,
+    "f": "/private/tmp/claude-501/-Users-apple-Desktop-Wedding-Invitation-suvi/7a5ffd93-1cc1-4ecb-9a28-b3034bc99fc1/scratchpad/shots/desktop-1440-scroll-00.png"
+   },
+   {
+    "y": 810,
+    "f": "/private/tmp/claude-501/-Users-apple-Desktop-Wedding-Invitation-suvi/7a5ffd93-1cc1-4ecb-9a28-b3034bc99fc1/scratchpad/shots/desktop-1440-scroll-01.png"
+   },
+   {
+    "y": 1620,
+    "f": "/private/tmp/claude-501/-Users-apple-Desktop-Wedding-Invitation-suvi/7a5ffd93-1cc1-4ecb-9a28-b3034bc99fc1/scratchpad/shots/desktop-1440-scroll-02.png"
+   },
+   {
+    "y": 2430,
+    "f": "/private/tmp/claude-501/-Users-apple-Desktop-Wedding-Invitation-suvi/7a5ffd93-1cc1-4ecb-9a28-b3034bc99fc1/scratchpad/shots/desktop-1440-scroll-03.png"
+   },
+   {
+    "y": 3240,
+    "f": "/private/tmp/claude-501/-Users-apple-Desktop-Wedding-Invitation-suvi/7a5ffd93-1cc1-4ecb-9a28-b3034bc99fc1/scratchpad/shots/desktop-1440-scroll-04.png"
+   },
+   {
+    "y": 4050,
+    "f": "/private/tmp/claude-501/-Users-apple-Desktop-Wedding-Invitation-suvi/7a5ffd93-1cc1-4ecb-9a28-b3034bc99fc1/scratchpad/shots/desktop-1440-scroll-05.png"
+   },
+   {
+    "y": 4860,
+    "f": "/private/tmp/claude-501/-Users-apple-Desktop-Wedding-Invitation-suvi/7a5ffd93-1cc1-4ecb-9a28-b3034bc99fc1/scratchpad/shots/desktop-1440-scroll-06.png"
+   }
+  ],
+  "timeline": []
+ }
+}

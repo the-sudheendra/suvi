@@ -1,0 +1,754 @@
+{
+ "evidence_id": "ev_60cc8663d82854cd893623511a608d2e3d11c1ce66058c07be69343178956d5d",
+ "target": {
+  "target_id": "8EAC296A2792CA2306E4C5B63DD44C5C",
+  "type": "page",
+  "title": "Meghana ❤ Karthik — Shubha Muhurtham",
+  "url": "https://kalyana-mandapam.invitestory.in/",
+  "origin": "https://kalyana-mandapam.invitestory.in",
+  "attached": null
+ },
+ "accessibility_nodes": [
+  {
+   "role": "RootWebArea",
+   "name": "Meghana ❤ Karthik — Shubha Muhurtham"
+  },
+  {
+   "role": "link",
+   "name": "@INVITESTORY.IN ON INSTAGRAM"
+  },
+  {
+   "role": "heading",
+   "name": "Wedding MUHURTHAM"
+  },
+  {
+   "role": "StaticText",
+   "name": "Meghana"
+  },
+  {
+   "role": "StaticText",
+   "name": "❤"
+  },
+  {
+   "role": "StaticText",
+   "name": "Karthik"
+  },
+  {
+   "role": "link",
+   "name": "ADD TO CALENDAR"
+  },
+  {
+   "role": "StaticText",
+   "name": "SCROLL"
+  },
+  {
+   "role": "heading",
+   "name": "Counting the moments"
+  },
+  {
+   "role": "StaticText",
+   "name": "DAYS"
+  },
+  {
+   "role": "StaticText",
+   "name": "HOURS"
+  },
+  {
+   "role": "StaticText",
+   "name": "MINS"
+  },
+  {
+   "role": "StaticText",
+   "name": "SECS"
+  },
+  {
+   "role": "heading",
+   "name": "The Invitation"
+  },
+  {
+   "role": "heading",
+   "name": "The Celebrations"
+  },
+  {
+   "role": "heading",
+   "name": "The Venue"
+  },
+  {
+   "role": "link",
+   "name": "GET DIRECTIONS"
+  },
+  {
+   "role": "StaticText",
+   "name": "Hyderabad"
+  },
+  {
+   "role": "StaticText",
+   "name": ", "
+  },
+  {
+   "role": "StaticText",
+   "name": "Telangana – 500062, India"
+  },
+  {
+   "role": "image",
+   "name": "Meghana and Karthik"
+  },
+  {
+   "role": "StaticText",
+   "name": "CRAFTED WITH ♥ · INVITESTORY"
+  },
+  {
+   "role": "StaticText",
+   "name": "@INVITESTORY.IN ON INSTAGRAM"
+  },
+  {
+   "role": "StaticText",
+   "name": "॥ శ్రీ మహాగణాధిపతయే నమః ॥"
+  },
+  {
+   "role": "StaticText",
+   "name": "శుభ ముహూర్తం"
+  },
+  {
+   "role": "StaticText",
+   "name": "Wedding"
+  },
+  {
+   "role": "StaticText",
+   "name": "MUHURTHAM"
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "Meghana"
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "❤"
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "Karthik"
+  },
+  {
+   "role": "image",
+   "name": "Meghana and Karthik"
+  },
+  {
+   "role": "StaticText",
+   "name": "SUNDAY"
+  },
+  {
+   "role": "StaticText",
+   "name": "DECEMBER 6TH, 2026"
+  },
+  {
+   "role": "StaticText",
+   "name": "Muhurtham at 10:35 AM"
+  },
+  {
+   "role": "StaticText",
+   "name": "VENUE"
+  },
+  {
+   "role": "StaticText",
+   "name": "HYDERABAD"
+  },
+  {
+   "role": "StaticText",
+   "name": "Telangana – 500062, India"
+  },
+  {
+   "role": "StaticText",
+   "name": "ADD TO CALENDAR"
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "SCROLL"
+  },
+  {
+   "role": "StaticText",
+   "name": "ముహూర్తానికి"
+  },
+  {
+   "role": "StaticText",
+   "name": "Counting the moments"
+  },
+  {
+   "role": "StaticText",
+   "name": "until "
+  },
+  {
+   "role": "StaticText",
+   "name": "Meghana"
+  },
+  {
+   "role": "StaticText",
+   "name": " & "
+  },
+  {
+   "role": "StaticText",
+   "name": "Karthik"
+  },
+  {
+   "role": "StaticText",
+   "name": " tie the sacred knot"
+  },
+  {
+   "role": "StaticText",
+   "name": "08"
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "DAYS"
+  },
+  {
+   "role": "StaticText",
+   "name": "12"
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "HOURS"
+  },
+  {
+   "role": "StaticText",
+   "name": "38"
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "MINS"
+  },
+  {
+   "role": "StaticText",
+   "name": "55"
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "SECS"
+  },
+  {
+   "role": "StaticText",
+   "name": "SUNDAY"
+  },
+  {
+   "role": "StaticText",
+   "name": " · "
+  },
+  {
+   "role": "StaticText",
+   "name": "DECEMBER 6TH, 2026"
+  },
+  {
+   "role": "StaticText",
+   "name": "ఆహ్వానం"
+  },
+  {
+   "role": "StaticText",
+   "name": "The Invitation"
+  },
+  {
+   "role": "StaticText",
+   "name": "With the divine blessings of Lord Ganesha and our elders,"
+  },
+  {
+   "role": "StaticText",
+   "name": "The Lakshminarayana Family"
+  },
+  {
+   "role": "StaticText",
+   "name": "&"
+  },
+  {
+   "role": "StaticText",
+   "name": "The Venkateswarlu Family"
+  },
+  {
+   "role": "StaticText",
+   "name": "we joyfully invite you and our family to the wedding muhurtham of our beloved children. Your presence is the greatest gift — please come, bless the couple, and celebrate with us."
+  },
+  {
+   "role": "StaticText",
+   "name": "Meghana"
+  },
+  {
+   "role": "StaticText",
+   "name": " "
+  },
+  {
+   "role": "StaticText",
+   "name": "weds"
+  },
+  {
+   "role": "StaticText",
+   "name": " "
+  },
+  {
+   "role": "StaticText",
+   "name": "Karthik"
+  },
+  {
+   "role": "StaticText",
+   "name": "SUNDAY"
+  },
+  {
+   "role": "StaticText",
+   "name": " · "
+  },
+  {
+   "role": "StaticText",
+   "name": "DECEMBER 6TH, 2026"
+  },
+  {
+   "role": "StaticText",
+   "name": "వేడుకలు"
+  },
+  {
+   "role": "StaticText",
+   "name": "The Celebrations"
+  },
+  {
+   "role": "StaticText",
+   "name": "MAIN CEREMONY"
+  },
+  {
+   "role": "heading",
+   "name": "Muhurtham"
+  },
+  {
+   "role": "link",
+   "name": "GOOGLE"
+  },
+  {
+   "role": "button",
+   "name": "APPLE / ICS"
+  },
+  {
+   "role": "StaticText",
+   "name": "వేదిక"
+  },
+  {
+   "role": "StaticText",
+   "name": "The Venue"
+  },
+  {
+   "role": "StaticText",
+   "name": "SRI SEETHA RAMA KALYANA MANDAPAM"
+  },
+  {
+   "role": "StaticText",
+   "name": "Malakpet, Hyderabad, Telangana 500062"
+  },
+  {
+   "role": "Iframe",
+   "name": "Venue map"
+  },
+  {
+   "role": "StaticText",
+   "name": "GET DIRECTIONS"
+  },
+  {
+   "role": "StaticText",
+   "name": "Bless us with your presence"
+  },
+  {
+   "role": "StaticText",
+   "name": "Your presence is the greatest blessing — please come, bless the couple, and celebrate with us."
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "Hyderabad"
+  },
+  {
+   "role": "InlineTextBox",
+   "name": ", "
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "Telangana – 500062, India"
+  },
+  {
+   "role": "StaticText",
+   "name": "#MEGHANAWEDSKARTHIK ✦ DECEMBER 6TH, 2026 ✦ #MEGHANAWEDSKARTHIK ✦ DECEMBER 6TH, 2026 ✦ #MEGHANAWEDSKARTHIK ✦ DECEMBER 6TH, 2026 ✦ #MEGHANAWEDSKARTHIK ✦ DECEMBER 6TH, 2026 ✦ #MEGHANAWEDSKARTHIK ✦ DECEMBER 6TH, 2026 ✦ #MEGHANAWEDSKARTHIK ✦ DECEMBER 6TH, 2026 ✦"
+  },
+  {
+   "role": "StaticText",
+   "name": "#MEGHANAWEDSKARTHIK ✦ DECEMBER 6TH, 2026 ✦ #MEGHANAWEDSKARTHIK ✦ DECEMBER 6TH, 2026 ✦ #MEGHANAWEDSKARTHIK ✦ DECEMBER 6TH, 2026 ✦ #MEGHANAWEDSKARTHIK ✦ DECEMBER 6TH, 2026 ✦ #MEGHANAWEDSKARTHIK ✦ DECEMBER 6TH, 2026 ✦ #MEGHANAWEDSKARTHIK ✦ DECEMBER 6TH, 2026 ✦"
+  },
+  {
+   "role": "StaticText",
+   "name": "MEGHANA"
+  },
+  {
+   "role": "StaticText",
+   "name": " ♥ "
+  },
+  {
+   "role": "StaticText",
+   "name": "KARTHIK"
+  },
+  {
+   "role": "StaticText",
+   "name": "॥ శ్రీ మహాగణాధిపతయే నమః ॥"
+  },
+  {
+   "role": "StaticText",
+   "name": "We can't wait to celebrate with you"
+  },
+  {
+   "role": "StaticText",
+   "name": "WITH LOVE · "
+  },
+  {
+   "role": "StaticText",
+   "name": "THE LAKSHMINARAYANA FAMILY"
+  },
+  {
+   "role": "StaticText",
+   "name": "THE VENKATESWARLU FAMILY"
+  },
+  {
+   "role": "StaticText",
+   "name": "#MeghanaWedsKarthik"
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "CRAFTED WITH ♥ · INVITESTORY"
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "@INVITESTORY.IN ON INSTAGRAM"
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "॥ శ్రీ మహాగణాధిపతయే నమః ॥"
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "శుభ ముహూర్తం"
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "Wedding"
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "MUHURTHAM"
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "SUNDAY"
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "DECEMBER 6TH, 2026"
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "Muhurtham at 10:35 AM"
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "VENUE"
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "HYDERABAD"
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "Telangana – 500062, India"
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "ADD TO CALENDAR"
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "ముహూర్తానికి"
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "Counting the moments"
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "until "
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "Meghana"
+  },
+  {
+   "role": "InlineTextBox",
+   "name": " & "
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "Karthik"
+  },
+  {
+   "role": "InlineTextBox",
+   "name": " tie the sacred knot"
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "08"
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "12"
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "38"
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "55"
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "SUNDAY"
+  },
+  {
+   "role": "InlineTextBox",
+   "name": " · "
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "DECEMBER 6TH, 2026"
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "ఆహ్వానం"
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "The Invitation"
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "With the divine blessings of Lord Ganesha and our elders,"
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "The Lakshminarayana Family"
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "&"
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "The "
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "Venkateswarlu Family"
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "we joyfully invite you and our family to the wedding muhurtham of "
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "our beloved children. Your presence is the greatest gift — please "
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "come, bless the couple, and celebrate with us."
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "Meghana"
+  },
+  {
+   "role": "InlineTextBox",
+   "name": " "
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "weds"
+  },
+  {
+   "role": "InlineTextBox",
+   "name": " "
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "Karthik"
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "SUNDAY"
+  },
+  {
+   "role": "InlineTextBox",
+   "name": " · "
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "DECEMBER 6TH, 2026"
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "వేడుకలు"
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "The Celebrations"
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "MAIN CEREMONY"
+  },
+  {
+   "role": "StaticText",
+   "name": "ముహూర్తం"
+  },
+  {
+   "role": "StaticText",
+   "name": "Muhurtham"
+  },
+  {
+   "role": "StaticText",
+   "name": "Sunday, 6th December 2026"
+  },
+  {
+   "role": "StaticText",
+   "name": "10:35 AM sharp"
+  },
+  {
+   "role": "StaticText",
+   "name": "The sacred ceremony — please be seated by 10:00 AM."
+  },
+  {
+   "role": "StaticText",
+   "name": "GOOGLE"
+  },
+  {
+   "role": "StaticText",
+   "name": "APPLE / ICS"
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "వేదిక"
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "The Venue"
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "SRI SEETHA RAMA KALYANA MANDAPAM"
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "Malakpet, Hyderabad, Telangana 500062"
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "GET DIRECTIONS"
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "Bless us with your presence"
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "Your presence is the greatest blessing — please come, "
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "bless the couple, and celebrate with us."
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "#MEGHANAWEDSKARTHIK ✦ DECEMBER 6TH, 2026 ✦ #MEGHANAWEDSKARTHIK ✦ DECEMBER 6TH, 2026 ✦ #MEGHANAWEDSKARTHIK ✦ DECEMBER 6TH, 2026 ✦ #MEGHANAWEDSKARTHIK ✦ DECEMBER 6TH, 2026 ✦ #MEGHANAWEDSKARTHIK ✦ DECEMBER 6TH, 2026 ✦ #MEGHANAWEDSKARTHIK ✦ DECEMBER 6TH, 2026 ✦"
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "#MEGHANAWEDSKARTHIK ✦ DECEMBER 6TH, 2026 ✦ #MEGHANAWEDSKARTHIK ✦ DECEMBER 6TH, 2026 ✦ #MEGHANAWEDSKARTHIK ✦ DECEMBER 6TH, 2026 ✦ #MEGHANAWEDSKARTHIK ✦ DECEMBER 6TH, 2026 ✦ #MEGHANAWEDSKARTHIK ✦ DECEMBER 6TH, 2026 ✦ #MEGHANAWEDSKARTHIK ✦ DECEMBER 6TH, 2026 ✦"
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "MEGHANA"
+  },
+  {
+   "role": "InlineTextBox",
+   "name": " ♥ "
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "KARTHIK"
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "॥ శ్రీ మహాగణాధిపతయే నమః ॥"
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "We can't wait to "
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "celebrate with you"
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "WITH LOVE · "
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "THE "
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "LAKSHMINARAYANA FAMILY"
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "THE VENKATESWARLU FAMILY"
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "#MeghanaWedsKarthik"
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "ముహూర్తం"
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "Muhurtham"
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "Sunday, 6th December 2026"
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "10:35 AM sharp"
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "The sacred ceremony — please be seated by 10:00 AM."
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "GOOGLE"
+  },
+  {
+   "role": "InlineTextBox",
+   "name": "APPLE / ICS"
+  }
+ ],
+ "limitations": [
+  "Observation starts when REA attaches; prior network and console activity is unavailable.",
+  "Worker targets are a final inventory snapshot, not worker-session observation. Their attached flag describes any debugging client; this page-session collector does not observe worker network, console, or script events, and short-lived workers may be absent from the snapshot.",
+  "Raw network headers, bodies, cookies, storage values, console objects, and WebSocket payloads are never retained; explicitly requested primitive console text is retained verbatim, while payload captures retain value-free shapes.",
+  "Source maps are reported only as declarative URLs and are not fetched.",
+  "URL-less scripts and console events without an allowed source URL are excluded because their origin cannot be proven.",
+  "CDP discovery could not establish the target's debugger attachment state.",
+  "Browser host platform and architecture were not observed."
+ ]
+}

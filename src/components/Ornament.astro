@@ -1,0 +1,15 @@
+---
+// Original lotus divider: hairline · lotus · hairline
+interface Props { class?: string }
+const { class: cls = '' } = Astro.props;
+---
+<div class={`ornament ${cls}`} aria-hidden="true">
+  <span class="hairline"></span>
+  <svg viewBox="0 0 40 26" fill="currentColor">
+    <path d="M20 1c6 6 6.5 14 0 21-6.5-7-6-15 0-21Z" />
+    <path d="M20 22C12 21 5.5 15.5 3 8.5c8 .5 14.5 5.5 17 13.5Z" opacity=".8" />
+    <path d="M20 22c8-1 14.5-6.5 17-13.5-8 .5-14.5 5.5-17 13.5Z" opacity=".8" />
+    <ellipse cx="20" cy="24" rx="7" ry="1.6" />
+  </svg>
+  <span class="hairline"></span>
+</div>
