@@ -291,22 +291,22 @@ a { color: inherit; }
   position: fixed; z-index: 45; right: calc(16px + env(safe-area-inset-right)); bottom: calc(18px + env(safe-area-inset-bottom));
   width: 48px; height: 48px; display: grid; place-items: center; padding: 0; border-radius: 50%; cursor: pointer;
   color: var(--cream); background: linear-gradient(var(--maroon-600), var(--maroon-800));
-  border: 1px solid #d9b36a99; box-shadow: 0 0 0 4px #fdf8ea99, 0 10px 24px -8px rgba(90, 16, 16, .7);
+  border: 1px solid #d9b36a99; box-shadow: 0 0 0 3px #8d5c1580, 0 10px 24px -8px rgba(90, 16, 16, .7);
   -webkit-tap-highlight-color: transparent;
 }
 .music:active { transform: scale(.94); }
 .music:focus-visible { outline: 2px solid var(--gold-500); outline-offset: 4px; }
 .music__note { width: 20px; height: 20px; }
-.music__bars { display: none; align-items: flex-end; gap: 3px; height: 18px; }
-.music__bars i { width: 3px; height: 100%; border-radius: 2px; background: currentColor; transform-origin: bottom; animation: eq 1s ease-in-out infinite; }
-.music__bars i:nth-child(2) { animation-delay: -.3s; }
-.music__bars i:nth-child(3) { animation-delay: -.6s; }
-.music__bars i:nth-child(4) { animation-delay: -.15s; }
+.music__bars { display: none; width: 22px; height: 18px; fill: currentColor; } /* SVG: light shapes survive forced-dark filters */
+.music__bars rect { transform-box: fill-box; transform-origin: 50% 100%; animation: eq 1s ease-in-out infinite; }
+.music__bars rect:nth-child(2) { animation-delay: -.3s; }
+.music__bars rect:nth-child(3) { animation-delay: -.6s; }
+.music__bars rect:nth-child(4) { animation-delay: -.15s; }
 .music.is-on .music__note { display: none; }
-.music.is-on .music__bars { display: flex; }
+.music.is-on .music__bars { display: block; }
 @keyframes eq { 0%, 100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } }
 @keyframes ping { from { transform: scale(1); opacity: .9; } to { transform: scale(1.5); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .music__bars i { transform: scaleY(.7); } }
+@media (prefers-reduced-motion: reduce) { .music__bars rect { transform: scaleY(.7); } }
 
 /* ---------- English content (reference style: Marcellus caps + serif body) ---------- */
 .eyebrow[lang="en"] { font-family: var(--f-num); font-size: 11.5px; text-transform: uppercase; letter-spacing: .32em; }
@@ -394,7 +394,7 @@ a { color: inherit; }
 
 /* envelope: positioned without transforms/z-index on the wrapper, so the card can
    sit between its back and the front pocket in one stacking context */
-.env { position: absolute; left: calc(50% - var(--env-w, 300px) / 2); top: calc(54% - var(--env-h, 300px) / 2); width: var(--env-w, 300px); height: var(--env-h, 300px); }
+.env { position: absolute; left: calc(50% - var(--env-w, 300px) / 2); top: calc(var(--env-cy, 54%) - var(--env-h, 200px) / 2); width: var(--env-w, 300px); height: var(--env-h, 200px); }
 .env > * { opacity: 0; }
 .run .env > * { animation: env-in .9s var(--ease) 4.15s both; }
 @keyframes env-in { from { opacity: 0; transform: translateY(90px); } to { opacity: 1; transform: none; } }
@@ -425,8 +425,9 @@ a { color: inherit; }
 .stage.is-growing .stage__dust, .stage.is-growing::after { opacity: 0; transition: opacity .8s; }
 .stage.is-done { opacity: 0; transition: opacity .4s ease; pointer-events: none; }
 
-/* when the card lands, the page's matching heading is already in place */
-.from-intro .hero .invocation, .from-intro .hero .benediction, .from-intro .hero .lift, .from-intro .hero .names { animation: none; }
+/* when the card lands, the page's matching heading and artwork are already in place */
+.from-intro .hero .invocation, .from-intro .hero .benediction, .from-intro .hero .lift, .from-intro .hero .names, .from-intro .hero .hero__art { animation: none; }
+.gated .float { animation-play-state: paused; } /* couple holds still until the card lands, so there's no jump */
 
 /* the page underneath holds still until the card has landed */
 html.gated, html.gated body { overflow: hidden; }
@@ -452,19 +453,20 @@ html.gated, html.gated body { overflow: hidden; }
 
 /* ---------- forced-dark-proof text ----------
    Browser "darken websites" filters (Samsung Internet, Chrome, Android WebViews) invert
-   dark text colours but leave dark *backgrounds* untouched, and some apply even when the
-   page asks them not to. So dark text is painted as its colour clipped to the glyphs.
-   Light text on maroon (countdown, intro, buttons, pills) is kept as plain colour,
-   which those filters also leave alone. Renders identically when no filter is active. */
+   dark text colours, and some apply even when the page asks them not to. Text shadows are
+   left untouched, so dark text is painted as a solid shadow of its own colour (fill made
+   transparent). Unlike background-clip:text this is not clipped to the element box, so
+   Telugu below-base forms (్ర …) and vowel marks above the line render completely.
+   Light text on maroon (countdown, intro, buttons, pills) keeps plain colour, which those
+   filters also leave alone. Renders identically when no filter is active. */
 :where(h1, h2, h3, p, span, b, a, dt, dd, em, strong, .couple__knot):not(
-    .btn--gold, .btn--maroon, .ribbon, .person__role, .event__icon, .hairline, .icon-mask, .music__bars, .intro__hash, .num, .music,
+    .btn--gold, .btn--maroon, .ribbon, .person__role, .event__icon, .hairline, .icon-mask, .music__bars, .intro__hash, .num, .music, .outline-names,
     .btn--gold *, .btn--maroon *, .ribbon *, .person__role *, .event__icon *, .music *, .sec--maroon *, .intro *, .env *) {
-  background-image: linear-gradient(currentColor, currentColor);
-  -webkit-background-clip: text; background-clip: text;
   -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 0 currentColor;
 }
-.sec--maroon .unit { background-image: linear-gradient(currentColor, currentColor); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-@media (forced-colors: active) { * { -webkit-text-fill-color: currentColor !important; background-clip: border-box !important; } }
+.sec--maroon .unit { -webkit-text-fill-color: transparent; text-shadow: 0 0 0 currentColor; }
+@media (forced-colors: active) { * { -webkit-text-fill-color: currentColor !important; text-shadow: none !important; } }
 
 /* ---------- waiting for the tap on the seal ---------- */
 .env__hint { position: absolute; left: 0; right: 0; top: calc(100% + 26px); z-index: 5; text-align: center; opacity: 0; pointer-events: none;
