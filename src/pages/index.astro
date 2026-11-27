@@ -28,6 +28,7 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#f7efdb" />
+    <meta name="color-scheme" content="only light" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta property="og:type" content="website" />
@@ -45,9 +46,33 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
     <link rel="preload" as="font" type="font/ttf" href={url('/fonts/sree-krushnadevaraya.ttf')} crossorigin />
     <link rel="preload" as="font" type="font/ttf" href={url('/fonts/tiro-telugu.ttf')} crossorigin />
     <link rel="preload" as="font" type="font/ttf" href={url('/fonts/marcellus.ttf')} crossorigin />
-    <script is:inline>document.documentElement.classList.add('js')</script>
+    <script is:inline>document.documentElement.classList.add('js', 'gated')</script>
   </head>
   <body>
+    <!-- ============ OPENING COVER ============
+         The tap on "Open Invitation" is the user gesture every browser requires
+         before playing sound, so the song starts reliably at the moment of opening. -->
+    <div class="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+      <div class="gate__door gate__door--l" aria-hidden="true"></div>
+      <div class="gate__door gate__door--r" aria-hidden="true"></div>
+      <div class="gate__content">
+        <div class="toran" aria-hidden="true">
+          <div class="toran__drop toran__drop--still"><Pic name="garland" class="toran__img sway" sizes={garlandSizes} eager priority /></div>
+        </div>
+        <div class="gate__text">
+          <p class="invocation">{inv.invocation}</p>
+          <p id="gate-title" class="title gate__title">{inv.title}</p>
+          <p class="names__te gate__names"><span>{inv.groom.short}</span><span class="heart">❤</span><span>{inv.bride.short}</span></p>
+          <p class="gate__date" lang="en">{inv.muhurtham.weekday} · {inv.muhurtham.date}</p>
+          <button class="btn btn--gold gate__open" type="button" lang="en">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" /></svg>
+            Open Invitation
+          </button>
+          <p class="gate__hint" lang="en">Best experienced with sound on</p>
+        </div>
+      </div>
+    </div>
+
     <Petals />
 
     <main>
@@ -239,7 +264,7 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
     </main>
 
     <!-- background music -->
-    <audio id="bgm" src={url('/audio/wedding-song.m4a')} loop preload="auto" playsinline></audio>
+    <audio id="bgm" src={url('/audio/wedding-song.m4a')} loop preload="none" playsinline></audio>
     <button class="music" type="button" aria-pressed="false" aria-label="Background music" title="Background music">
       <svg class="music__note" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" /></svg>
       <span class="music__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
@@ -248,11 +273,13 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
 
     <script is:inline>
       (() => {
-        // ---- background music ----
-        // Starts immediately where the browser allows autoplay with sound; otherwise
-        // on the guest's very first tap/click/key (phones block sound until then).
+        // ---- opening cover + background music ----
+        const root = document.documentElement;
         const audio = document.getElementById('bgm');
         const btn = document.querySelector('.music');
+        const gate = document.querySelector('.gate');
+        const main = document.querySelector('main');
+        let started = false;
         let userPaused = false;
         const setUi = (on) => { btn.classList.toggle('is-on', on); btn.setAttribute('aria-pressed', String(on)); };
         const fadeIn = () => {
@@ -260,18 +287,41 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
           audio.volume = 0;
           const t = setInterval(() => { v = Math.min(0.8, v + 0.05); audio.volume = v; if (v >= 0.8) clearInterval(t); }, 80);
         };
-        const play = () => audio.play().then(() => { setUi(true); fadeIn(); stopWaiting(); });
+        // must be called synchronously inside a tap/click handler
+        const play = () => audio.play().then(() => { started = true; setUi(true); fadeIn(); stopWaiting(); });
+
+        // fallback: if a play() was ever refused, start on the next tap anywhere
         const gestureEvents = ['pointerup', 'touchend', 'click', 'keydown'];
         const onGesture = (e) => {
-          if (e.target.closest && e.target.closest('.music')) return; // the button handles itself
+          if (e.target.closest && e.target.closest('.music')) return;
           if (!userPaused && audio.paused) play().catch(() => {});
         };
         const stopWaiting = () => gestureEvents.forEach((t) => removeEventListener(t, onGesture, true));
-        gestureEvents.forEach((t) => addEventListener(t, onGesture, true));
-        play().catch(() => {
-          btn.classList.add('is-waiting'); // show the 'Tap for music' hint briefly
+        const waitForGesture = () => {
+          btn.classList.add('is-waiting');
           setTimeout(() => btn.classList.remove('is-waiting'), 5000);
-        }); // try right away
+          gestureEvents.forEach((t) => addEventListener(t, onGesture, true));
+        };
+
+        // Download the song into memory while the guest looks at the cover, so it
+        // starts instantly on tap (iOS ignores preload, so fetch it ourselves).
+        addEventListener('load', () => {
+          fetch(audio.src).then((r) => (r.ok ? r.blob() : Promise.reject())).then((b) => {
+            if (!started && audio.paused) { audio.src = URL.createObjectURL(b); audio.load(); }
+          }).catch(() => {});
+        });
+
+        if (gate) {
+          main.inert = true;
+          const open = () => {
+            play().catch(waitForGesture); // the tap itself unlocks audio
+            gate.classList.add('is-open');
+            root.classList.remove('gated');
+            main.inert = false;
+            setTimeout(() => gate.remove(), 1700);
+          };
+          gate.querySelector('.gate__open').addEventListener('click', open, { once: true });
+        }
 
         btn.addEventListener('click', () => {
           if (audio.paused) { userPaused = false; play().catch(() => {}); }
