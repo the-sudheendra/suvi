@@ -250,7 +250,7 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
       </section>
 
       <!-- ============ FOOTER ============ -->
-      <footer class="foot tex" aria-labelledby="inviters-title">
+      <footer class="foot tex" aria-labelledby="closing-title">
         <div class="marquee" aria-hidden="true">
           <div class="marquee__track">
             <span>{marquee.repeat(3)}</span><span>{marquee.repeat(3)}</span>
@@ -258,10 +258,7 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
         </div>
         <p class="outline-names" aria-hidden="true">{inv.groom.short} ♥ {inv.bride.short}</p>
         <div class="wrap center foot__body">
-          <p class="h3-te" id="inviters-title" data-reveal>{inv.inviters.heading}</p>
-          <p class="inviters" data-reveal style="--d:.1s" lang="en">{inv.inviters.names}<span>{inv.inviters.place}</span></p>
-          <div class="hairline short" data-reveal style="--d:.15s"></div>
-          <p class="closing" data-reveal style="--d:.2s">{inv.closingWord}</p>
+          <p class="closing" id="closing-title" data-reveal>{inv.closingWord}</p>
           <p class="names__en names__en--foot" lang="en" data-reveal style="--d:.25s">{inv.groom.latin} <span class="weds">weds</span> {inv.bride.latin}</p>
         </div>
         <div class="foot__art">

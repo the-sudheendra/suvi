@@ -52,12 +52,6 @@ export const invitation = {
     mapsQuery: 'Keerthi Gardens Function Palace, near Bhadrakali Temple, Warangal, Telangana',
   },
 
-  inviters: {
-    heading: 'ఆహ్వానించువారు',
-    names: 'Smt. Sandhya Rani & Sri Murugula Kashi Raju',
-    place: 'Banswada',
-  },
-
   closingWord: 'శుభమస్తు',
 };
 
