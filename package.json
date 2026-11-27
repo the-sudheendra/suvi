@@ -6,12 +6,15 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build && node scripts/subset-fonts.mjs",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "verify:fonts": "node scripts/verify-fonts.mjs",
+    "art": "node scripts/optimize-art.mjs"
   },
   "devDependencies": {
     "astro": "7.4.10",
-    "fontverter": "^2.1.0",
-    "harfbuzzjs": "^1.6.4",
-    "subset-font": "2.9.0"
+    "fontverter": "2.1.0",
+    "harfbuzzjs": "1.6.4",
+    "playwright-core": "1.65.0",
+    "sharp": "0.35.5"
   }
 }

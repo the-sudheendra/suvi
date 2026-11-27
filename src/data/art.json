@@ -1,0 +1,36 @@
+{
+  "garland": {
+    "width": 1536,
+    "height": 683,
+    "widths": [
+      640,
+      1080,
+      1536
+    ]
+  },
+  "couple": {
+    "width": 939,
+    "height": 1333,
+    "widths": [
+      360,
+      560,
+      760
+    ]
+  },
+  "mandap": {
+    "width": 1041,
+    "height": 903,
+    "widths": [
+      520,
+      800,
+      1041
+    ]
+  },
+  "texture": {
+    "width": 1024,
+    "height": 1340,
+    "widths": [
+      720
+    ]
+  }
+}

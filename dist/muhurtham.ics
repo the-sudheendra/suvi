@@ -1,19 +1,21 @@
 BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//Murugula Vivaham//Invitation//TE
+PRODID:-//Sudheendra Vidhatri//Invitation//EN
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
-UID:muhurtham-sudheendra-vidhatri@murugula-vivaham
+UID:muhurtham-sudheendra-vidhatri@wedding-invitation
 DTSTAMP:20261126T183000Z
 DTSTART:20261230T222600Z
 DTEND:20261231T002600Z
-SUMMARY:సుధీంద్ర – విధాత్రి వివాహ ముహూర్తం
-DESCRIPTION:వివాహ ముహూర్తం — గురువారం\, 31-12-2026\, ఉదయం 3:56 గంటలకు (బుధవారం రాత్రి తెల్లవారితే గురువారం)
-LOCATION:కీర్తి గార్డెన్స్ ఫంక్షన్ ప్యాలెస్\, శ్రీ భద్రకాళి ఆలయం దగ్గర\, వరంగల్
+SUMMARY:Sudheendra & Vidhatri — Wedding Muhurtham
+DESCRIPTION:Muhurtham — Thursday\, 31 December 2026\, 3:56 AM (Early hour
+ s of Thursday — please join us on Wednesday night)
+LOCATION:Keerthi Gardens Function Palace\, Near Sri Bhadrakali Temple\, War
+ angal
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:సుధీంద్ర – విధాత్రి వివాహ ముహూర్తం
+DESCRIPTION:Sudheendra & Vidhatri — Wedding Muhurtham
 TRIGGER:-P1D
 END:VALARM
 END:VEVENT

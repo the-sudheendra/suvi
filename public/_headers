@@ -1,0 +1,9 @@
+# Cloudflare Pages / Netlify headers
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/art/*
+  Cache-Control: public, max-age=2592000
+/*.ics
+  Content-Type: text/calendar; charset=utf-8
+/
+  Cache-Control: public, max-age=0, must-revalidate
