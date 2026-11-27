@@ -1,9 +1,10 @@
 import { defineConfig } from 'astro/config';
 
-// Set SITE_URL (e.g. https://sudheendra-weds-vidhatri.pages.dev) when building for
-// production so WhatsApp/Facebook link previews get an absolute og:image URL.
+// SITE_URL  — public origin, e.g. https://the-sudheendra.github.io (absolute og:image for link previews)
+// BASE_PATH — sub-path the site is served from, e.g. /suvi/ on GitHub Pages (defaults to /)
 export default defineConfig({
   site: process.env.SITE_URL || undefined,
+  base: process.env.BASE_PATH || '/',
   compressHTML: true,
   build: { inlineStylesheets: 'always' },
   devToolbar: { enabled: false },

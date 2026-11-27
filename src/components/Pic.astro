@@ -2,6 +2,7 @@
 // Responsive <picture> for the optimised artwork in public/art (see scripts/optimize-art.mjs).
 // width/height attributes reserve the box so nothing shifts while it loads.
 import art from '../data/art.json';
+import { url } from '../lib-url';
 interface Props {
   name: keyof typeof art;
   sizes: string;
@@ -12,14 +13,14 @@ interface Props {
 }
 const { name, sizes, alt = '', class: cls = '', eager = false, priority = false } = Astro.props;
 const a = art[name];
-const set = (ext: string) => a.widths.map((w) => `/art/${name}-${w}.${ext} ${w}w`).join(', ');
+const set = (ext: string) => a.widths.map((w) => `${url(`/art/${name}-${w}.${ext}`)} ${w}w`).join(', ');
 const h = Math.round((a.height / a.width) * a.widths[a.widths.length - 1]);
 ---
 <picture>
   <source type="image/avif" srcset={set('avif')} sizes={sizes} />
   <img
     class={cls}
-    src={`/art/${name}-${a.widths[a.widths.length - 1]}.webp`}
+    src={url(`/art/${name}-${a.widths[a.widths.length - 1]}.webp`)}
     srcset={set('webp')}
     sizes={sizes}
     width={a.widths[a.widths.length - 1]}

@@ -5,6 +5,7 @@ import art from '../data/art.json';
 import Petals from '../components/Petals.astro';
 import Ornament from '../components/Ornament.astro';
 import Icon from '../components/Icon.astro';
+import { url } from '../lib-url';
 import {
   invitation as inv,
   events,
@@ -16,8 +17,8 @@ import {
 const main = events[0];
 const title = `${inv.groom.short} ♥ ${inv.bride.short} — ${inv.title}`;
 const description = `${inv.groom.latin} & ${inv.bride.latin} · ${inv.muhurtham.weekday}, ${inv.muhurtham.date} · ${inv.muhurtham.time} · ${inv.venue.name}, Warangal`;
-const ogImage = Astro.site ? new URL('/og.jpg', Astro.site).href : '/og.jpg';
-const garlandSet = art.garland.widths.map((w) => `/art/garland-${w}.avif ${w}w`).join(', ');
+const ogImage = Astro.site ? new URL(url('/og.jpg'), Astro.site).href : url('/og.jpg');
+const garlandSet = art.garland.widths.map((w) => `${url(`/art/garland-${w}.avif`)} ${w}w`).join(', ');
 const garlandSizes = '(min-width: 640px) 100vw, 135vw';
 const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${inv.bride.short} ✦ ${inv.muhurtham.dateShort} ✦ `;
 ---
@@ -36,14 +37,14 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    {Astro.site && <meta property="og:url" content={Astro.site.href} />}
+    {Astro.site && <meta property="og:url" content={new URL(url('/'), Astro.site).href} />}
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href={url('/favicon.ico')} sizes="any" />
     <link rel="preload" as="image" type="image/avif" imagesrcset={garlandSet} imagesizes={garlandSizes} fetchpriority="high" />
     <!-- hero fonts; build step rewrites these to hashed, subset woff2 -->
-    <link rel="preload" as="font" type="font/ttf" href="/fonts/sree-krushnadevaraya.ttf" crossorigin />
-    <link rel="preload" as="font" type="font/ttf" href="/fonts/tiro-telugu.ttf" crossorigin />
-    <link rel="preload" as="font" type="font/ttf" href="/fonts/marcellus.ttf" crossorigin />
+    <link rel="preload" as="font" type="font/ttf" href={url('/fonts/sree-krushnadevaraya.ttf')} crossorigin />
+    <link rel="preload" as="font" type="font/ttf" href={url('/fonts/tiro-telugu.ttf')} crossorigin />
+    <link rel="preload" as="font" type="font/ttf" href={url('/fonts/marcellus.ttf')} crossorigin />
     <script is:inline>document.documentElement.classList.add('js')</script>
   </head>
   <body>
@@ -185,7 +186,7 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
                 </div>
                 <div class="event__actions">
                   <a class="btn btn--outline" href={googleCalendarUrl(ev)} target="_blank" rel="noopener"><Icon name="calendar-plus" />Google</a>
-                  <a class="btn btn--outline" href={`/${ev.id}.ics`} download={`${ev.id}.ics`}><Icon name="download" />Apple</a>
+                  <a class="btn btn--outline" href={url(`/${ev.id}.ics`)} download={`${ev.id}.ics`}><Icon name="download" />Apple</a>
                   <a class="btn btn--outline" href={directionsUrl(ev.mapsQuery)} target="_blank" rel="noopener"><Icon name="navigation" />Directions</a>
                 </div>
               </article>
@@ -238,7 +239,7 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
     </main>
 
     <!-- background music -->
-    <audio id="bgm" src="/audio/wedding-song.m4a" loop preload="auto" playsinline></audio>
+    <audio id="bgm" src={url('/audio/wedding-song.m4a')} loop preload="auto" playsinline></audio>
     <button class="music" type="button" aria-pressed="false" aria-label="Background music" title="Background music">
       <svg class="music__note" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" /></svg>
       <span class="music__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
