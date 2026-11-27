@@ -5,8 +5,8 @@ const url = process.argv[2] || 'http://127.0.0.1:4321/';
 const scenarios = [
   ['tap during glimpse (0.8s)', 800],
   ['tap during envelope (4.6s)', 4600],
-  ['tap after intro (9s)', 9000],
-  ['scroll only, no tap', null],
+  ['tap on waiting seal (7s)', 7000],
+  ['no tap (should wait at seal)', null],
 ];
 for (const engine of [chromium, webkit]) {
   for (const [name, at] of scenarios) {
@@ -17,8 +17,9 @@ for (const engine of [chromium, webkit]) {
     if (at !== null) { await page.waitForTimeout(at); await page.touchscreen.tap(195, 600); }
     else { await page.waitForTimeout(9000); await page.mouse.wheel(0, 1500); }
     await page.waitForTimeout(1500);
-    const r = await page.evaluate(() => { const a = document.getElementById('bgm'); return { playing: !a.paused && a.currentTime > 0, t: +a.currentTime.toFixed(2) }; });
-    console.log(`${engine.name().padEnd(8)} ${name.padEnd(30)} → ${r.playing ? 'PLAYING' : 'silent'} (t=${r.t})`);
+    if (at !== null) await page.waitForTimeout(4500); // let the unpacking finish
+    const r = await page.evaluate(() => { const a = document.getElementById('bgm'); return { playing: !a.paused && a.currentTime > 0, t: +a.currentTime.toFixed(2), opened: !document.querySelector('.stage'), waiting: !!document.querySelector('.stage.await-tap') }; });
+    console.log(`${engine.name().padEnd(8)} ${name.padEnd(32)} → ${r.playing ? 'PLAYING' : 'silent '} | ${r.opened ? 'card opened' : r.waiting ? 'waiting at seal' : 'intro running'}`);
     await browser.close();
   }
 }

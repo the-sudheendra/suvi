@@ -68,6 +68,7 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
         <div class="env__pocket-wrap"><div class="env__pocket"></div></div>
         <div class="env__flap-wrap"><div class="env__flap"></div></div>
         <div class="env__seal"><span>SuVi</span></div>
+        <p class="env__hint">Tap to open</p>
       </div>
       <!-- the card: a full-size replica of the top of the invitation, shown scaled down -->
       <div class="unpack-card">
@@ -343,7 +344,6 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
           const wait = (ms) => new Promise((r) => setTimeout(r, ms));
           const ease = 'cubic-bezier(.65, 0, .2, 1)';
           let done = false;
-          let skipping = false;
 
           // Envelope: a classic near-square on phones (wider on desktops). The card inside is
           // a full-screen replica of the page, scaled down and showing only its top part.
@@ -383,40 +383,46 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
               { duration: ms, easing: ease, fill: 'forwards' }
             ).finished.then(finish);
           };
-          const skip = () => {
-            if (done || skipping) return;
-            skipping = true;
-            const cur = getComputedStyle(card).transform;
-            card.getAnimations().forEach((a) => a.commitStyles?.() ?? 0);
-            card.getAnimations().forEach((a) => a.cancel());
-            grow(cur === 'none' ? at(geo()) : cur, 700);
-          };
-          stage.addEventListener('click', skip);
+          // The envelope waits for the guest's tap on the seal: that tap is the user gesture
+          // every phone requires before sound, so the music is guaranteed to start with it.
+          // A tap any earlier is remembered and the envelope opens as soon as it arrives.
+          let tapped = false;
+          let release;
+          const tapGate = new Promise((r) => (release = r));
+          stage.addEventListener('click', () => { tapped = true; release(); });
 
           const run = async () => {
-            if (reduce) { await wait(900); return finish(); }
+            if (reduce) {
+              stage.classList.add('await-tap');
+              if (!tapped) await tapGate;
+              return finish();
+            }
             const hash = stage.querySelector('.intro__hash');
             const intro = stage.querySelector('.intro');
             const off = intro.getBoundingClientRect().top + intro.offsetHeight / 2 - (hash.getBoundingClientRect().top + hash.offsetHeight / 2);
             stage.style.setProperty('--hash-off', off + 'px');
             stage.classList.add('run'); // CSS: glimpse + names (0–3.9s), envelope rises (4.15–5.05s)
-            await wait(5150); if (skipping) return;
+            await wait(5150);
+            if (!tapped) {
+              stage.classList.add('await-tap'); // seal glows, "Tap to open" appears
+              await tapGate;
+            }
+            stage.classList.remove('await-tap');
+            stage.classList.add('opening');
             const g = geo();
             card.style.transform = at(g);
             seal.animate([{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(1.12)', opacity: 1, offset: 0.35 }, { transform: 'scale(.6)', opacity: 0 }], { duration: 520, easing: 'ease-in', fill: 'forwards' });
-            await wait(380); if (skipping) return;
+            await wait(380);
             flap.animate([
               { transform: 'perspective(1000px) rotateX(0deg)', zIndex: 4 },
               { transform: 'perspective(1000px) rotateX(90deg)', zIndex: 4, offset: 0.5 },
               { transform: 'perspective(1000px) rotateX(90.1deg)', zIndex: 1, offset: 0.501 },
               { transform: 'perspective(1000px) rotateX(180deg)', zIndex: 1 },
             ], { duration: 760, easing: 'cubic-bezier(.45, 0, .25, 1)', fill: 'forwards' });
-            await wait(640); if (skipping) return;
+            await wait(640);
             card.style.opacity = 1;
             await card.animate([{ transform: at(g) }, { transform: at(g, g.lift) }], { duration: 950, easing: ease, fill: 'forwards' }).finished;
-            if (skipping) return;
-            await wait(220); if (skipping) return;
-            skipping = true; // nothing left to skip
+            await wait(220);
             grow(at(g, g.lift), 1250);
           };
           // wait (briefly) for the script font so the monogram never flashes in a fallback face
