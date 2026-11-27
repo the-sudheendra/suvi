@@ -28,7 +28,8 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#f7efdb" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="darkreader-lock" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta property="og:type" content="website" />
@@ -124,7 +125,7 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
               <p class="note">{inv.venue.address}</p>
             </div>
             <a class="btn btn--gold" href={googleCalendarUrl(main)} target="_blank" rel="noopener">
-              <Icon name="calendar-plus" stroke={2} />Add to Calendar
+              <Icon name="calendar-plus" stroke={2} paint="svg" />Add to Calendar
             </a>
           </div>
         </div>
@@ -208,7 +209,7 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
               <article class={`card event ${ev.ribbon ? 'event--main' : ''}`} data-reveal style={`--d:${i * 0.08}s`}>
                 {ev.ribbon && <span class="ribbon">{ev.ribbon}</span>}
                 <div class="event__head">
-                  <span class="event__icon"><Icon name={ev.icon} /></span>
+                  <span class="event__icon"><Icon name={ev.icon} paint="svg" /></span>
                   <div>
                     <p class="event__label">{ev.label}</p>
                     <h3 class="event__title">{ev.title}</h3>
@@ -243,7 +244,7 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
               <iframe title="Venue map" src={mapEmbedUrl(inv.venue.mapsQuery)} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
             </div>
             <a class="btn btn--maroon" href={directionsUrl(inv.venue.mapsQuery)} target="_blank" rel="noopener" lang="en">
-              <Icon name="navigation" stroke={2} />Get Directions
+              <Icon name="navigation" stroke={2} paint="svg" />Get Directions
             </a>
           </div>
         </div>
@@ -292,22 +293,41 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
           audio.volume = 0;
           const t = setInterval(() => { v = Math.min(0.8, v + 0.05); audio.volume = v; if (v >= 0.8) clearInterval(t); }, 80);
         };
-        const play = () => audio.play().then(() => { root.classList.add('music-started'); setUi(true); fadeIn(); stopWaiting(); });
+        // Music state machine. 'trying' must not block further attempts: a single tap fires
+        // pointerup → touchend → click, and some browsers only accept one of them as the
+        // permission to play sound. Earlier code skipped the later events while the first
+        // (refused) attempt was still pending, so the tap was wasted — "sometimes it plays".
+        let state = 'idle'; // idle | playing
+        const onPlaying = () => {
+          if (state === 'playing') return;
+          state = 'playing';
+          root.classList.add('music-started');
+          setUi(true);
+          fadeIn();
+          stopWaiting();
+        };
+        const play = () => {
+          if (state === 'playing' || userMuted) return Promise.resolve();
+          const pr = audio.play();
+          return (pr || Promise.resolve()).then(onPlaying);
+        };
+        audio.addEventListener('playing', onPlaying);
 
-        // Phones only allow sound after the first touch: listen for it anywhere.
-        const gestureEvents = ['pointerup', 'touchend', 'click', 'keydown'];
+        // Phones only allow sound after a tap: try on every event of every tap until it works.
+        const gestureEvents = ['pointerdown', 'pointerup', 'touchend', 'mousedown', 'click', 'keydown'];
         const onGesture = (e) => {
           if (e.target.closest && e.target.closest('.music')) return;
-          if (!userMuted && audio.paused) play().catch(() => {});
+          play().catch(() => {});
         };
         const stopWaiting = () => gestureEvents.forEach((t) => removeEventListener(t, onGesture, true));
         gestureEvents.forEach((t) => addEventListener(t, onGesture, true));
         play().catch(() => {}); // starts right away wherever autoplay with sound is allowed
 
-        // keep a local copy of the song so it starts instantly on the first touch
+        // Keep a local copy of the song so it starts instantly on the first tap (iOS ignores
+        // preload). Only swap the source while nothing is loading or playing.
         addEventListener('load', () => {
           fetch(audio.src).then((r) => (r.ok ? r.blob() : Promise.reject())).then((b) => {
-            if (audio.paused) { audio.src = URL.createObjectURL(b); audio.load(); }
+            if (state === 'idle' && audio.paused && audio.readyState < 2 && audio.networkState !== 2) { audio.src = URL.createObjectURL(b); audio.load(); }
           }).catch(() => {});
         });
 
@@ -404,8 +424,8 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
         }
 
         btn.addEventListener('click', () => {
-          if (audio.paused) { userMuted = false; play().catch(() => {}); }
-          else { userMuted = true; audio.pause(); setUi(false); }
+          if (audio.paused) { userMuted = false; state = 'idle'; play().catch(() => {}); }
+          else { userMuted = true; audio.pause(); state = 'idle'; setUi(false); }
         });
         let wasPlaying = false;
         document.addEventListener('visibilitychange', () => {

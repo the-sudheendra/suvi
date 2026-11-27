@@ -8,7 +8,8 @@
     "build": "astro build && node scripts/subset-fonts.mjs",
     "preview": "astro preview",
     "verify:fonts": "node scripts/verify-fonts.mjs",
-    "art": "node scripts/optimize-art.mjs"
+    "art": "node scripts/optimize-art.mjs",
+    "test:music": "node scripts/test-music.mjs"
   },
   "devDependencies": {
     "astro": "7.4.10",

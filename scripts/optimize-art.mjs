@@ -40,6 +40,13 @@ for (const j of jobs) {
     console.log(`${j.name.padEnd(8)} ${String(tw).padStart(5)}w  avif ${(avif.length / 1024).toFixed(1).padStart(6)} KB  webp ${(webp.length / 1024).toFixed(1).padStart(6)} KB`);
   }
 }
+// Ivory card paper: a lifted crop of the paper texture. Light surfaces are painted with
+// real paper images (not CSS colours) because forced-dark browser filters darken CSS
+// colours but leave photographic images alone.
+await sharp('assets/backgrounds/texture-bg.webp')
+  .extract({ left: 200, top: 300, width: 600, height: 600 }).resize(480, 480)
+  .modulate({ brightness: 1.055, saturation: 0.7 }).webp({ quality: 85 })
+  .toFile(path.join(out, 'paper-ivory.webp'));
 await fs.writeFile('src/data/art.json', JSON.stringify(meta, null, 2) + '\n');
 console.log(`wrote ${out}/ and src/data/art.json`);
 

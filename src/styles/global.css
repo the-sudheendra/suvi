@@ -27,15 +27,18 @@
   --f-script: 'Vibes', cursive;
   --f-num: 'Marcellus', 'Tiro', serif;
   --garland-w: 135vw; /* rendered width of the reference garland */
-  /* Declaring dark-mode support stops Chrome auto-dark, Android WebViews (WhatsApp,
-     Instagram) and Samsung Internet from algorithmically darkening/inverting the page.
-     The "dark" theme below deliberately uses the same light palette, so the
-     invitation looks identical whatever theme the phone or browser is set to. */
-  color-scheme: light dark;
+  /* Forced-dark features (Chrome "darken websites", Samsung Internet dark mode,
+     Android WebView darkening) only darken content whose *used* colour scheme is light,
+     and they often do so while still reporting a light preference to the page.
+     Declaring the scheme as dark-only means that filter never applies, in any mode.
+     Every colour on the page is set explicitly to the light palette, so nothing
+     visible depends on the browser's dark defaults. */
+  color-scheme: dark;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background-color: #f7efdb; color: #3d2b1f; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background-color: #f7efdb; color: #3d2b1f; scrollbar-color: #c99327 #f1e2c2; }
+button { color: inherit; }
 body {
   margin: 0;
   min-height: 100svh;
@@ -49,7 +52,7 @@ body {
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
-::selection { background: #b98a2f59; }
+::selection { background: #b98a2f59; color: #3d2b1f; -webkit-text-fill-color: #3d2b1f; }
 p, h1, h2, h3, dl, dd { margin: 0; }
 a { color: inherit; }
 
@@ -61,12 +64,15 @@ a { color: inherit; }
 .hairline { height: 1px; background: linear-gradient(90deg, transparent, var(--gold-500) 30%, var(--gold-300) 50%, var(--gold-500) 70%, transparent); }
 .hairline.short { width: 8rem; margin: 20px auto 0; }
 .hairline.my { margin: 20px 0; }
+/* card: ivory paper inside a 5px paper "mat", with gold hairlines. Painted with paper
+   images (not CSS colours) so forced-dark browser filters cannot darken it. */
 .card {
   position: relative;
-  background: #fdf8ead1;
-  border: 1px solid rgba(185, 138, 47, .45);
-  border-radius: 16px;
-  box-shadow: 0 0 0 4px #fdf8ea80, 0 0 0 5px #b98a2f47, 0 18px 40px -18px #5a340c59;
+  border: 5px solid transparent;
+  background: url('/art/paper-ivory.webp') center / 480px padding-box, url('/art/texture-720.webp') center / cover border-box;
+  border-radius: 18px;
+  outline: 1px solid #b98a2f73; outline-offset: -6px;
+  box-shadow: 0 0 0 1px #b98a2f59, 0 18px 40px -18px #5a340c59;
   padding: 24px;
 }
 .ornament { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 20px 0 26px; color: var(--gold-500); }
@@ -75,6 +81,7 @@ a { color: inherit; }
 .ornament--sm { margin: 16px 0; }
 .ornament--sm svg { width: 20px; height: 13px; }
 .icon { width: 20px; height: 20px; flex: none; }
+.icon-mask { display: inline-block; background-color: currentColor; vertical-align: middle; }
 .icon--maroon { color: var(--maroon-600); }
 .icon--xs { width: 14px; height: 14px; }
 
@@ -94,7 +101,7 @@ a { color: inherit; }
 .btn .icon { width: 17px; height: 17px; }
 .btn--gold { margin-top: 24px; color: var(--ivory); background: linear-gradient(var(--gold-400), var(--gold-700)); box-shadow: 0 10px 24px -10px rgba(154, 107, 31, .7); }
 .btn--maroon { margin-top: 20px; color: var(--cream); background: linear-gradient(var(--maroon-600), var(--maroon-800)); box-shadow: 0 10px 24px -10px rgba(109, 23, 23, .7); }
-.btn--outline { padding: 9px 8px; font-size: 13px; gap: 5px; color: var(--gold-700); background: #fdf8eab3; border: 1px solid #b98a2f99; }
+.btn--outline { padding: 9px 8px; font-size: 13px; gap: 5px; color: var(--gold-700); background: transparent; border: 1px solid #b98a2f99; }
 .btn--outline .icon { width: 14px; height: 14px; }
 .btn:focus-visible { outline: 2px solid var(--maroon-600); outline-offset: 3px; }
 
@@ -134,7 +141,7 @@ a { color: inherit; }
 .benediction { margin-top: 6px; font-size: 13.5px; color: var(--gold-700); }
 .diamond { display: inline-block; margin: 0 .55em; font-size: .7em; vertical-align: .15em; color: var(--gold-500); }
 .family { margin-top: 18px; font-family: var(--f-display); font-size: clamp(1.4rem, 6.4vw, 1.9rem); color: var(--gold-700); line-height: 1.4; }
-.title { margin-top: 14px; font-family: var(--f-display); font-weight: 400; font-size: clamp(2.6rem, 12.5vw, 3.3rem); line-height: 1.3; color: var(--maroon-700); text-shadow: 0 1px 0 #fff8e6; }
+.title { margin-top: 14px; font-family: var(--f-display); font-weight: 400; font-size: clamp(2.6rem, 12.5vw, 3.3rem); line-height: 1.3; color: var(--maroon-700); }
 .names { margin-top: 14px; }
 .names__te { display: flex; align-items: center; justify-content: center; gap: .35em; font-family: var(--f-display); font-size: clamp(1.9rem, 9vw, 3rem); line-height: 1.3; color: var(--ink); }
 .heart { font-family: var(--f-num); font-size: .5em; color: var(--gold-500); transform: translateY(.18em); }
@@ -175,9 +182,8 @@ a { color: inherit; }
 .sec { position: relative; padding: 80px 0; }
 /* reference paper texture */
 .tex { background: url('/art/texture-720.webp') center / cover; }
-.tex--80 { background: linear-gradient(#f7efdb33, #f7efdb33), url('/art/texture-720.webp') center / cover; }
-.tex--70 { background: linear-gradient(#f7efdb4d, #f7efdb4d), url('/art/texture-720.webp') center / cover; }
-.sec--band { background: linear-gradient(#f1e2c200, #f1e2c2cc 50%, #f1e2c200); }
+/* light CSS overlays would become dark veils under forced-dark filters, so sections use the paper image only */
+.tex--80, .tex--70, .sec--band, .sec--paper { background: url('/art/texture-720.webp') center / cover; }
 .sec--maroon { overflow: hidden; color: var(--cream); background: linear-gradient(var(--maroon-700), var(--maroon-800) 55%, var(--maroon-900)); }
 .glow-blob { position: absolute; left: 50%; top: 50%; width: 18rem; height: 18rem; margin: -9rem 0 0 -9rem; border-radius: 50%; background: radial-gradient(circle, #d9b36a40, #d9b36a00 70%); animation: glow 4.5s ease-in-out infinite; }
 
@@ -196,7 +202,7 @@ a { color: inherit; }
 /* countdown */
 .countdown { display: flex; justify-content: center; gap: 10px; margin-top: 34px; }
 .tile { width: 4.6rem; display: flex; flex-direction: column; align-items: center; padding: 12px 2px 10px; border-radius: 12px;
-  background: #fdf8ead1; border: 1px solid rgba(185, 138, 47, .45); box-shadow: 0 0 0 4px #fdf8ea26, 0 0 0 5px #d9b36a47, 0 18px 40px -18px #00000080; }
+  background: url('/art/paper-ivory.webp') center / 480px; border: 1px solid rgba(185, 138, 47, .45); box-shadow: 0 0 0 4px #fdf8ea26, 0 0 0 5px #d9b36a47, 0 18px 40px -18px #00000080; }
 .num { display: block; height: 38px; overflow: hidden; font-family: var(--f-num); font-weight: 600; font-size: 30px; line-height: 38px; font-variant-numeric: tabular-nums;
   background: linear-gradient(var(--maroon-600), var(--maroon-800)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .unit { margin-top: 2px; font-size: 11.5px; color: var(--gold-700); line-height: 1.4; }
@@ -216,7 +222,7 @@ a { color: inherit; }
 /* events */
 .events { display: grid; gap: 26px; margin-top: 40px; }
 .event { padding: 24px 20px 20px; }
-.event--main { box-shadow: 0 0 0 4px #fdf8ea80, 0 0 0 5px #8c232366, 0 18px 40px -18px #5a340c59; }
+.event--main { box-shadow: 0 0 0 1px #8c232366, 0 18px 40px -18px #5a340c59; outline-color: #8c232359; }
 .ribbon { position: absolute; top: 0; right: 0; padding: 3px 14px; border-radius: 0 15px 0 12px; font-size: 12.5px; color: var(--cream); background: var(--maroon-600); }
 .event__head { display: flex; gap: 16px; align-items: flex-start; }
 .event__icon { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 50%; color: var(--cream); background: linear-gradient(var(--maroon-600), var(--maroon-800)); box-shadow: 0 4px 10px -4px #5a101080; }
@@ -234,8 +240,8 @@ a { color: inherit; }
 .map iframe { display: block; width: 100%; height: 256px; border: 0; border-radius: 10px; filter: sepia(.28) saturate(.85) contrast(.95); }
 
 /* ---------- footer ---------- */
-.foot { position: relative; padding-top: 24px; background: linear-gradient(#f7efdb, #f7efdb00 40%, #e8d5ac99), url('/art/texture-720.webp') center / cover; overflow: hidden; }
-.marquee { overflow: hidden; border-block: 1px solid #b98a2f66; background: #fdf8ea99; padding: 10px 0; }
+.foot { position: relative; padding-top: 24px; background: url('/art/texture-720.webp') center / cover; overflow: hidden; }
+.marquee { overflow: hidden; border-block: 1px solid #8d5c1566; background: url('/art/paper-ivory.webp') center / 480px; padding: 10px 0; }
 .marquee__track { display: flex; width: max-content; animation: marquee 40s linear infinite; }
 .marquee__track span { padding-right: 0; font-size: 14px; color: var(--gold-700); white-space: pre; }
 @keyframes marquee { to { transform: translateX(-50%); } }
@@ -251,7 +257,7 @@ a { color: inherit; }
   .foot__art { animation: rise-in linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
   @keyframes rise-in { from { opacity: .2; transform: translateY(60px) scale(.94); } }
 }
-.foot__line { padding: 14px 16px calc(16px + env(safe-area-inset-bottom)); text-align: center; font-size: 12.5px; color: var(--ink-muted); background: #e9d6ae; }
+.foot__line { padding: 14px 16px calc(16px + env(safe-area-inset-bottom)); text-align: center; font-size: 12.5px; color: var(--ink-muted); }
 
 /* ---------- scroll reveals (JS adds .js / .in) ---------- */
 .js [data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity .85s var(--ease) var(--d, 0s), transform .85s var(--ease) var(--d, 0s); }
@@ -443,3 +449,19 @@ html.gated, html.gated body { overflow: hidden; }
   html, body { background-color: #f7efdb; color: #3d2b1f; }
   :root { --paper: #f7efdb; }
 }
+
+/* ---------- forced-dark-proof text ----------
+   Browser "darken websites" filters (Samsung Internet, Chrome, Android WebViews) invert
+   dark text colours but leave dark *backgrounds* untouched, and some apply even when the
+   page asks them not to. So dark text is painted as its colour clipped to the glyphs.
+   Light text on maroon (countdown, intro, buttons, pills) is kept as plain colour,
+   which those filters also leave alone. Renders identically when no filter is active. */
+:where(h1, h2, h3, p, span, b, a, dt, dd, em, strong, .couple__knot):not(
+    .btn--gold, .btn--maroon, .ribbon, .person__role, .event__icon, .hairline, .icon-mask, .music__bars, .intro__hash, .num, .music,
+    .btn--gold *, .btn--maroon *, .ribbon *, .person__role *, .event__icon *, .music *, .sec--maroon *, .intro *, .env *) {
+  background-image: linear-gradient(currentColor, currentColor);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.sec--maroon .unit { background-image: linear-gradient(currentColor, currentColor); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+@media (forced-colors: active) { * { -webkit-text-fill-color: currentColor !important; background-clip: border-box !important; } }
