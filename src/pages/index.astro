@@ -55,6 +55,7 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
          Tap anywhere to skip ahead (on phones, that first touch is also what lets music play). -->
     <div class="stage" aria-hidden="true">
       <div class="stage__dust"></div>
+      <p class="stage__music-hint" lang="en">♪ Tap anywhere for music</p>
       <div class="intro" lang="en">
         <p class="intro__hash">#SuVi</p>
         <p class="intro__of">The Wedding of</p>
@@ -68,7 +69,6 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
         <div class="env__pocket-wrap"><div class="env__pocket"></div></div>
         <div class="env__flap-wrap"><div class="env__flap"></div></div>
         <div class="env__seal"><span>SuVi</span></div>
-        <p class="env__hint">Tap to open</p>
       </div>
       <!-- the card: a full-size replica of the top of the invitation, shown scaled down -->
       <div class="unpack-card">
@@ -326,7 +326,10 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
         };
         const stopWaiting = () => gestureEvents.forEach((t) => removeEventListener(t, onGesture, true));
         gestureEvents.forEach((t) => addEventListener(t, onGesture, true));
-        play().catch(() => {}); // starts right away wherever autoplay with sound is allowed
+        // Start the song the moment the page loads wherever the browser allows sound without a
+        // tap (most laptops/desktops). Phones never do: there it starts on the first touch.
+        audio.preload = 'auto';
+        play().catch(() => { if (state !== 'playing') root.classList.add('needs-tap'); });
 
         // Keep a local copy of the song so it starts instantly on the first tap (iOS ignores
         // preload). Only swap the source while nothing is loading or playing.
@@ -396,31 +399,14 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
               { duration: ms, easing: ease, fill: 'forwards' }
             ).finished.then(finish);
           };
-          // The envelope waits for the guest's tap on the seal: that tap is the user gesture
-          // every phone requires before sound, so the music is guaranteed to start with it.
-          // A tap any earlier is remembered and the envelope opens as soon as it arrives.
-          let tapped = false;
-          let release;
-          const tapGate = new Promise((r) => (release = r));
-          stage.addEventListener('click', () => { tapped = true; release(); });
-
           const run = async () => {
-            if (reduce) {
-              stage.classList.add('await-tap');
-              if (!tapped) await tapGate;
-              return finish();
-            }
+            if (reduce) { await wait(1400); return finish(); }
             const hash = stage.querySelector('.intro__hash');
             const intro = stage.querySelector('.intro');
             const off = intro.getBoundingClientRect().top + intro.offsetHeight / 2 - (hash.getBoundingClientRect().top + hash.offsetHeight / 2);
             stage.style.setProperty('--hash-off', off + 'px');
             stage.classList.add('run'); // CSS: glimpse + names (0–3.9s), envelope rises (4.15–5.05s)
-            await wait(5150);
-            if (!tapped) {
-              stage.classList.add('await-tap'); // seal glows, "Tap to open" appears
-              await tapGate;
-            }
-            stage.classList.remove('await-tap');
+            await wait(5600); // the envelope settles, then opens by itself
             stage.classList.add('opening');
             seal.animate([{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(1.12)', opacity: 1, offset: 0.35 }, { transform: 'scale(.6)', opacity: 0 }], { duration: 520, easing: 'ease-in', fill: 'forwards' });
             await wait(380);

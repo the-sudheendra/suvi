@@ -468,20 +468,10 @@ html.gated, html.gated body { overflow: hidden; }
 .sec--maroon .unit { -webkit-text-fill-color: transparent; text-shadow: 0 0 0 currentColor; }
 @media (forced-colors: active) { * { -webkit-text-fill-color: currentColor !important; text-shadow: none !important; } }
 
-/* ---------- waiting for the tap on the seal ---------- */
-.env__hint { position: absolute; left: 0; right: 0; top: calc(100% + 26px); z-index: 5; text-align: center; opacity: 0; pointer-events: none;
-  font-family: var(--f-num); font-size: 12px; letter-spacing: .42em; text-transform: uppercase; color: #f1dca8; transition: opacity .6s ease; }
-.await-tap .env__hint { opacity: 1; animation: hint-breathe 2.4s ease-in-out infinite; }
-.opening .env__hint { opacity: 0; animation: none; }
-.await-tap .env__seal { opacity: 1; animation: seal-glow 2.2s ease-in-out infinite; cursor: pointer; } /* replaces env-in, so restate opacity */
-@keyframes seal-glow {
-  0%, 100% { transform: scale(1); box-shadow: 0 0 0 3px #5a1010, 0 0 0 4.5px #d9b36a, 0 0 0 7px #5a101088, 0 8px 18px #0008, 0 0 0 0 #ffd98a00; }
-  50% { transform: scale(1.06); box-shadow: 0 0 0 3px #5a1010, 0 0 0 4.5px #f1cf7a, 0 0 0 7px #5a101088, 0 8px 18px #0008, 0 0 28px 10px #ffd98a66; }
-}
-@keyframes hint-breathe { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) {
-  .env { display: block; }
-  .env > *:not(.env__hint) { display: none; }
-  .env__hint { top: auto; bottom: -40px; }
-  .await-tap .env__hint { animation: none; }
-}
+/* ---------- music hint (only when the browser blocked autoplay) ---------- */
+.stage__music-hint { position: absolute; left: 0; right: 0; bottom: calc(26px + env(safe-area-inset-bottom)); z-index: 6; margin: 0; text-align: center; pointer-events: none;
+  font-family: var(--f-num); font-size: 11.5px; letter-spacing: .3em; text-transform: uppercase; color: #f1dca8; opacity: 0; transition: opacity .5s ease; }
+.needs-tap .stage__music-hint { opacity: .85; animation: hint-breathe 2.4s ease-in-out 1s infinite; }
+.music-started .stage__music-hint { opacity: 0; animation: none; }
+@keyframes hint-breathe { 0%, 100% { opacity: .5; } 50% { opacity: .95; } }
+@media (prefers-reduced-motion: reduce) { .needs-tap .stage__music-hint { animation: none; } }
