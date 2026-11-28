@@ -20,6 +20,10 @@ const description = `${inv.groom.latin} & ${inv.bride.latin} · ${inv.muhurtham.
 const ogImage = Astro.site ? new URL(url('/og.jpg'), Astro.site).href : url('/og.jpg');
 const garlandSet = art.garland.widths.map((w) => `${url(`/art/garland-${w}.avif`)} ${w}w`).join(', ');
 const garlandSizes = '(min-width: 640px) 100vw, 135vw';
+const iv = inv.invitationText;
+// '31 December 2026' → { day: '31', month: 'December', year: '2026' }
+const [dDay, dMonth, dYear] = inv.muhurtham.date.split(' ');
+const dateParts = { day: dDay, month: dMonth, year: dYear };
 const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${inv.bride.short} ✦ ${inv.muhurtham.dateShort} ✦ `;
 ---
 <!doctype html>
@@ -76,6 +80,7 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
           <div class="toran"><div class="toran__drop"><Pic name="garland" class="toran__img" sizes={garlandSizes} eager priority /></div></div>
           <div class="wrap hero__inner">
             <p class="invocation">{inv.invocation}</p>
+            <div class="deities"><Pic name="shiva-family" class="deity" sizes="84px" eager /><Pic name="narasimha" class="deity" sizes="60px" eager /><Pic name="venkateswara" class="deity" sizes="48px" eager /></div>
             <p class="benediction">{inv.benediction.map((w, i) => <>{i > 0 && <span class="diamond">♦</span>}{w}</>)}</p>
             <div><h2 class="title">{inv.title}</h2></div>
             <div class="names"><p class="names__te"><span>{inv.groom.short}</span><span class="heart">❤</span><span>{inv.bride.short}</span></p></div>
@@ -98,6 +103,11 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
         </div>
         <div class="wrap hero__inner">
           <p class="invocation enter fade" style="--d:.15s">{inv.invocation}</p>
+          <div class="deities enter fade" style="--d:.18s">
+            <Pic name="shiva-family" class="deity" sizes="84px" alt="Lord Shiva, Goddess Parvati and Lord Ganapathi" eager />
+            <Pic name="narasimha" class="deity" sizes="60px" alt="Sri Lakshmi Narasimha Swamy" eager />
+            <Pic name="venkateswara" class="deity" sizes="48px" alt="Sri Venkateswara Swamy" eager />
+          </div>
           <p class="benediction enter rise" style="--d:.2s">
             {inv.benediction.map((w, i) => <>{i > 0 && <span class="diamond">♦</span>}{w}</>)}
           </p>
@@ -188,16 +198,56 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
         </div>
       </section>
 
-      <!-- ============ INVITATION ============ -->
-      <section class="sec tex tex--80" aria-labelledby="invite-title">
-        <div class="wrap center">
-          <header data-reveal>
-            <p class="eyebrow" lang="en">With Love &amp; Blessings</p>
-            <h2 id="invite-title" class="h2">{inv.invitationText.heading}</h2>
-            <Ornament />
-          </header>
-          <p class="prose prose--lg" data-reveal style="--d:.1s" lang="en">{inv.invitationText.body}</p>
-          <p class="mangalam" data-reveal style="--d:.2s">{inv.invitationText.closing}</p>
+      <!-- ============ INVITATION (the formal card, all English) ============ -->
+      <section class="sec tex tex--80 invite-sec" aria-labelledby="invite-title" lang="en">
+        <div class="wrap">
+          <article class="card invite" data-reveal>
+            {['tl', 'tr', 'bl', 'br'].map((c) => (
+              <svg class={`invite__corner invite__corner--${c}`} viewBox="0 0 48 48" aria-hidden="true">
+                <path d="M3 45V21C3 11 11 3 21 3h24" fill="none" stroke="currentColor" stroke-width="1.1" />
+                <path d="M9 45V24c0-8.3 6.7-15 15-15h21" fill="none" stroke="currentColor" stroke-width=".6" opacity=".6" />
+                <path d="M15 6c.9 2 2.8 3.1 5 3.1-2.2.1-4.1 1.2-5 3.2-.9-2-2.8-3.1-5-3.2 2.2 0 4.1-1.1 5-3.1Z" fill="currentColor" transform="translate(-1 6)" />
+              </svg>
+            ))}
+
+            <p class="invite__kicker" data-reveal style="--d:.1s">{iv.blessedBy}</p>
+            <p class="invite__deity" data-reveal style="--d:.15s">{iv.deity}</p>
+            <Ornament class="ornament--sm" />
+            <h2 id="invite-title" class="invite__title" data-reveal style="--d:.2s">{iv.heading}</h2>
+
+            <p class="invite__together" data-reveal style="--d:.1s">{iv.together}</p>
+
+            <div class="invite__couple">
+              <p class="invite__name" data-reveal style="--d:.1s"><span class="invite__prefix">{inv.groom.prefix}</span>{inv.groom.name}</p>
+              <p class="invite__of" data-reveal style="--d:.15s"><span>{iv.groomRelation}</span><span>{inv.groom.parents[0]}</span><span class="amp">&amp;</span><span>{inv.groom.parents[1]}</span></p>
+              <p class="invite__with" data-reveal style="--d:.2s" aria-label="with"><span class="hairline"></span>with<span class="hairline"></span></p>
+              <p class="invite__name" data-reveal style="--d:.1s"><span class="invite__prefix">{inv.bride.prefix}</span>{inv.bride.name}</p>
+              <p class="invite__of" data-reveal style="--d:.15s"><span>{iv.brideRelation}</span><span>{inv.bride.parents[0]}</span><span class="amp">&amp;</span><span>{inv.bride.parents[1]}</span></p>
+            </div>
+
+            <p class="invite__request" data-reveal>{iv.request}</p>
+
+            <div class="invite__when" data-reveal>
+              <div class="datebox">
+                <span class="datebox__side">{inv.muhurtham.weekday}</span>
+                <span class="datebox__day">{dateParts.day}</span>
+                <span class="datebox__side">{dateParts.month}<br />{dateParts.year}</span>
+              </div>
+              <p class="invite__time">{iv.muhurthamLabel} · {inv.muhurtham.time}</p>
+              <p class="invite__note">{inv.muhurtham.nightNote}</p>
+            </div>
+
+            <div class="invite__where" data-reveal>
+              <Icon name="map-pin" class="icon icon--maroon" />
+              <p class="invite__venue">{inv.venue.name}</p>
+              <p class="invite__addr">{inv.venue.address}</p>
+            </div>
+
+            <Ornament class="ornament--sm" />
+            <p class="invite__body" data-reveal>{iv.body}</p>
+            <p class="invite__signoff" data-reveal style="--d:.1s">{iv.signoff}</p>
+            <p class="invite__family" data-reveal style="--d:.2s">{inv.groom.latin} <span class="amp">&amp;</span> {inv.bride.latin}</p>
+          </article>
         </div>
       </section>
 
@@ -269,7 +319,7 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
         </div>
         <div class="foot__art">
           <Pic name="mandap" class="art-mandap" sizes="min(87vw, 560px)" />
-          <Pic name="couple" class="art-couple float" sizes="min(46vw, 300px)" alt={`${inv.groom.latin} and ${inv.bride.latin}`} />
+          <Pic name="couple2" class="art-couple art-couple--seated float" sizes="min(55vw, 360px)" alt={`${inv.groom.latin} and ${inv.bride.latin}`} />
         </div>
         <p class="foot__line">{inv.groom.short} ♥ {inv.bride.short} · {inv.muhurtham.dateShort}</p>
       </footer>

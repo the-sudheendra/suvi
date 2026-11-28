@@ -19,11 +19,11 @@ export const invitation = {
   },
   bride: {
     short: 'విధాత్రి',
-    latin: 'Vidhatri',
+    latin: 'Vidhathri',
     role: 'The Bride',
     prefix: 'Chi. La. Sow.',
-    name: 'Vidhatri',
-    parents: ['Sri Dandapanthula Saptagiri Sharma', 'Smt. Radhika'],
+    name: 'Vidhathri Sharma',
+    parents: ['Sri Dandapanthula Sapthagiri Sharma', 'Smt. Radhika'],
     relation: 'Eldest daughter of',
   },
 
@@ -37,11 +37,20 @@ export const invitation = {
     nightNote: 'Early hours of Thursday — Wednesday night',
   },
 
+  // the main invitation card (all English)
   invitationText: {
-    heading: 'వివాహ ఆహ్వానం',
+    blessedBy: 'With the divine blessings of',
+    deity: 'Sri Lakshmi Narasimha Swamy',
+    heading: 'Wedding Invitation',
+    // generic wording, so either family (or the couple) can share the same invitation
+    together: 'Together with their families',
+    groomRelation: 'eldest son of',
+    brideRelation: 'eldest daughter of',
+    request: 'joyfully request the honour of your presence, with your family, at their wedding',
+    muhurthamLabel: 'Muhurtham',
     body:
-      'At the auspicious muhurtham fixed by learned Vedic scholars, we cordially invite you and your family to attend the wedding, bless the newly-wed couple, accept our sandalwood and tambulam, and fill our hearts with joy.',
-    closing: 'మంగళం మహత్॥',
+      'At this auspicious muhurtham fixed by learned Vedic scholars, kindly grace the occasion, shower your blessings on the couple, and accept our sandalwood and tambulam.',
+    signoff: 'With love & warm regards',
   },
 
   venue: {
@@ -87,7 +96,7 @@ export const events: WeddingEvent[] = [
     startISO: '2026-12-31T03:56:00+05:30',
     endISO: '2026-12-31T05:56:00+05:30',
     icon: 'flame',
-    calendarTitle: 'Sudheendra & Vidhatri — Wedding Muhurtham',
+    calendarTitle: 'Sudheendra & Vidhathri — Wedding Muhurtham',
   },
   {
     id: 'vindu',
@@ -101,7 +110,7 @@ export const events: WeddingEvent[] = [
     startISO: '2027-01-02T19:00:00+05:30',
     endISO: '2027-01-02T22:00:00+05:30',
     icon: 'feast',
-    calendarTitle: 'Sudheendra & Vidhatri — Wedding Reception',
+    calendarTitle: 'Sudheendra & Vidhathri — Wedding Reception',
   },
 ];
 
@@ -135,7 +144,7 @@ export function icsFor(ev: WeddingEvent) {
   return [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Sudheendra Vidhatri//Invitation//EN',
+    'PRODID:-//Sudheendra Vidhathri//Invitation//EN',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
     'BEGIN:VEVENT',

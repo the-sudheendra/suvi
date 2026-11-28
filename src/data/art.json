@@ -17,6 +17,40 @@
       760
     ]
   },
+  "couple2": {
+    "width": 1199,
+    "height": 1190,
+    "widths": [
+      400,
+      640,
+      900
+    ]
+  },
+  "shiva-family": {
+    "width": 479,
+    "height": 372,
+    "widths": [
+      128,
+      192,
+      256
+    ]
+  },
+  "venkateswara": {
+    "width": 759,
+    "height": 1024,
+    "widths": [
+      96,
+      144
+    ]
+  },
+  "narasimha": {
+    "width": 350,
+    "height": 475,
+    "widths": [
+      96,
+      144
+    ]
+  },
   "mandap": {
     "width": 1041,
     "height": 903,

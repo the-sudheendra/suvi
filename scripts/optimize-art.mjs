@@ -14,6 +14,15 @@ const jobs = [
   { name: 'garland', src: 'assets/illustrations/garland-top.webp', widths: [640, 1080, 1536], trim: true, q: 40 },
   // the couple's own illustration; its 'transparent' background is a checkerboard baked into the pixels
   { name: 'couple', src: 'assets/illustrations/suvi_pic.png', widths: [360, 560, 760], trim: true, keyChecker: true },
+  // second couple illustration (seated on the swing-sofa) for the footer; also a baked-in checkerboard
+  { name: 'couple2', src: 'assets/illustrations/couple2.png', widths: [400, 640, 900], trim: true, keyChecker: true },
+  // small deity images under the invocation. Shiva–Parvati–Ganapathi was cut out of its painted
+  // background with macOS Vision: swift scripts/tools/vision-cutout.swift image.png shiva-family.subject.png
+  { name: 'shiva-family', src: 'assets/illustrations/shiva-family.subject.png', widths: [128, 192, 256], trim: true },
+  // Narasimha sits on opaque white, keyed out from the border
+  // Venkateswara is a temple photo (cut out the same way); fade its flat bottom edge into the paper
+  { name: 'venkateswara', src: 'assets/illustrations/venkateswara.subject.png', widths: [96, 144], trim: true, fadeBottom: 0.16 },
+  { name: 'narasimha', src: 'assets/illustrations/laxmi narashima.png', widths: [96, 144], trim: true, keyWhite: true },
   { name: 'mandap', src: 'assets/illustrations/mandap-footer.webp', widths: [520, 800, 1041], trim: true },
   // crop off the bottom strip, which has a lighter rectangle baked into the corner
   { name: 'texture', src: 'assets/backgrounds/texture-bg.webp', widths: [720], crop: { top: 0, left: 0, width: 1024, height: 1340 } },
@@ -22,9 +31,10 @@ const jobs = [
 const meta = {};
 let total = 0;
 for (const j of jobs) {
-  let img = j.keyChecker ? await removeChecker(j.src) : sharp(j.src);
+  let img = j.keyChecker ? await removeChecker(j.src) : j.keyWhite ? await removeChecker(j.src, { light: 238, spread: 18, enclosed: false }) : sharp(j.src);
   if (j.crop) img = img.extract(j.crop);
   if (j.trim) img = img.trim({ threshold: 1 });
+  if (j.fadeBottom) img = await fadeBottom(img, j.fadeBottom);
   const base = await img.toBuffer({ resolveWithObject: true });
   const { width, height } = base.info;
   meta[j.name] = { width, height, widths: [] };
@@ -50,12 +60,23 @@ await sharp('assets/backgrounds/texture-bg.webp')
 await fs.writeFile('src/data/art.json', JSON.stringify(meta, null, 2) + '\n');
 console.log(`wrote ${out}/ and src/data/art.json`);
 
+// Multiplies alpha by a ramp so the bottom `frac` of the image fades to transparent.
+async function fadeBottom(img, frac) {
+  const buf = await img.png().toBuffer();
+  const { width: W, height: H } = await sharp(buf).metadata();
+  const start = Math.round(H * (1 - frac));
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">` +
+    `<stop offset="${start / H}" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>` +
+    `<rect width="${W}" height="${H}" fill="url(#g)"/></svg>`;
+  return sharp(await sharp(buf).composite([{ input: Buffer.from(svg), blend: 'dest-in' }]).png().toBuffer());
+}
+
 // Turns a baked-in transparency checkerboard into real alpha.
 // Background = neutral (channel spread <= 10) light (min >= 190) pixels that are
 // connected to the image border, plus enclosed neutral patches that contain both
 // checker tones (~220 grey and ~255 white), e.g. gaps between arm and body.
 // Drawn outlines stop the fill, and warm creams/whites in the art are kept.
-async function removeChecker(src) {
+async function removeChecker(src, { light = 190, spread = 10, enclosed = true } = {}) {
   const { data, info } = await sharp(src).removeAlpha().raw().toBuffer({ resolveWithObject: true });
   const { width: W, height: H } = info;
   const N = W * H;
@@ -63,7 +84,7 @@ async function removeChecker(src) {
   for (let i = 0; i < N; i++) {
     const r = data[i * 3], g = data[i * 3 + 1], b = data[i * 3 + 2];
     const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
-    if (mx - mn <= 10 && mn >= 190) isBg[i] = 1;
+    if (mx - mn <= spread && mn >= light) isBg[i] = 1;
   }
   const label = new Int32Array(N); // 0 = unvisited
   const clear = new Uint8Array(N);
@@ -86,7 +107,7 @@ async function removeChecker(src) {
         if (n >= 0 && isBg[n] && !label[n]) { label[n] = next; stack[sp++] = n; }
       }
     }
-    const checker = size > 150 && grey / size > 0.15 && white / size > 0.15;
+    const checker = enclosed && size > 150 && grey / size > 0.15 && white / size > 0.15;
     if (border || checker) for (const i of members) clear[i] = 1;
   }
   const rgba = Buffer.alloc(N * 4);
@@ -98,6 +119,6 @@ async function removeChecker(src) {
   const alpha = await sharp(rgba, { raw: { width: W, height: H, channels: 4 } }).extractChannel(3).blur(0.6).raw().toBuffer();
   for (let i = 0; i < N; i++) rgba[i * 4 + 3] = Math.min(rgba[i * 4 + 3], alpha[i]);
   const png = await sharp(rgba, { raw: { width: W, height: H, channels: 4 } }).png().toBuffer();
-  await fs.writeFile(src.replace(/\.png$/, '.cutout.png'), png); // for inspection
+  if (enclosed) await fs.writeFile(src.replace(/\.png$/, '.cutout.png'), png); // for inspection
   return sharp(png);
 }
