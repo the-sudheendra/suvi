@@ -17,7 +17,8 @@ import {
 const main = events[0];
 const title = `${inv.groom.short} ♥ ${inv.bride.short} — ${inv.title}`;
 const description = `${inv.groom.latin} & ${inv.bride.latin} · ${inv.muhurtham.weekday}, ${inv.muhurtham.date} · ${inv.muhurtham.time} · ${inv.venue.name}, Warangal`;
-const ogImage = Astro.site ? new URL(url('/og.jpg'), Astro.site).href : url('/og.jpg');
+// ?v= changes whenever the preview image changes, so WhatsApp/Facebook fetch the new one
+const ogImage = (Astro.site ? new URL(url('/og.jpg'), Astro.site).href : url('/og.jpg')) + '?v=2';
 const garlandSet = art.garland.widths.map((w) => `${url(`/art/garland-${w}.avif`)} ${w}w`).join(', ');
 const garlandSizes = '(min-width: 640px) 100vw, 135vw';
 const iv = inv.invitationText;
