@@ -271,7 +271,7 @@ a { color: inherit; }
 .event__note { font-size: 13.5px; color: var(--ink-muted); }
 .event__place { display: flex; gap: 6px; margin-top: 8px; font-size: 14.5px; line-height: 1.6; color: var(--ink-soft); }
 .event__place .icon { margin-top: 4px; color: var(--maroon-600); }
-.event__actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 18px; }
+.event__actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 18px; }
 
 /* venue map */
 .map { margin-top: 30px; padding: 8px; overflow: hidden; }
@@ -353,6 +353,20 @@ a { color: inherit; }
 .hero__card .time { font-size: 15px; letter-spacing: .04em; }
 .venue-name { font-family: var(--f-num); font-size: 1.12rem; text-transform: uppercase; letter-spacing: .08em; line-height: 1.5; }
 .venue-name--lg { font-size: 1.2rem; }
+
+/* ---------- final polish: line breaks and small screens ---------- */
+.nw { white-space: nowrap; }
+/* no lone last words ("PALACE", "2026", "ఇంకా") in headings and short centred lines */
+.h2, .venue-name, .date, .event__date, .count-sub, .invite__kicker, .invite__signoff, .invite__venue, .invite__deity, .eyebrow, .note { text-wrap: balance; }
+@media (max-width: 359px) {
+  .hero__card .date { font-size: 1.2rem; letter-spacing: .08em; }
+  .h2 { font-size: 1.75rem; }
+  .event { padding: 22px 14px 16px; }
+  .event__actions { gap: 6px; }
+  .btn--outline { padding: 8px 4px; font-size: 12px; gap: 3px; }
+  .btn--outline .icon { width: 12px; height: 12px; }
+  .invite__kicker, .invite__signoff { letter-spacing: .16em; }
+}
 .count-sub { margin: 10px auto 0; max-width: 18rem; font-size: 14px; color: #f3e3c3b3; text-wrap: balance; }
 .count-date, .count-done { font-family: var(--f-num); letter-spacing: .12em; text-transform: uppercase; font-size: 12.5px; }
 .count-done { font-size: 1rem; text-transform: none; letter-spacing: .04em; }

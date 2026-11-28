@@ -34,7 +34,7 @@ export const invitation = {
     dateShort: '31-12-2026',
     time: '3:56 AM',
     // the muhurtham falls in the early hours, so guests arrive the night before
-    nightNote: 'Early hours of Thursday — Wednesday night',
+    nightNote: 'Early hours of Thursday',
   },
 
   // the main invitation card (all English)
@@ -89,7 +89,7 @@ export const events: WeddingEvent[] = [
     weekday: 'Thursday',
     date: '31 December 2026',
     time: '3:56 AM',
-    note: 'Early hours of Thursday — please join us on Wednesday night',
+    note: 'Early hours of Thursday',
     place: 'Keerthi Gardens Function Palace, Near Sri Bhadrakali Temple, Warangal',
     mapsQuery: invitation.venue.mapsQuery,
     startISO: '2026-12-31T03:56:00+05:30',
