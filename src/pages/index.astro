@@ -99,7 +99,7 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
           <div class="toran"><div class="toran__drop"><Pic name="garland" class="toran__img" sizes={garlandSizes} eager priority /></div></div>
           <div class="wrap hero__inner">
             <p class="invocation">{inv.invocation}</p>
-            <div class="deities"><Pic name="shiva-family" class="deity" sizes="84px" eager /><Pic name="narasimha" class="deity" sizes="60px" eager /><Pic name="venkateswara" class="deity" sizes="48px" eager /></div>
+            <div class="deities"><Pic name="shiva-family" class="deity" sizes="84px" eager /><Pic name="narasimha" class="deity" sizes="60px" eager /><Pic name="venkateswara" class="deity deity--standing" sizes="36px" eager /></div>
             <p class="benediction">{inv.benediction.map((w, i) => <>{i > 0 && <span class="diamond">♦</span>}{w}</>)}</p>
             <div><h2 class="title">{inv.title}</h2></div>
             <div class="names"><p class="names__te"><span>{inv.groom.short}</span><span class="heart">❤</span><span>{inv.bride.short}</span></p></div>
@@ -127,7 +127,7 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
           <div class="deities enter fade" style="--d:.18s">
             <Pic name="shiva-family" class="deity" sizes="84px" alt="Lord Shiva, Goddess Parvati and Lord Ganapathi" eager />
             <Pic name="narasimha" class="deity" sizes="60px" alt="Sri Lakshmi Narasimha Swamy" eager />
-            <Pic name="venkateswara" class="deity" sizes="48px" alt="Sri Venkateswara Swamy" eager />
+            <Pic name="venkateswara" class="deity deity--standing" sizes="36px" alt="Sri Venkateswara Swamy" eager />
           </div>
           <p class="benediction enter rise" style="--d:.2s">
             {inv.benediction.map((w, i) => <>{i > 0 && <span class="diamond">♦</span>}{w}</>)}

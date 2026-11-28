@@ -20,8 +20,9 @@ const jobs = [
   // background with macOS Vision: swift scripts/tools/vision-cutout.swift image.png shiva-family.subject.png
   { name: 'shiva-family', src: 'assets/illustrations/shiva-family.subject.png', widths: [128, 192, 256], trim: true },
   // Narasimha sits on opaque white, keyed out from the border
-  // Venkateswara is a temple photo (cut out the same way); fade its flat bottom edge into the paper
-  { name: 'venkateswara', src: 'assets/illustrations/venkateswara.subject.png', widths: [96, 144], trim: true, fadeBottom: 0.16 },
+  // Venkateswara: the centre figure of 'image copy.png', cropped from its arch and cut out the same
+  // way, with the chakra (which touched the arch) restored from the original
+  { name: 'venkateswara', src: 'assets/illustrations/venkateswara.subject.png', widths: [64, 96, 128], trim: true },
   { name: 'narasimha', src: 'assets/illustrations/laxmi narashima.png', widths: [96, 144], trim: true, keyWhite: true },
   { name: 'mandap', src: 'assets/illustrations/mandap-footer.webp', widths: [520, 800, 1041], trim: true },
   // crop off the bottom strip, which has a lighter rectangle baked into the corner

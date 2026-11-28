@@ -36,11 +36,12 @@
     ]
   },
   "venkateswara": {
-    "width": 759,
-    "height": 1024,
+    "width": 318,
+    "height": 779,
     "widths": [
+      64,
       96,
-      144
+      128
     ]
   },
   "narasimha": {

@@ -141,6 +141,7 @@ a { color: inherit; }
 /* Shiva–Parvati–Ganapathi, Lakshmi Narasimha and Venkateswara, small and side by side under the invocation */
 .deities { display: flex; justify-content: center; align-items: flex-end; gap: clamp(18px, 7vw, 44px); margin-top: 8px; }
 .deity { display: block; height: 64px; width: auto; user-select: none; pointer-events: none; }
+.deity--standing { height: 84px; } /* Venkateswara stands; the others are seated */
 .benediction { margin-top: 6px; font-size: 13.5px; color: var(--gold-700); }
 .diamond { display: inline-block; margin: 0 .55em; font-size: .7em; vertical-align: .15em; color: var(--gold-500); }
 .family { margin-top: 18px; font-family: var(--f-display); font-size: clamp(1.4rem, 6.4vw, 1.9rem); color: var(--gold-700); line-height: 1.4; }
