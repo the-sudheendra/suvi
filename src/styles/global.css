@@ -166,7 +166,15 @@ a { color: inherit; }
 .note { font-size: 13.5px; color: var(--ink-muted); line-height: 1.6; }
 .venue-name { font-family: var(--f-display); font-size: 1.3rem; line-height: 1.45; color: var(--ink); }
 .venue-name--lg { margin-top: 12px; font-size: 1.45rem; }
-.scroll-cue { position: absolute; left: 0; right: 0; bottom: 22px; display: flex; justify-content: center; color: var(--gold-700); z-index: 2; }
+/* scroll cue: a minimal hint, just a small gold arrow bobbing at the bottom centre */
+.cue { position: fixed; z-index: 44; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom));
+  width: 40px; height: 40px; display: grid; place-items: center; padding: 0; border: 0; background: none; cursor: pointer;
+  color: var(--gold-700); opacity: 0; pointer-events: none; transform: translate(-50%, 12px); transition: opacity .5s ease, transform .6s var(--ease);
+  -webkit-tap-highlight-color: transparent; }
+.cue__icon { width: 26px; height: 26px; animation: bob 1.8s ease-out infinite; filter: drop-shadow(0 0 3px #fdf8ea); }
+.velvet .cue__icon { filter: drop-shadow(0 0 3px #220505); }
+.cue-on .cue { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
+.cue:focus-visible { outline: 2px solid var(--gold-700); outline-offset: 2px; border-radius: 50%; }
 .bob { animation: bob 1.8s ease-out infinite; }
 @keyframes bob { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(10px); opacity: 0; } 100% { opacity: 0; } }
 
@@ -496,8 +504,8 @@ html.gated, html.gated body { overflow: hidden; }
    Light text on maroon (countdown, intro, buttons, pills) keeps plain colour, which those
    filters also leave alone. Renders identically when no filter is active. */
 :where(h1, h2, h3, p, span, b, a, dt, dd, em, strong):not(
-    .btn--gold, .btn--maroon, .ribbon, .event__icon, .hairline, .icon-mask, .music__bars, .intro__hash, .num, .music, .outline-names,
-    .btn--gold *, .btn--maroon *, .ribbon *, .event__icon *, .music *, .sec--maroon *, .intro *, .env *) {
+    .btn--gold, .btn--maroon, .ribbon, .event__icon, .hairline, .icon-mask, .music__bars, .intro__hash, .num, .music, .cue, .outline-names,
+    .btn--gold *, .btn--maroon *, .ribbon *, .event__icon *, .music *, .cue *, .sec--maroon *, .intro *, .env *) {
   -webkit-text-fill-color: transparent;
   text-shadow: 0 0 0 currentColor;
 }
