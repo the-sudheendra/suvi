@@ -500,68 +500,68 @@ html.gated, html.gated body { overflow: hidden; }
 
 /* =====================================================================
    DARK MODE — "velvet" theme
-   Phones in dark mode get a deliberately dark version of the same card:
+   html.velvet (set by the inline script in <head>: phones in dark mode, and
+   Samsung Internet always) gets a deliberately dark version of the same card:
    maroon velvet surfaces, gold headings, cream text. Besides looking right in
-   dark mode, this is what survives forced-dark browsers (Samsung Internet's
-   dark mode ignores every opt-out): those filters dim images, darken LIGHT
-   backgrounds and lighten DARK text, but leave dark backgrounds and light text
-   alone. So in this theme: no paper images, no light backgrounds, no dark text,
+   dark mode, this is what survives forced-dark browsers. Samsung Internet's
+   dark mode ignores every opt-out AND reports a light preference, so it cannot
+   be detected, so Samsung Internet always gets this theme. Those filters dim
+   images, darken LIGHT backgrounds and lighten DARK text, but leave dark
+   backgrounds and light text alone. So in this theme: no paper images, no light backgrounds, no dark text,
    no gradient-clipped (foil) text.
    ===================================================================== */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #2a0707;
-    --ink: #f6e8cc;
-    --ink-soft: #ecdab6;
-    --ink-muted: #d2bc93;
-    --gold-700: #dcb76c;
-    --d-head: #f2d083;   /* was maroon headings */
-    --d-accent: #f6bfa4; /* was maroon accents (times, dates, invocation) */
-    --d-velvet: radial-gradient(ellipse 140% 60% at 50% 0%, #4a0f0f 0%, #300808 55%, #220505 100%);
-  }
-  html { background-color: #220505; color: #f6e8cc; scrollbar-color: #9a6b1f #220505; }
-  body { background-color: #220505; color: var(--ink); }
-  ::selection { background: #d9b36a59; color: #fff6e0; -webkit-text-fill-color: #fff6e0; }
-
-  /* surfaces */
-  .tex, .tex--80, .tex--70, .sec--band, .sec--paper { background: var(--d-velvet); }
-  .hero.tex { background: radial-gradient(ellipse 120% 70% at 50% 62%, #5e1717 0%, #3a0b0b 45%, #240606 100%); }
-  .foot { background: radial-gradient(ellipse 130% 60% at 50% 100%, #551414 0%, #300808 55%, #220505 100%); }
-  .sec--band, .tex--70 { border-top: 1px solid #d9b36a26; }
-  .card {
-    background: linear-gradient(165deg, #461111, #2f0909 70%) padding-box,
-                linear-gradient(160deg, #7a5418, #3b2708 50%, #7a5418) border-box;
-    outline-color: #d9b36a59;
-    box-shadow: 0 0 0 1px #d9b36a40, 0 22px 44px -18px #000000cc;
-  }
-  .event--main { box-shadow: 0 0 0 1px #d9b36a80, 0 22px 44px -18px #000000cc; outline-color: #d9b36a80; }
-  .tile { background: linear-gradient(#461111, #2f0909); border-color: #d9b36a80; box-shadow: 0 0 0 3px #d9b36a1f, 0 18px 40px -18px #000000cc; }
-  .marquee { background: #3a0b0b; border-block-color: #d9b36a4d; }
-  .panchang div { background: #3a0b0b; border-color: #d9b36a4d; }
-  .hairline { background: linear-gradient(90deg, transparent, #a87a2a 30%, #b98a2f 50%, #a87a2a 70%, transparent); }
-  .map iframe { filter: brightness(.82) sepia(.3) saturate(.85); }
-
-  /* buttons and badges: deep gold / maroon fills with light text */
-  .btn--gold { color: #fff3d6; background: linear-gradient(#a8741f, #6f4c12); box-shadow: 0 10px 24px -10px #000000b3, inset 0 0 0 1px #f2d08355; }
-  .btn--maroon { box-shadow: 0 10px 24px -10px #000000b3, inset 0 0 0 1px #d9b36a66; }
-  .btn--outline { color: #e6c47e; border-color: #d9b36a80; }
-  .ribbon { background: #8a5e18; color: #fff3d6; }
-  .event__icon { box-shadow: 0 0 0 1px #d9b36a99, 0 4px 10px -4px #000000b3; }
-  .icon-mask { background-color: #b98a2f; } /* mask icons paint as a background: keep them mid-gold */
-
-  /* text that was maroon */
-  .h2, .subhead, .title, .verse, .panchang dd, .closing,
-  .invite__title, .invite__name, .invite__family, .datebox, .datebox__day { color: var(--d-head); }
-  .invocation, .time, .invite__deity, .invite__time, .event__date { color: var(--d-accent); }
-  .outline-names { -webkit-text-stroke-color: #d9b36a73; }
-
-  /* foil (gradient-clipped) text → solid gold; forced-dark filters turn the gradient dark */
-  .foil, .intro__hash, .intro__name b, .env__seal span, .num {
-    background: none; -webkit-background-clip: border-box; background-clip: border-box;
-    color: #f3d38a; -webkit-text-fill-color: #f3d38a;
-  }
-  .num { color: #f2d083; -webkit-text-fill-color: #f2d083; }
-
-  /* CSS-coloured petals become brown blobs under forced dark; the intro sparkles stay */
-  .petals { display: none; }
+html.velvet {
+  --paper: #2a0707;
+  --ink: #f6e8cc;
+  --ink-soft: #ecdab6;
+  --ink-muted: #d2bc93;
+  --gold-700: #dcb76c;
+  --d-head: #f2d083;   /* was maroon headings */
+  --d-accent: #f6bfa4; /* was maroon accents (times, dates, invocation) */
+  --d-velvet: radial-gradient(ellipse 140% 60% at 50% 0%, #4a0f0f 0%, #300808 55%, #220505 100%);
 }
+html.velvet { background-color: #220505; color: #f6e8cc; scrollbar-color: #9a6b1f #220505; }
+.velvet body { background-color: #220505; color: var(--ink); }
+.velvet ::selection { background: #d9b36a59; color: #fff6e0; -webkit-text-fill-color: #fff6e0; }
+
+/* surfaces */
+.velvet .tex, .velvet .tex--80, .velvet .tex--70, .velvet .sec--band, .velvet .sec--paper { background: var(--d-velvet); }
+.velvet .hero.tex { background: radial-gradient(ellipse 120% 70% at 50% 62%, #5e1717 0%, #3a0b0b 45%, #240606 100%); }
+.velvet .foot { background: radial-gradient(ellipse 130% 60% at 50% 100%, #551414 0%, #300808 55%, #220505 100%); }
+.velvet .sec--band, .velvet .tex--70 { border-top: 1px solid #d9b36a26; }
+.velvet .card {
+  background: linear-gradient(165deg, #461111, #2f0909 70%) padding-box,
+              linear-gradient(160deg, #7a5418, #3b2708 50%, #7a5418) border-box;
+  outline-color: #d9b36a59;
+  box-shadow: 0 0 0 1px #d9b36a40, 0 22px 44px -18px #000000cc;
+}
+.velvet .event--main { box-shadow: 0 0 0 1px #d9b36a80, 0 22px 44px -18px #000000cc; outline-color: #d9b36a80; }
+.velvet .tile { background: linear-gradient(#461111, #2f0909); border-color: #d9b36a80; box-shadow: 0 0 0 3px #d9b36a1f, 0 18px 40px -18px #000000cc; }
+.velvet .marquee { background: #3a0b0b; border-block-color: #d9b36a4d; }
+.velvet .panchang div { background: #3a0b0b; border-color: #d9b36a4d; }
+.velvet .hairline { background: linear-gradient(90deg, transparent, #a87a2a 30%, #b98a2f 50%, #a87a2a 70%, transparent); }
+.velvet .map iframe { filter: brightness(.82) sepia(.3) saturate(.85); }
+
+/* buttons and badges: deep gold / maroon fills with light text */
+.velvet .btn--gold { color: #fff3d6; background: linear-gradient(#a8741f, #6f4c12); box-shadow: 0 10px 24px -10px #000000b3, inset 0 0 0 1px #f2d08355; }
+.velvet .btn--maroon { box-shadow: 0 10px 24px -10px #000000b3, inset 0 0 0 1px #d9b36a66; }
+.velvet .btn--outline { color: #e6c47e; border-color: #d9b36a80; }
+.velvet .ribbon { background: #8a5e18; color: #fff3d6; }
+.velvet .event__icon { box-shadow: 0 0 0 1px #d9b36a99, 0 4px 10px -4px #000000b3; }
+.velvet .icon-mask { background-color: #b98a2f; } /* mask icons paint as a background: keep them mid-gold */
+
+/* text that was maroon */
+.velvet .h2, .velvet .subhead, .velvet .title, .velvet .verse, .velvet .panchang dd, .velvet .closing, .velvet .invite__title, .velvet .invite__name, .velvet .invite__family, .velvet .datebox, .velvet .datebox__day { color: var(--d-head); }
+.velvet .invocation, .velvet .time, .velvet .invite__deity, .velvet .invite__time, .velvet .event__date { color: var(--d-accent); }
+.velvet .outline-names { -webkit-text-stroke-color: #d9b36a73; }
+
+/* foil (gradient-clipped) text → solid gold; forced-dark filters turn the gradient dark */
+.velvet .foil, .velvet .intro__hash, .velvet .intro__name b, .velvet .env__seal span, .velvet .num {
+  background: none; -webkit-background-clip: border-box; background-clip: border-box;
+  color: #f3d38a; -webkit-text-fill-color: #f3d38a;
+}
+.velvet .num { color: #f2d083; -webkit-text-fill-color: #f2d083; }
+
+/* CSS-coloured petals become brown blobs under forced dark; the intro sparkles stay */
+.velvet .petals { display: none; }
+

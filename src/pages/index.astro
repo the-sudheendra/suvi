@@ -31,8 +31,7 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#f7efdb" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#220505" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f7efdb" />
     <meta name="color-scheme" content="dark" />
     <meta name="darkreader-lock" />
     <title>{title}</title>
@@ -53,7 +52,24 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
     <link rel="preload" as="font" type="font/ttf" href={url('/fonts/tiro-telugu.ttf')} crossorigin />
     <link rel="preload" as="font" type="font/ttf" href={url('/fonts/marcellus.ttf')} crossorigin />
     <link rel="preload" as="font" type="font/ttf" href={url('/fonts/great-vibes.ttf')} crossorigin />
-    <script is:inline>document.documentElement.classList.add('js', 'gated')</script>
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        root.classList.add('js', 'gated');
+        // Velvet (dark) theme: for phones in dark mode, and always in Samsung Internet, whose
+        // dark mode darkens pages while still reporting a light preference (undetectable), and
+        // leaves an already-dark page alone. Set before first paint, so there is no flash.
+        const dark = matchMedia('(prefers-color-scheme: dark)');
+        const samsung = /SamsungBrowser/i.test(navigator.userAgent);
+        const apply = () => {
+          const on = samsung || dark.matches;
+          root.classList.toggle('velvet', on);
+          document.querySelector('meta[name="theme-color"]')?.setAttribute('content', on ? '#220505' : '#f7efdb');
+        };
+        apply();
+        dark.addEventListener?.('change', apply);
+      })();
+    </script>
   </head>
   <body>
     <!-- ============ INTRO: glimpse → envelope → card unpacks into the page ============

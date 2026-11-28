@@ -84,7 +84,6 @@ export type WeddingEvent = {
 export const events: WeddingEvent[] = [
   {
     id: 'muhurtham',
-    ribbon: 'Main Ceremony',
     label: 'Wedding',
     title: 'Muhurtham',
     weekday: 'Thursday',
