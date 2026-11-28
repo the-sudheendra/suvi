@@ -256,16 +256,6 @@ a { color: inherit; }
 .count-done { margin-top: 30px; font-family: var(--f-display); font-size: 1.4rem; color: var(--cream); }
 .count-date { margin-top: 16px; font-size: 14px; color: #d9b36ae6; }
 
-/* couple */
-.couple { display: grid; gap: 14px; }
-.couple__knot { font-size: 30px; line-height: 1; color: var(--gold-500); }
-.person { padding: 28px 20px 24px; }
-.person__role { display: inline-block; padding: 2px 14px; border-radius: 999px; font-size: 13px; color: var(--cream); background: linear-gradient(var(--maroon-600), var(--maroon-800)); }
-.person__name { margin-top: 14px; font-family: var(--f-display); font-weight: 400; font-size: clamp(1.7rem, 8vw, 2.1rem); line-height: 1.35; color: var(--maroon-700); }
-.person__prefix { font-size: .62em; color: var(--gold-700); }
-.person__latin { font-family: var(--f-script); font-size: 1.9rem; line-height: 1.2; color: var(--gold-700); }
-.person__parents { margin-top: 14px; display: flex; flex-direction: column; font-size: 15.5px; line-height: 1.8; color: var(--ink-soft); }
-
 /* events */
 .events { display: grid; gap: 26px; margin-top: 40px; }
 .event { padding: 24px 20px 20px; }
@@ -366,11 +356,6 @@ a { color: inherit; }
 .count-date, .count-done { font-family: var(--f-num); letter-spacing: .12em; text-transform: uppercase; font-size: 12.5px; }
 .count-done { font-size: 1rem; text-transform: none; letter-spacing: .04em; }
 .unit { font-family: var(--f-num); font-size: 10px; text-transform: uppercase; letter-spacing: .2em; }
-.person__role { font-family: var(--f-num); font-size: 11px; text-transform: uppercase; letter-spacing: .25em; padding: 3px 14px; }
-.person__name { font-family: var(--f-num); font-size: 1.45rem; letter-spacing: .02em; }
-.person__relation { margin-top: 14px; font-size: 13.5px; font-style: italic; color: var(--gold-700); }
-/* both parents in one line, same weight */
-.person__parents { margin-top: 4px; display: block; font-family: var(--f-num); font-size: 1.05rem; line-height: 1.6; color: var(--ink); }
 .prose[lang="en"] { font-size: 16.5px; line-height: 1.9; }
 .ribbon { font-family: var(--f-num); font-size: 10px; text-transform: uppercase; letter-spacing: .2em; }
 .event__label { font-family: var(--f-num); font-size: 11px; text-transform: uppercase; letter-spacing: .25em; }
@@ -380,17 +365,7 @@ a { color: inherit; }
 .inviters { font-family: var(--f-num); font-size: 1.1rem; letter-spacing: .02em; }
 .inviters span { font-family: var(--f-num); text-transform: uppercase; letter-spacing: .25em; font-size: 12px; }
 
-.person__parents span { display: block; }
-.person__parents .amp { font-family: var(--f-script); font-size: 1.5rem; line-height: 1.1; color: var(--gold-500); }
 
-/* ---------- couple cards: refined typography ---------- */
-.person { padding: 30px 22px 28px; }
-.person__prefix { margin-top: 18px; font-family: var(--f-num); font-size: 11px; text-transform: uppercase; letter-spacing: .38em; color: var(--gold-700); }
-.person__name { margin-top: 2px; font-family: var(--f-script); font-weight: 400; font-size: clamp(2.1rem, 9.6vw, 2.7rem); line-height: 1.2; letter-spacing: 0; color: var(--maroon-700); }
-.person .hairline.short { width: 6rem; margin-top: 14px; }
-.person__relation { margin-top: 16px; font-family: var(--f-num); font-style: normal; font-size: 10.5px; text-transform: uppercase; letter-spacing: .32em; color: var(--gold-700); }
-.person__parents { margin-top: 8px; font-family: var(--f-num); font-size: 1.02rem; line-height: 1.55; letter-spacing: .05em; color: var(--ink-soft); }
-.person__parents .amp { margin: 2px 0; font-size: 1.6rem; line-height: 1; }
 
 
 /* ---------- intro: glimpse → envelope → card ---------- */
@@ -511,9 +486,9 @@ html.gated, html.gated body { overflow: hidden; }
    Telugu below-base forms (్ర …) and vowel marks above the line render completely.
    Light text on maroon (countdown, intro, buttons, pills) keeps plain colour, which those
    filters also leave alone. Renders identically when no filter is active. */
-:where(h1, h2, h3, p, span, b, a, dt, dd, em, strong, .couple__knot):not(
-    .btn--gold, .btn--maroon, .ribbon, .person__role, .event__icon, .hairline, .icon-mask, .music__bars, .intro__hash, .num, .music, .outline-names,
-    .btn--gold *, .btn--maroon *, .ribbon *, .person__role *, .event__icon *, .music *, .sec--maroon *, .intro *, .env *) {
+:where(h1, h2, h3, p, span, b, a, dt, dd, em, strong):not(
+    .btn--gold, .btn--maroon, .ribbon, .event__icon, .hairline, .icon-mask, .music__bars, .intro__hash, .num, .music, .outline-names,
+    .btn--gold *, .btn--maroon *, .ribbon *, .event__icon *, .music *, .sec--maroon *, .intro *, .env *) {
   -webkit-text-fill-color: transparent;
   text-shadow: 0 0 0 currentColor;
 }

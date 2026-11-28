@@ -175,32 +175,6 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
         </div>
       </section>
 
-      <!-- ============ COUPLE ============ -->
-      <section class="sec sec--paper" aria-labelledby="couple-title">
-        <div class="wrap center">
-          <header data-reveal>
-            <p class="eyebrow" lang="en">The Bride &amp; Groom</p>
-            <h2 id="couple-title" class="h2">వధూవరులు</h2>
-            <Ornament />
-          </header>
-          <div class="couple" lang="en">
-            {[inv.groom, inv.bride].map((p, i) => (
-              <>
-                {i === 1 && <div class="couple__knot" aria-hidden="true" data-reveal style="--d:.15s">❦</div>}
-                <article class="card person" data-reveal style={`--d:${i * 0.2}s`}>
-                  <p class="person__role">{p.role}</p>
-                  <p class="person__prefix">{p.prefix}</p>
-                  <h3 class="person__name">{p.name}</h3>
-                  <div class="hairline short"></div>
-                  <p class="person__relation">{p.relation}</p>
-                  <p class="person__parents"><span>{p.parents[0]}</span><span class="amp">&amp;</span><span>{p.parents[1]}</span></p>
-                </article>
-              </>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <!-- ============ INVITATION (the formal card, all English) ============ -->
       <section class="sec tex tex--80 invite-sec" aria-labelledby="invite-title" lang="en">
         <div class="wrap">
@@ -448,11 +422,24 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
           card.style.transform = at(y0);
           card.style.clipPath = clipAt(y0);
 
+          // Wide, short screens (laptops): the full-width garland fills the first screen, so the
+          // card is shown scrolled just far enough to reveal the deities, title, names and the
+          // couple together, and the page lands at that same scroll position.
+          let lift = 0;
+          const fitGlimpse = () => {
+            const top = (sel) => main.querySelector('.hero ' + sel).getBoundingClientRect();
+            const invTop = top('.invocation').top + scrollY;
+            const artBottom = top('.hero__art').bottom + scrollY;
+            if (artBottom + 24 > innerHeight) lift = Math.round(Math.max(0, Math.min(invTop - 28, artBottom + 24 - innerHeight)));
+            card.querySelector('.unpack-card__hero').style.transform = lift ? `translateY(${-lift}px)` : '';
+          };
+
           const finish = () => {
             if (done) return;
             done = true;
             root.classList.add('from-intro');
             root.classList.remove('gated');
+            if (lift) scrollTo(0, lift);
             main.inert = false;
             stage.classList.add('is-done');
             setTimeout(() => stage.remove(), 450);
@@ -470,6 +457,7 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
           };
           const run = async () => {
             if (reduce) { await wait(1400); return finish(); }
+            fitGlimpse();
             const hash = stage.querySelector('.intro__hash');
             const intro = stage.querySelector('.intro');
             const off = intro.getBoundingClientRect().top + intro.offsetHeight / 2 - (hash.getBoundingClientRect().top + hash.offsetHeight / 2);
