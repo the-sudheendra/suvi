@@ -352,7 +352,7 @@ a { color: inherit; }
 .hero__card .time { font-size: 15px; letter-spacing: .04em; }
 .venue-name { font-family: var(--f-num); font-size: 1.12rem; text-transform: uppercase; letter-spacing: .08em; line-height: 1.5; }
 .venue-name--lg { font-size: 1.2rem; }
-.count-sub { margin: 10px auto 0; max-width: 18rem; font-size: 14px; color: #f3e3c3b3; }
+.count-sub { margin: 10px auto 0; max-width: 18rem; font-size: 14px; color: #f3e3c3b3; text-wrap: balance; }
 .count-date, .count-done { font-family: var(--f-num); letter-spacing: .12em; text-transform: uppercase; font-size: 12.5px; }
 .count-done { font-size: 1rem; text-transform: none; letter-spacing: .04em; }
 .unit { font-family: var(--f-num); font-size: 10px; text-transform: uppercase; letter-spacing: .2em; }
@@ -471,12 +471,6 @@ html.gated, html.gated body { overflow: hidden; }
   .env, .unpack-card { display: none; }
 }
 
-/* Same look in dark mode: every colour is explicit; restate the page canvas and
-   text colour so nothing falls back to the browser's dark defaults. */
-@media (prefers-color-scheme: dark) {
-  html, body { background-color: #f7efdb; color: #3d2b1f; }
-  :root { --paper: #f7efdb; }
-}
 
 /* ---------- forced-dark-proof text ----------
    Browser "darken websites" filters (Samsung Internet, Chrome, Android WebViews) invert
@@ -503,3 +497,71 @@ html.gated, html.gated body { overflow: hidden; }
 .music-started .stage__music-hint { opacity: 0; animation: none; }
 @keyframes hint-breathe { 0%, 100% { opacity: .5; } 50% { opacity: .95; } }
 @media (prefers-reduced-motion: reduce) { .needs-tap .stage__music-hint { animation: none; } }
+
+/* =====================================================================
+   DARK MODE — "velvet" theme
+   Phones in dark mode get a deliberately dark version of the same card:
+   maroon velvet surfaces, gold headings, cream text. Besides looking right in
+   dark mode, this is what survives forced-dark browsers (Samsung Internet's
+   dark mode ignores every opt-out): those filters dim images, darken LIGHT
+   backgrounds and lighten DARK text, but leave dark backgrounds and light text
+   alone. So in this theme: no paper images, no light backgrounds, no dark text,
+   no gradient-clipped (foil) text.
+   ===================================================================== */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #2a0707;
+    --ink: #f6e8cc;
+    --ink-soft: #ecdab6;
+    --ink-muted: #d2bc93;
+    --gold-700: #dcb76c;
+    --d-head: #f2d083;   /* was maroon headings */
+    --d-accent: #f6bfa4; /* was maroon accents (times, dates, invocation) */
+    --d-velvet: radial-gradient(ellipse 140% 60% at 50% 0%, #4a0f0f 0%, #300808 55%, #220505 100%);
+  }
+  html { background-color: #220505; color: #f6e8cc; scrollbar-color: #9a6b1f #220505; }
+  body { background-color: #220505; color: var(--ink); }
+  ::selection { background: #d9b36a59; color: #fff6e0; -webkit-text-fill-color: #fff6e0; }
+
+  /* surfaces */
+  .tex, .tex--80, .tex--70, .sec--band, .sec--paper { background: var(--d-velvet); }
+  .hero.tex { background: radial-gradient(ellipse 120% 70% at 50% 62%, #5e1717 0%, #3a0b0b 45%, #240606 100%); }
+  .foot { background: radial-gradient(ellipse 130% 60% at 50% 100%, #551414 0%, #300808 55%, #220505 100%); }
+  .sec--band, .tex--70 { border-top: 1px solid #d9b36a26; }
+  .card {
+    background: linear-gradient(165deg, #461111, #2f0909 70%) padding-box,
+                linear-gradient(160deg, #7a5418, #3b2708 50%, #7a5418) border-box;
+    outline-color: #d9b36a59;
+    box-shadow: 0 0 0 1px #d9b36a40, 0 22px 44px -18px #000000cc;
+  }
+  .event--main { box-shadow: 0 0 0 1px #d9b36a80, 0 22px 44px -18px #000000cc; outline-color: #d9b36a80; }
+  .tile { background: linear-gradient(#461111, #2f0909); border-color: #d9b36a80; box-shadow: 0 0 0 3px #d9b36a1f, 0 18px 40px -18px #000000cc; }
+  .marquee { background: #3a0b0b; border-block-color: #d9b36a4d; }
+  .panchang div { background: #3a0b0b; border-color: #d9b36a4d; }
+  .hairline { background: linear-gradient(90deg, transparent, #a87a2a 30%, #b98a2f 50%, #a87a2a 70%, transparent); }
+  .map iframe { filter: brightness(.82) sepia(.3) saturate(.85); }
+
+  /* buttons and badges: deep gold / maroon fills with light text */
+  .btn--gold { color: #fff3d6; background: linear-gradient(#a8741f, #6f4c12); box-shadow: 0 10px 24px -10px #000000b3, inset 0 0 0 1px #f2d08355; }
+  .btn--maroon { box-shadow: 0 10px 24px -10px #000000b3, inset 0 0 0 1px #d9b36a66; }
+  .btn--outline { color: #e6c47e; border-color: #d9b36a80; }
+  .ribbon { background: #8a5e18; color: #fff3d6; }
+  .event__icon { box-shadow: 0 0 0 1px #d9b36a99, 0 4px 10px -4px #000000b3; }
+  .icon-mask { background-color: #b98a2f; } /* mask icons paint as a background: keep them mid-gold */
+
+  /* text that was maroon */
+  .h2, .subhead, .title, .verse, .panchang dd, .closing,
+  .invite__title, .invite__name, .invite__family, .datebox, .datebox__day { color: var(--d-head); }
+  .invocation, .time, .invite__deity, .invite__time, .event__date { color: var(--d-accent); }
+  .outline-names { -webkit-text-stroke-color: #d9b36a73; }
+
+  /* foil (gradient-clipped) text → solid gold; forced-dark filters turn the gradient dark */
+  .foil, .intro__hash, .intro__name b, .env__seal span, .num {
+    background: none; -webkit-background-clip: border-box; background-clip: border-box;
+    color: #f3d38a; -webkit-text-fill-color: #f3d38a;
+  }
+  .num { color: #f2d083; -webkit-text-fill-color: #f2d083; }
+
+  /* CSS-coloured petals become brown blobs under forced dark; the intro sparkles stay */
+  .petals { display: none; }
+}

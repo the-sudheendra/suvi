@@ -31,7 +31,8 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#f7efdb" />
+    <meta name="theme-color" content="#f7efdb" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#220505" media="(prefers-color-scheme: dark)" />
     <meta name="color-scheme" content="dark" />
     <meta name="darkreader-lock" />
     <title>{title}</title>
@@ -157,9 +158,9 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
         <div class="glow-blob" aria-hidden="true"></div>
         <div class="wrap center rel">
           <header data-reveal>
-            <p class="eyebrow eyebrow--gold" lang="en">Counting down to the Muhurtham</p>
-            <h2 id="count-title" class="h2 h2--cream">శుభ ఘడియల కోసం</h2>
-            <p class="count-sub" lang="en">until {inv.groom.latin} &amp; {inv.bride.latin} tie the sacred knot</p>
+            <p class="eyebrow eyebrow--gold" lang="en">The auspicious hour draws near</p>
+            <h2 id="count-title" class="h2 h2--cream">శుభ ముహూర్తానికి ఇంకా</h2>
+            <p class="count-sub" lang="en">until Jeelakarra–Bellam unites {inv.groom.latin} &amp; {inv.bride.latin}</p>
           </header>
           <div class="countdown" data-reveal style="--d:.15s" data-target={inv.muhurtham.startISO} role="timer" aria-label="Time left until the wedding muhurtham" lang="en">
             <div class="tile"><span class="num" data-u="d">--</span><span class="unit">Days</span></div>
