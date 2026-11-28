@@ -3,6 +3,7 @@
 // width/height attributes reserve the box so nothing shifts while it loads.
 import art from '../data/art.json';
 import { url } from '../lib-url';
+import { HI_DPR, capSizes } from '../lib-img';
 interface Props {
   name: keyof typeof art;
   sizes: string;
@@ -15,9 +16,12 @@ const { name, sizes, alt = '', class: cls = '', eager = false, priority = false 
 const a = art[name];
 const set = (ext: string) => a.widths.map((w) => `${url(`/art/${name}-${w}.${ext}`)} ${w}w`).join(', ');
 const h = Math.round((a.height / a.width) * a.widths[a.widths.length - 1]);
+const hiSizes = capSizes(sizes); // 3x phones fetch the 2x file (see lib-img.ts)
 ---
 <picture>
+  <source type="image/avif" media={HI_DPR} srcset={set('avif')} sizes={hiSizes} />
   <source type="image/avif" srcset={set('avif')} sizes={sizes} />
+  <source type="image/webp" media={HI_DPR} srcset={set('webp')} sizes={hiSizes} />
   <img
     class={cls}
     src={url(`/art/${name}-${a.widths[a.widths.length - 1]}.webp`)}

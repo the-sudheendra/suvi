@@ -30,7 +30,7 @@ To replace any piece, put the new file in `assets/` under the same name and run 
 
 ## Deploying
 
-The site is static: deploy `dist/` to Cloudflare Pages, Netlify or any static host. `public/_headers` sets the cache rules on Cloudflare Pages and Netlify.
+The site is static and deploys to GitHub Pages on every push to `main` (`.github/workflows/deploy.yml`); `dist/` also works on any static host.
 
 Set the public URL at build time so link previews work:
 

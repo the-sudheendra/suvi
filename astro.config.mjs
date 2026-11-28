@@ -8,4 +8,6 @@ export default defineConfig({
   compressHTML: true,
   build: { inlineStylesheets: 'always' },
   devToolbar: { enabled: false },
+  // inline the small intro script (~5 KB) instead of a separate request
+  vite: { build: { assetsInlineLimit: 8192 } },
 });

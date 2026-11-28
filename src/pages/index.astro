@@ -6,6 +6,7 @@ import Petals from '../components/Petals.astro';
 import Ornament from '../components/Ornament.astro';
 import Icon from '../components/Icon.astro';
 import { url } from '../lib-url';
+import { HI_DPR, LO_DPR, capSizes } from '../lib-img';
 import {
   invitation as inv,
   events,
@@ -47,7 +48,9 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
     {Astro.site && <meta property="og:url" content={new URL(url('/'), Astro.site).href} />}
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href={url('/favicon.ico')} sizes="any" />
-    <link rel="preload" as="image" type="image/avif" imagesrcset={garlandSet} imagesizes={garlandSizes} fetchpriority="high" />
+    <!-- same candidate as the <picture> picks: 3x phones get the 2x file (lib-img.ts) -->
+    <link rel="preload" as="image" type="image/avif" imagesrcset={garlandSet} imagesizes={garlandSizes} media={LO_DPR} fetchpriority="high" />
+    <link rel="preload" as="image" type="image/avif" imagesrcset={garlandSet} imagesizes={capSizes(garlandSizes)} media={HI_DPR} fetchpriority="high" />
     <!-- hero fonts; build step rewrites these to hashed, subset woff2 -->
     <link rel="preload" as="font" type="font/ttf" href={url('/fonts/sree-krushnadevaraya.ttf')} crossorigin />
     <link rel="preload" as="font" type="font/ttf" href={url('/fonts/tiro-telugu.ttf')} crossorigin />
@@ -291,7 +294,7 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
           </header>
           <div data-reveal style="--d:.12s">
             <div class="card map">
-              <iframe title="Venue map" src={mapEmbedUrl(inv.venue.mapsQuery)} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+              <iframe title="Venue map" data-src={mapEmbedUrl(inv.venue.mapsQuery)} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
             </div>
             <a class="btn btn--maroon" href={directionsUrl(inv.venue.mapsQuery)} target="_blank" rel="noopener" lang="en">
               <Icon name="navigation" stroke={2} paint="svg" />Get Directions
@@ -374,7 +377,6 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
         gestureEvents.forEach((t) => addEventListener(t, onGesture, true));
         // Start the song the moment the page loads wherever the browser allows sound without a
         // tap (most laptops/desktops). Phones never do: there it starts on the first touch.
-        audio.preload = 'auto';
         play().catch(() => { if (state !== 'playing') root.classList.add('needs-tap'); });
 
         // Two tracks on one element: when the first ends, the same (already permitted) element
@@ -390,15 +392,29 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
           if (!userMuted) audio.play().catch(() => {});
         });
 
-        // Keep local copies so the music starts instantly on the first tap (iOS ignores
-        // preload) and the second song follows without a gap. Only swap the first track's
+        // Local copies: the first song after the page has loaded (so it starts instantly on the
+        // first tap; iOS ignores preload) without competing with the opening artwork; the second
+        // only once the first is playing, well before it is needed. Only swap the first track's
         // source while nothing is loading or playing.
-        addEventListener('load', () => {
-          tracks.forEach((src, i) => fetch(src).then((r) => (r.ok ? r.blob() : Promise.reject())).then((b) => {
+        const fetchTrack = (i) => {
+          if (local[i] !== undefined) return;
+          local[i] = null;
+          fetch(tracks[i]).then((r) => (r.ok ? r.blob() : Promise.reject())).then((b) => {
             local[i] = URL.createObjectURL(b);
             if (i === 0 && state === 'idle' && audio.paused && audio.readyState < 2 && audio.networkState !== 2) { audio.src = local[0]; audio.load(); }
-          }).catch(() => {}));
-        });
+          }).catch(() => { local[i] = undefined; });
+        };
+        addEventListener('load', () => fetchTrack(0));
+        audio.addEventListener('playing', () => setTimeout(() => fetchTrack(1), 6000), { once: true });
+
+        // Venue map: Google Maps is ~250 KB of scripts; load it only when the venue section nears.
+        const map = document.querySelector('iframe[data-src]');
+        if (map) {
+          const mo = new IntersectionObserver((es) => {
+            if (es.some((e) => e.isIntersecting)) { map.src = map.dataset.src; mo.disconnect(); }
+          }, { rootMargin: '800px 0px' });
+          mo.observe(map);
+        }
 
         if (stage) {
           if ('scrollRestoration' in history) history.scrollRestoration = 'manual';

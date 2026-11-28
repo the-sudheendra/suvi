@@ -25,7 +25,7 @@ const jobs = [
   { name: 'narasimha', src: 'assets/illustrations/laxmi narashima.png', widths: [96, 144], trim: true, keyWhite: true },
   { name: 'mandap', src: 'assets/illustrations/mandap-footer.webp', widths: [520, 800, 1041], trim: true },
   // crop off the bottom strip, which has a lighter rectangle baked into the corner
-  { name: 'texture', src: 'assets/backgrounds/texture-bg.webp', widths: [720], crop: { top: 0, left: 0, width: 1024, height: 1340 } },
+  { name: 'texture', src: 'assets/backgrounds/texture-bg.webp', widths: [720], crop: { top: 0, left: 0, width: 1024, height: 1340 }, formats: ['webp'] }, // CSS background: WebP only
 ];
 
 const meta = {};
@@ -41,9 +41,10 @@ for (const j of jobs) {
   for (const w of j.widths) {
     const tw = Math.min(w, width);
     const r = sharp(base.data).resize({ width: tw });
-    const avif = await r.clone().avif({ quality: j.q ?? 52, effort: 7 }).toBuffer();
+    const formats = j.formats ?? ['avif', 'webp'];
+    const avif = formats.includes('avif') ? await r.clone().avif({ quality: j.q ?? 52, effort: 7 }).toBuffer() : Buffer.alloc(0);
     const webp = await r.clone().webp({ quality: 74, effort: 6, alphaQuality: 80 }).toBuffer();
-    await fs.writeFile(path.join(out, `${j.name}-${tw}.avif`), avif);
+    if (avif.length) await fs.writeFile(path.join(out, `${j.name}-${tw}.avif`), avif);
     await fs.writeFile(path.join(out, `${j.name}-${tw}.webp`), webp);
     meta[j.name].widths.push(tw);
     total += avif.length;
