@@ -102,7 +102,7 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
           <div class="toran"><div class="toran__drop"><Pic name="garland" class="toran__img" sizes={garlandSizes} eager priority /></div></div>
           <div class="wrap hero__inner">
             <p class="invocation">{inv.invocation}</p>
-            <div class="deities"><Pic name="shiva-family" class="deity" sizes="84px" eager /><Pic name="venkateswara" class="deity deity--framed" sizes="80px" eager /><Pic name="narasimha" class="deity" sizes="60px" eager /></div>
+            <div class="deities"><Pic name="shiva-family" class="deity" sizes="84px" eager /><Pic name="venkateswara" class="deity deity--center" sizes="80px" eager /><Pic name="narasimha" class="deity" sizes="60px" eager /></div>
             <p class="benediction">{inv.benediction.map((w, i) => <>{i > 0 && <span class="diamond">♦</span>}{w}</>)}</p>
             <div><h2 class="title">{inv.title}</h2></div>
             <div class="names"><p class="names__te"><span>{inv.groom.short}</span><span class="heart">❤</span><span>{inv.bride.short}</span></p></div>
@@ -129,7 +129,7 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
           <p class="invocation enter fade" style="--d:.15s">{inv.invocation}</p>
           <div class="deities enter fade" style="--d:.18s">
             <Pic name="shiva-family" class="deity" sizes="84px" alt="Lord Shiva, Goddess Parvati and Lord Ganapathi" eager />
-            <Pic name="venkateswara" class="deity deity--framed" sizes="80px" alt="Sri Venkateswara Swamy with Padmavathi Ammavaru and Lakshmi Devi" eager />
+            <Pic name="venkateswara" class="deity deity--center" sizes="80px" alt="Sri Venkateswara Swamy with Sridevi and Bhudevi" eager />
             <Pic name="narasimha" class="deity" sizes="60px" alt="Sri Lakshmi Narasimha Swamy" eager />
           </div>
           <p class="benediction enter rise" style="--d:.2s">
@@ -213,7 +213,7 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
             <Ornament class="ornament--sm" />
             <h2 id="invite-title" class="invite__title" data-reveal style="--d:.2s">{iv.heading}</h2>
 
-            <p class="invite__together" data-reveal style="--d:.1s">{iv.together}</p>
+            <p class="invite__request" data-reveal style="--d:.1s">{iv.request}</p>
 
             <div class="invite__couple">
               <p class="invite__name" data-reveal style="--d:.1s"><span class="invite__prefix">{inv.groom.prefix}</span>{inv.groom.name}</p>
@@ -223,7 +223,6 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
               <p class="invite__of" data-reveal style="--d:.15s"><span>{iv.brideRelation}</span><span>{inv.bride.parents[0]}</span><span class="amp">&amp;</span><span>{inv.bride.parents[1]}</span></p>
             </div>
 
-            <p class="invite__request" data-reveal>{iv.request}</p>
 
             <div class="invite__when" data-reveal>
               <div class="datebox">
@@ -244,7 +243,8 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
             <Ornament class="ornament--sm" />
             <p class="invite__body" data-reveal>{iv.body}</p>
             <p class="invite__signoff" data-reveal style="--d:.1s">{iv.signoff}</p>
-            <p class="invite__family" data-reveal style="--d:.2s">{inv.groom.latin} <span class="amp">&amp;</span> {inv.bride.latin}</p>
+            <p class="invite__family" data-reveal style="--d:.2s">{iv.families[0]} <span class="amp">&amp;</span> {iv.families[1]}</p>
+            <p class="invite__families" data-reveal style="--d:.25s">Families</p>
           </article>
         </div>
       </section>
@@ -254,7 +254,7 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
         <div class="wrap">
           <header class="center" data-reveal>
             <p class="eyebrow" lang="en">The Celebrations</p>
-            <h2 id="events-title" class="h2">శుభ కార్యక్రమాలు</h2>
+            <h2 id="events-title" class="h2">వివాహ వేడుకలు</h2>
             <div class="hairline short"></div>
           </header>
           <div class="events" lang="en">

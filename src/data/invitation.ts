@@ -42,19 +42,19 @@ export const invitation = {
     blessedBy: 'With the divine blessings of',
     deity: 'Sri Lakshmi Narasimha Swamy',
     heading: 'Wedding Invitation',
-    // generic wording, so either family (or the couple) can share the same invitation
-    together: 'Together with their families',
+    // both families invite, equally, so either side can share the same invitation
+    request: 'Both our families warmly invite you and your family to celebrate the wedding of',
     groomRelation: 'eldest son of',
     brideRelation: 'eldest daughter of',
-    request: 'joyfully request the honour of your presence, with your family, at their wedding',
     muhurthamLabel: 'Muhurtham',
     body:
       'At this auspicious muhurtham fixed by learned Vedic scholars, kindly grace the occasion, shower your blessings on the couple, and accept our sandalwood and tambulam.',
     signoff: 'With love & warm regards',
+    families: ['Murugula', 'Dandapanthula'],
   },
 
   venue: {
-    heading: 'కార్యస్థలం',
+    heading: 'కళ్యాణ వేదిక',
     name: 'Keerthi Gardens Function Palace',
     address: 'Near Sri Bhadrakali Temple, Warangal',
     // Used for Google Maps search/directions. Replace with "lat,lng" once the exact pin is known.
