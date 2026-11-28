@@ -321,8 +321,8 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
     </main>
 
     <!-- background music -->
-    <!-- background music: the wedding-card tune first, then Meghaallo (which then repeats) -->
-    <audio id="bgm" src={url('/audio/wedding-song.m4a')} data-next={url('/audio/meghaallo.m4a')} preload="none" playsinline></audio>
+    <!-- background music: the wedding-card tune, on a loop -->
+    <audio id="bgm" src={url('/audio/wedding-song.m4a')} loop preload="none" playsinline></audio>
     <!-- "there's more below": shown once the card has landed, gone as soon as the guest scrolls -->
     <button class="cue" type="button" aria-label="Scroll down to read the invitation"><Icon name="chevron-down" class="cue__icon" stroke={2} /></button>
     <button class="music" type="button" aria-pressed="false" aria-label="Mute or unmute music" title="Mute / unmute">
@@ -378,33 +378,14 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
         // tap (most laptops/desktops). Phones never do: there it starts on the first touch.
         play().catch(() => { if (state !== 'playing') root.classList.add('needs-tap'); });
 
-        // Two tracks on one element: when the first ends, the same (already permitted) element
-        // switches to the second, so phones need no new tap. The second track then repeats.
-        const tracks = [audio.src, audio.dataset.next];
-        const local = [];
-        let track = 0;
-        audio.addEventListener('ended', () => {
-          if (track !== 0) return;
-          track = 1;
-          audio.src = local[1] || tracks[1];
-          audio.loop = true;
-          if (!userMuted) audio.play().catch(() => {});
+        // Keep a local copy of the song (fetched after the page has loaded, so it never competes
+        // with the opening artwork) so it starts instantly on the first tap; iOS ignores preload.
+        // Only swap the source while nothing is loading or playing.
+        addEventListener('load', () => {
+          fetch(audio.src).then((r) => (r.ok ? r.blob() : Promise.reject())).then((b) => {
+            if (state === 'idle' && audio.paused && audio.readyState < 2 && audio.networkState !== 2) { audio.src = URL.createObjectURL(b); audio.load(); }
+          }).catch(() => {});
         });
-
-        // Local copies: the first song after the page has loaded (so it starts instantly on the
-        // first tap; iOS ignores preload) without competing with the opening artwork; the second
-        // only once the first is playing, well before it is needed. Only swap the first track's
-        // source while nothing is loading or playing.
-        const fetchTrack = (i) => {
-          if (local[i] !== undefined) return;
-          local[i] = null;
-          fetch(tracks[i]).then((r) => (r.ok ? r.blob() : Promise.reject())).then((b) => {
-            local[i] = URL.createObjectURL(b);
-            if (i === 0 && state === 'idle' && audio.paused && audio.readyState < 2 && audio.networkState !== 2) { audio.src = local[0]; audio.load(); }
-          }).catch(() => { local[i] = undefined; });
-        };
-        addEventListener('load', () => fetchTrack(0));
-        audio.addEventListener('playing', () => setTimeout(() => fetchTrack(1), 6000), { once: true });
 
         // Venue map: Google Maps is ~250 KB of scripts; load it only when the venue section nears.
         const map = document.querySelector('iframe[data-src]');
