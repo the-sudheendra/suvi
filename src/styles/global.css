@@ -396,7 +396,11 @@ a { color: inherit; }
 /* ---------- intro: glimpse → envelope → card ---------- */
 .stage { display: none; }
 .js .stage { position: fixed; inset: 0; z-index: 35; display: block; overflow: hidden; touch-action: none; cursor: pointer;
-  background: radial-gradient(ellipse at 50% 42%, #8a2424 0%, #5e1111 55%, #3b0909 100%); transition: background-color .6s; }
+  /* vivid vermilion velvet: bright at the centre, deepening to crimson at the edges */
+  background: radial-gradient(ellipse 115% 85% at 56% 46%, #ef4a2b 0%, #df331d 30%, #c0200f 58%, #8a0f07 84%, #520505 100%); transition: background-color .6s; }
+/* golden sparkle particles and ornamental light trails (src/scripts/intro-fx.ts) */
+.stage__fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.has-fx .stage__dust { display: none; }
 .stage__dust { position: absolute; inset: -10%; opacity: .55; pointer-events: none;
   background-image:
     radial-gradient(circle, #ffe9a8 0 1px, transparent 1.6px),
@@ -406,10 +410,10 @@ a { color: inherit; }
   animation: dust 14s linear infinite, twinkle 3s ease-in-out infinite alternate; }
 @keyframes dust { to { transform: translateY(-8%); } }
 @keyframes twinkle { from { opacity: .35; } to { opacity: .7; } }
-.stage::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 50%, transparent 55%, #00000059 100%); }
+.stage::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 50%, transparent 50%, #2a000066 100%); }
 
 /* glimpse text (gold foil on velvet) */
-.intro { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 24px; text-align: center; }
+.intro { position: absolute; inset: 0; z-index: 2; filter: drop-shadow(0 0 10px #ffb03c8c) drop-shadow(0 2px 2px #5a05054d); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 24px; text-align: center; }
 .intro > * { opacity: 0; }
 .foil, .intro__hash, .intro__name b {
   background: linear-gradient(100deg, #a8741f 10%, #f7dc8f 30%, #fff6d8 40%, #d9b36a 52%, #9a6b1f 70%, #f1cf7a 90%);
@@ -419,7 +423,7 @@ a { color: inherit; }
 /* #SuVi in Marcellus: the script face joined 'u' into 'V' and read as '#SwVi' */
 .intro__hash { font-family: var(--f-num); font-size: 2.5rem; line-height: 1.2; letter-spacing: .08em; padding: 0 .1em 0 .18em; }
 .intro__of { margin-top: 16px; font-family: var(--f-num); font-size: 11.5px; letter-spacing: .42em; text-transform: uppercase; color: #e8cf98; }
-.intro__name { margin-top: 4px; font-family: var(--f-script); font-size: clamp(3rem, 15vw, 4.6rem); line-height: 1.15; white-space: nowrap; color: #f6e6c4; }
+.intro__name { margin-top: 4px; font-family: var(--f-script); font-size: clamp(3rem, 15vw, 4.6rem); line-height: 1.15; white-space: nowrap; color: #ffe7a8; }
 .intro__name b { font-weight: 400; padding-left: .08em; }
 .intro__name span { display: inline-block; clip-path: inset(-20% 100% -20% 0); }
 .intro__amp { font-family: var(--f-script); font-size: 2.2rem; line-height: 1; color: #d9b36a; }
@@ -470,7 +474,7 @@ a { color: inherit; }
   transform-origin: 0 0; border-radius: 18px; box-shadow: 0 0 0 1px #d9b36a, 0 30px 60px -20px #000000b3; will-change: transform; }
 .unpack-card__hero { min-height: 100svh; }
 .stage.is-growing { background-color: transparent; }
-.stage.is-growing .stage__dust, .stage.is-growing::after { opacity: 0; transition: opacity .8s; }
+.stage.is-growing .stage__dust, .stage.is-growing .stage__fx, .stage.is-growing::after { opacity: 0; transition: opacity .8s; }
 .stage.is-done { opacity: 0; transition: opacity .4s ease; pointer-events: none; }
 
 /* when the card lands, the page's matching heading and artwork are already in place */
@@ -517,7 +521,8 @@ html.gated, html.gated body { overflow: hidden; }
 @media (forced-colors: active) { * { -webkit-text-fill-color: currentColor !important; text-shadow: none !important; } }
 
 /* ---------- music hint (only when the browser blocked autoplay) ---------- */
-.stage__music-hint { position: absolute; left: 0; right: 0; bottom: calc(26px + env(safe-area-inset-bottom)); z-index: 6; margin: 0; text-align: center; pointer-events: none;
+/* a soft velvet pill keeps it readable over the sparkle trails */
+.stage__music-hint { position: absolute; left: 0; right: 0; bottom: calc(26px + env(safe-area-inset-bottom)); z-index: 6; width: fit-content; margin: 0 auto; padding: 5px 10px 5px 14px; border-radius: 999px; background: #6e0a05b3; box-shadow: 0 0 18px 6px #6e0a0580; text-align: center; pointer-events: none;
   font-family: var(--f-num); font-size: 11.5px; letter-spacing: .3em; text-transform: uppercase; color: #f1dca8; opacity: 0; transition: opacity .5s ease; }
 .needs-tap .stage__music-hint { opacity: .85; animation: hint-breathe 2.4s ease-in-out 1s infinite; }
 .music-started .stage__music-hint { opacity: 0; animation: none; }

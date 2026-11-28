@@ -58,14 +58,15 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
     <!-- ============ INTRO: glimpse → envelope → card unpacks into the page ============
          Tap anywhere to skip ahead (on phones, that first touch is also what lets music play). -->
     <div class="stage" aria-hidden="true">
+      <canvas class="stage__fx"></canvas>
       <div class="stage__dust"></div>
       <p class="stage__music-hint" lang="en">♪ Tap anywhere for music</p>
       <div class="intro" lang="en">
         <p class="intro__hash">#SuVi</p>
         <p class="intro__of">The Wedding of</p>
-        <p class="intro__name intro__name--1"><b>Su</b><span>dheendra</span></p>
+        <p class="intro__name intro__name--1"><b>{inv.groom.latin.slice(0, 2)}</b><span>{inv.groom.latin.slice(2)}</span></p>
         <p class="intro__amp">&amp;</p>
-        <p class="intro__name intro__name--2"><b>Vi</b><span>dhatri</span></p>
+        <p class="intro__name intro__name--2"><b>{inv.bride.latin.slice(0, 2)}</b><span>{inv.bride.latin.slice(2)}</span></p>
         <p class="intro__date">31 · 12 · 2026</p>
       </div>
       <div class="env">
@@ -92,6 +93,8 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
         </div>
       </div>
     </div>
+
+    <script>import '../scripts/intro-fx.ts';</script>
 
     <Petals />
 
@@ -326,7 +329,8 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
     </main>
 
     <!-- background music -->
-    <audio id="bgm" src={url('/audio/wedding-song.m4a')} loop preload="none" playsinline></audio>
+    <!-- background music: the wedding-card tune first, then Meghaallo (which then repeats) -->
+    <audio id="bgm" src={url('/audio/wedding-song.m4a')} data-next={url('/audio/meghaallo.m4a')} preload="none" playsinline></audio>
     <button class="music" type="button" aria-pressed="false" aria-label="Mute or unmute music" title="Mute / unmute">
       <svg class="music__note" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" /></svg>
       <svg class="music__bars" viewBox="0 0 22 18" aria-hidden="true"><rect x="1" width="3" height="18" rx="1.5" /><rect x="7" width="3" height="18" rx="1.5" /><rect x="13" width="3" height="18" rx="1.5" /><rect x="19" width="3" height="18" rx="1.5" /></svg>
@@ -381,12 +385,27 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
         audio.preload = 'auto';
         play().catch(() => { if (state !== 'playing') root.classList.add('needs-tap'); });
 
-        // Keep a local copy of the song so it starts instantly on the first tap (iOS ignores
-        // preload). Only swap the source while nothing is loading or playing.
+        // Two tracks on one element: when the first ends, the same (already permitted) element
+        // switches to the second, so phones need no new tap. The second track then repeats.
+        const tracks = [audio.src, audio.dataset.next];
+        const local = [];
+        let track = 0;
+        audio.addEventListener('ended', () => {
+          if (track !== 0) return;
+          track = 1;
+          audio.src = local[1] || tracks[1];
+          audio.loop = true;
+          if (!userMuted) audio.play().catch(() => {});
+        });
+
+        // Keep local copies so the music starts instantly on the first tap (iOS ignores
+        // preload) and the second song follows without a gap. Only swap the first track's
+        // source while nothing is loading or playing.
         addEventListener('load', () => {
-          fetch(audio.src).then((r) => (r.ok ? r.blob() : Promise.reject())).then((b) => {
-            if (state === 'idle' && audio.paused && audio.readyState < 2 && audio.networkState !== 2) { audio.src = URL.createObjectURL(b); audio.load(); }
-          }).catch(() => {});
+          tracks.forEach((src, i) => fetch(src).then((r) => (r.ok ? r.blob() : Promise.reject())).then((b) => {
+            local[i] = URL.createObjectURL(b);
+            if (i === 0 && state === 'idle' && audio.paused && audio.readyState < 2 && audio.networkState !== 2) { audio.src = local[0]; audio.load(); }
+          }).catch(() => {}));
         });
 
         if (stage) {
@@ -455,6 +474,7 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
             const intro = stage.querySelector('.intro');
             const off = intro.getBoundingClientRect().top + intro.offsetHeight / 2 - (hash.getBoundingClientRect().top + hash.offsetHeight / 2);
             stage.style.setProperty('--hash-off', off + 'px');
+            stage.dataset.runAt = String(performance.now()); // timeline origin for the sparkle canvas (intro-fx.ts)
             stage.classList.add('run'); // CSS: glimpse + names (0–3.9s), envelope rises (4.15–5.05s)
             await wait(5600); // the envelope settles, then opens by itself
             stage.classList.add('opening');
