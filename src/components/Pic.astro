@@ -11,17 +11,19 @@ interface Props {
   class?: string;
   eager?: boolean;
   priority?: boolean;
+  /** skip the 3x-phone downsizing (lib-img.ts): for the couples, where sharpness matters more than bytes */
+  crisp?: boolean;
 }
-const { name, sizes, alt = '', class: cls = '', eager = false, priority = false } = Astro.props;
+const { name, sizes, alt = '', class: cls = '', eager = false, priority = false, crisp = false } = Astro.props;
 const a = art[name];
 const set = (ext: string) => a.widths.map((w) => `${url(`/art/${name}-${w}.${ext}`)} ${w}w`).join(', ');
 const h = Math.round((a.height / a.width) * a.widths[a.widths.length - 1]);
 const hiSizes = capSizes(sizes); // 3x phones fetch the 2x file (see lib-img.ts)
 ---
 <picture>
-  <source type="image/avif" media={HI_DPR} srcset={set('avif')} sizes={hiSizes} />
+  {!crisp && <source type="image/avif" media={HI_DPR} srcset={set('avif')} sizes={hiSizes} />}
   <source type="image/avif" srcset={set('avif')} sizes={sizes} />
-  <source type="image/webp" media={HI_DPR} srcset={set('webp')} sizes={hiSizes} />
+  {!crisp && <source type="image/webp" media={HI_DPR} srcset={set('webp')} sizes={hiSizes} />}
   <img
     class={cls}
     src={url(`/art/${name}-${a.widths[a.widths.length - 1]}.webp`)}

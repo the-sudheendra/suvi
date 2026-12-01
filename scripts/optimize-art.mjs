@@ -13,9 +13,12 @@ await fs.mkdir(out, { recursive: true });
 const jobs = [
   { name: 'garland', src: 'assets/illustrations/garland-top.webp', widths: [640, 1080, 1536], trim: true, q: 40 },
   // the couple's own illustration; its 'transparent' background is a checkerboard baked into the pixels
-  { name: 'couple', src: 'assets/illustrations/suvi_pic.png', widths: [360, 560, 760], trim: true, keyChecker: true },
+  // `hq`: the couples are the heart of the card, so they get a much higher quality than the rest
+  // (q68 vs q52: ~+4 dB, beyond that the gain flattens), a light sharpen after downscaling, and
+  // sizes up to the file's native width, so a 3x phone gets a real 3x image rather than an upscale.
+  { name: 'couple', src: 'assets/illustrations/suvi_pic.png', widths: [480, 720, 960], trim: true, keyChecker: true, hq: true, q: 68 },
   // second couple illustration (seated on the swing-sofa) for the footer; also a baked-in checkerboard
-  { name: 'couple2', src: 'assets/illustrations/couple2.png', widths: [400, 640, 900], trim: true, keyChecker: true },
+  { name: 'couple2', src: 'assets/illustrations/couple2.png', widths: [520, 800, 1200], trim: true, keyChecker: true, hq: true, q: 68 },
   // small deity images under the invocation. Shiva–Parvati–Ganapathi was cut out of its painted
   // background with macOS Vision: swift scripts/tools/vision-cutout.swift image.png shiva-family.subject.png
   { name: 'shiva-family', src: 'assets/illustrations/shiva-family.subject.png', widths: [128, 192, 256], trim: true },
@@ -29,9 +32,12 @@ const jobs = [
   { name: 'texture', src: 'assets/backgrounds/texture-bg.webp', widths: [720], crop: { top: 0, left: 0, width: 1024, height: 1340 }, formats: ['webp'] }, // CSS background: WebP only
 ];
 
-const meta = {};
+// ART_ONLY=couple,couple2 npm run art  → regenerate just those (everything else stays byte-identical)
+const only = process.env.ART_ONLY ? process.env.ART_ONLY.split(',') : null;
+const meta = only ? JSON.parse(await fs.readFile('src/data/art.json', 'utf8')) : {};
 let total = 0;
 for (const j of jobs) {
+  if (only && !only.includes(j.name)) continue;
   let img = j.keyChecker ? await removeChecker(j.src) : j.keyWhite ? await removeChecker(j.src, { light: 238, spread: 18, enclosed: false }) : sharp(j.src);
   if (j.crop) img = img.extract(j.crop);
   if (j.trim) img = img.trim({ threshold: 1 });
@@ -41,10 +47,11 @@ for (const j of jobs) {
   meta[j.name] = { width, height, widths: [] };
   for (const w of j.widths) {
     const tw = Math.min(w, width);
-    const r = sharp(base.data).resize({ width: tw });
+    let r = sharp(base.data).resize({ width: tw });
+    if (j.hq && tw < width) r = sharp(await r.toBuffer()).sharpen({ sigma: 0.5, m1: 0.8, m2: 1.5 }); // restore the crispness a downscale takes off fine outlines
     const formats = j.formats ?? ['avif', 'webp'];
-    const avif = formats.includes('avif') ? await r.clone().avif({ quality: j.q ?? 52, effort: 7 }).toBuffer() : Buffer.alloc(0);
-    const webp = await r.clone().webp({ quality: 74, effort: 6, alphaQuality: 80 }).toBuffer();
+    const avif = formats.includes('avif') ? await r.clone().avif({ quality: j.q ?? 52, effort: 7, ...(j.hq ? { chromaSubsampling: '4:4:4' } : {}) }).toBuffer() : Buffer.alloc(0);
+    const webp = await r.clone().webp({ quality: j.hq ? 84 : 74, effort: 6, alphaQuality: j.hq ? 92 : 80, ...(j.hq ? { smartSubsample: true } : {}) }).toBuffer();
     if (avif.length) await fs.writeFile(path.join(out, `${j.name}-${tw}.avif`), avif);
     await fs.writeFile(path.join(out, `${j.name}-${tw}.webp`), webp);
     meta[j.name].widths.push(tw);
@@ -55,7 +62,7 @@ for (const j of jobs) {
 // Ivory card paper: a lifted crop of the paper texture. Light surfaces are painted with
 // real paper images (not CSS colours) because forced-dark browser filters darken CSS
 // colours but leave photographic images alone.
-await sharp('assets/backgrounds/texture-bg.webp')
+if (!only) await sharp('assets/backgrounds/texture-bg.webp')
   .extract({ left: 200, top: 300, width: 600, height: 600 }).resize(480, 480)
   .modulate({ brightness: 1.055, saturation: 0.7 }).webp({ quality: 85 })
   .toFile(path.join(out, 'paper-ivory.webp'));

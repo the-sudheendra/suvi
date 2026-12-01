@@ -588,3 +588,91 @@ html.velvet { background-color: #220505; color: #f6e8cc; scrollbar-color: #9a6b1
 /* CSS-coloured petals become brown blobs under forced dark; the intro sparkles stay */
 .velvet .petals { display: none; }
 
+
+
+/* =====================================================================
+   CINEMATIC LAYER — depth, light and ceremony on top of the existing design
+   (petals: src/scripts/blessings.ts · parallax: src/scripts/depth.ts)
+   ===================================================================== */
+
+/* ---------- WebGL petals: above the page, never in the way ---------- */
+.bless-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; height: 100lvh; z-index: 40; pointer-events: none; opacity: 0; transition: opacity .9s ease; }
+.bless-canvas.on { opacity: 1; }
+.gl-petals .petals { display: none; } /* the cheap CSS petals step aside once the real ones are drawn */
+
+/* ---------- parallax: each layer drifts by its own amount (vars set by depth.ts) ---------- */
+/* `translate` composes with the sway / float animations; at rest (all vars 0) nothing moves,
+   so the opening card still lands exactly on the page. */
+.hero .toran__drop { translate: calc(var(--px, 0) * -12px) calc(var(--py, 0) * -3px); }
+.hero__art .art-mandap { translate: calc(var(--px, 0) * -5px) calc(var(--py, 0) * -3px + var(--sy, 0) * 6px); }
+.hero__art .art-couple { translate: calc(var(--px, 0) * 9px) calc(var(--py, 0) * 5px + var(--sy, 0) * -6px); }
+.foot__art .art-mandap { translate: calc(var(--px, 0) * -5px) calc(var(--py, 0) * -3px); }
+.foot__art .art-couple { translate: calc(var(--px, 0) * 8px) calc(var(--py, 0) * 4px); }
+
+/* ---------- light: a lamp-lit glow behind the couple, and glints on the gold ---------- */
+.halo { position: absolute; z-index: 0; left: 50%; bottom: 5%; width: 80%; aspect-ratio: 1; translate: -50% 0; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, #ffe6a8b3, #ffd27a59 42%, #ffd27a00 72%); animation: breathe 6s ease-in-out infinite; }
+.halo--seated { bottom: 8%; }
+.halo.flare { animation: flare 1.1s ease-out; }
+@keyframes breathe { 0%, 100% { opacity: .7; scale: 1; } 50% { opacity: 1; scale: 1.07; } }
+@keyframes flare { 0% { opacity: .8; scale: 1; } 25% { opacity: 1; scale: 1.28; } 100% { opacity: .75; scale: 1; } }
+.velvet .halo { mix-blend-mode: screen; background: radial-gradient(closest-side, #ffb85a8c, #ff8a3a38 45%, #ff8a3a00 72%); }
+
+.glint { position: absolute; z-index: 1; width: 20px; height: 20px; margin: -10px 0 0 -10px; pointer-events: none; opacity: 0; will-change: transform, opacity;
+  background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3CradialGradient id='g'%3E%3Cstop offset='0' stop-color='%23fff6d0' stop-opacity='.8'/%3E%3Cstop offset='.3' stop-color='%23ffd36a' stop-opacity='.3'/%3E%3Cstop offset='1' stop-color='%23ffd36a' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='12' cy='12' r='12' fill='url(%23g)'/%3E%3Cpath d='M12 0Q12.9 11.100 24 12 12.900 12.900 12 24 11.100 12.900 0 12 11.100 11.100 12 0Z' fill='%23fffaf0'/%3E%3C/svg%3E");
+  animation: glint 6s ease-in-out var(--gd, 0s) infinite; }
+@keyframes glint {
+  0%, 58%, 100% { opacity: 0; transform: scale(.25) rotate(0); }
+  68% { opacity: 1; transform: scale(1) rotate(45deg); }
+  80% { opacity: 0; transform: scale(.45) rotate(90deg); }
+}
+
+/* ---------- blessing: tap the couple ---------- */
+.bless-btn { position: absolute; inset: 0; z-index: 3; padding: 0; border: 0; border-radius: 18px; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.bless-btn:focus-visible { outline: 2px solid var(--gold-500); outline-offset: 4px; }
+.bless-pill { position: static; inset: auto; display: flex; align-items: center; gap: 9px; margin: 22px auto 0; padding: 10px 20px 10px 16px; border: 1px solid #b98a2f99; border-radius: 999px;
+  font-family: var(--f-num); font-size: 11.5px; letter-spacing: .26em; text-transform: uppercase; line-height: 1.3; color: var(--gold-700); transition: transform .15s ease, background-color .3s; }
+.bless-pill:active { transform: scale(.96); }
+.bless-pill svg { width: 17px; height: 17px; fill: #e8961c; }
+.bless-pill .eye { fill: #7b1e1e; }
+.velvet .bless-pill { border-color: #d9b36a80; color: #e6c47e; }
+.velvet .bless-pill svg { fill: #f0a81e; }
+.velvet .bless-pill .eye { fill: #4d0d0d; }
+
+/* ---------- the countdown: a kolam that draws itself, framed by temple borders ---------- */
+.kolam { position: absolute; left: 50%; top: 52%; width: min(135vw, 640px); translate: -50% -50%; color: #d9b36a; pointer-events: none; }
+.kolam svg { display: block; width: 100%; height: auto; opacity: .3; animation: kolam-turn 300s linear infinite; }
+@keyframes kolam-turn { to { transform: rotate(360deg); } }
+.js .kolam[data-reveal] { transform: none; transition: opacity 1.4s var(--ease); }
+.js .kolam svg path, .js .kolam svg circle:not(.dot) { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.js .kolam .dot { opacity: 0; }
+.js .kolam.in svg path, .js .kolam.in svg circle:not(.dot) { stroke-dashoffset: 0; transition: stroke-dashoffset 2.6s cubic-bezier(.5, 0, .2, 1) calc(var(--i) * .07s); }
+.js .kolam.in .dot { opacity: 1; transition: opacity .8s ease calc(1.6s + var(--i) * .035s); }
+/* a row of small gopuram triangles, as on a temple cornice */
+.temple { position: absolute; left: 0; right: 0; z-index: 1; height: 16px; pointer-events: none; opacity: .75;
+  background: left bottom / 28px 16px repeat-x url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='16' viewBox='0 0 28 16'%3E%3Cpath d='M1 15 14 3 27 15' fill='none' stroke='%23d9b36a' stroke-width='1.1'/%3E%3Ccircle cx='14' cy='10' r='1.3' fill='%23d9b36a'/%3E%3Cpath d='M0 15.500h28' stroke='%23d9b36a' stroke-width='1'/%3E%3C/svg%3E"); }
+.temple--top { top: 0; transform: scaleY(-1); }
+.temple--bottom { bottom: 0; }
+
+/* ---------- the invitation card: corner flourishes are drawn in as it is revealed ---------- */
+.js .invite:not(.in) .invite__corner path:nth-child(-n+2) { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.js .invite:not(.in) .invite__corner path:nth-child(3) { opacity: 0; }
+.js .invite.in .invite__corner path:nth-child(-n+2) { stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 1.8s cubic-bezier(.5, 0, .2, 1) .35s; }
+.js .invite.in .invite__corner path:nth-child(3) { transition: opacity .8s ease 1.6s; }
+
+/* ---------- intro: a quiet way past it for returning guests ---------- */
+.stage__skip { position: fixed; z-index: 46; top: calc(14px + env(safe-area-inset-top)); right: calc(14px + env(safe-area-inset-right)); padding: 8px 14px; border: 0; border-radius: 999px; cursor: pointer;
+  background: #6e0a0566; color: #f1dca8; font-family: var(--f-num); font-size: 11px; letter-spacing: .3em; text-transform: uppercase; opacity: 0; pointer-events: none; transition: opacity .6s ease; -webkit-tap-highlight-color: transparent; }
+.stage.run ~ .stage__skip { opacity: .7; pointer-events: auto; transition-delay: 2s; }
+.stage__skip:hover, .stage__skip:focus-visible { opacity: 1; }
+.stage__skip:focus-visible { outline: 2px solid #f1dca8; outline-offset: 2px; }
+.stage.opening ~ .stage__skip, .stage.is-growing ~ .stage__skip { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .4s ease, visibility 0s .4s; }
+/* no JS, no intro, no skip */
+html:not(.js) .stage__skip { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bless-canvas, .halo, .glint { display: none; }
+  .js .kolam svg path, .js .kolam svg circle:not(.dot) { stroke-dashoffset: 0 !important; }
+  .js .kolam .dot { opacity: 1 !important; }
+  .js .invite:not(.in) .invite__corner path { stroke-dashoffset: 0 !important; opacity: 1 !important; }
+}
