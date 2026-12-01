@@ -5,6 +5,7 @@ import art from '../data/art.json';
 import Petals from '../components/Petals.astro';
 import Ornament from '../components/Ornament.astro';
 import Icon from '../components/Icon.astro';
+import Glints from '../components/Glints.astro';
 import { url } from '../lib-url';
 import { HI_DPR, LO_DPR, capSizes } from '../lib-img';
 import {
@@ -26,6 +27,15 @@ const iv = inv.invitationText;
 // '31 December 2026' → { day: '31', month: 'December', year: '2026' }
 const [dDay, dMonth, dYear] = inv.muhurtham.date.split(' ');
 const dateParts = { day: dDay, month: dMonth, year: dYear };
+// Kolam (rangoli) mandala behind the countdown, generated here so it costs no extra file.
+// pathLength=1 on every stroke lets CSS draw each one in with a plain dash offset.
+const f = (n: number) => +n.toFixed(1);
+const petalPath = (R: number, w: number) => `M0 0C${f(-R * w)} ${f(-R * .28)} ${f(-R * (w - .02))} ${f(-R * .8)} 0 ${-R}C${f(R * (w - .02))} ${f(-R * .8)} ${f(R * w)} ${f(-R * .28)} 0 0Z`;
+let kolamIdx = 0;
+const kolamPetals = ([[8, 150, 0, .36], [8, 118, 22.5, .3], [16, 80, 0, .24]] as [number, number, number, number][]).flatMap(([n, R, off, w]) =>
+  Array.from({ length: n }, (_, i) => ({ d: petalPath(R, w), r: f(off + (i * 360) / n), i: kolamIdx++ })));
+const kolamRings = [62, 160, 168].map((r) => ({ r, i: kolamIdx++ }));
+const kolamDots = Array.from({ length: 36 }, (_, i) => ({ x: f(180 * Math.cos((i * Math.PI) / 18)), y: f(180 * Math.sin((i * Math.PI) / 18)), i }));
 const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${inv.bride.short} ✦ ${inv.muhurtham.dateShort} ✦ `;
 ---
 <!doctype html>
@@ -77,7 +87,7 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
   </head>
   <body>
     <!-- ============ INTRO: glimpse → envelope → card unpacks into the page ============
-         Tap anywhere to skip ahead (on phones, that first touch is also what lets music play). -->
+         A tap anywhere starts the music (phones need that first touch); "Skip" jumps to the card. -->
     <div class="stage" aria-hidden="true">
       <canvas class="stage__fx"></canvas>
       <div class="stage__dust"></div>
@@ -115,7 +125,12 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
       </div>
     </div>
 
+    <!-- outside .stage (which is aria-hidden) so keyboard and screen-reader users can use it -->
+    <button class="stage__skip" type="button" lang="en">Skip the intro</button>
+
     <script>import '../scripts/intro-fx.ts';</script>
+    <!-- after the page has loaded: WebGL petals + parallax (both skip themselves under reduced motion) -->
+    <script>import '../scripts/blessings.ts'; import '../scripts/depth.ts';</script>
 
     <Petals />
 
@@ -145,7 +160,10 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
           </div>
           <div class="hero__art enter rise" style="--d:.45s">
             <Pic name="mandap" class="art-mandap" sizes="min(76vw, 400px)" eager />
+            <span class="halo" aria-hidden="true"></span>
+            <Glints />
             <Pic name="couple" class="art-couple float" sizes="min(41vw, 215px)" alt={`${inv.groom.latin} and ${inv.bride.latin}`} eager />
+            <button class="bless-btn" type="button" aria-label="Shower flower petals on the couple"></button>
           </div>
 
           <div class="card hero__card enter rise" style="--d:.55s" lang="en">
@@ -172,6 +190,15 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
 
       <!-- ============ COUNTDOWN ============ -->
       <section class="sec sec--maroon" aria-labelledby="count-title">
+        <div class="temple temple--top" aria-hidden="true"></div>
+        <div class="temple temple--bottom" aria-hidden="true"></div>
+        <div class="kolam" data-reveal aria-hidden="true">
+          <svg viewBox="-190 -190 380 380" fill="none" stroke="currentColor" stroke-width=".9">
+            {kolamPetals.map((p) => <path d={p.d} transform={`rotate(${p.r})`} pathLength="1" style={`--i:${p.i}`} />)}
+            {kolamRings.map((c) => <circle r={c.r} pathLength="1" style={`--i:${c.i}`} />)}
+            {kolamDots.map((d) => <circle class="dot" cx={d.x} cy={d.y} r="2" fill="currentColor" stroke="none" style={`--i:${d.i}`} />)}
+          </svg>
+        </div>
         <div class="glow-blob" aria-hidden="true"></div>
         <div class="wrap center rel">
           <header data-reveal>
@@ -199,8 +226,8 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
           <article class="card invite" data-reveal>
             {['tl', 'tr', 'bl', 'br'].map((c) => (
               <svg class={`invite__corner invite__corner--${c}`} viewBox="0 0 48 48" aria-hidden="true">
-                <path d="M3 45V21C3 11 11 3 21 3h24" fill="none" stroke="currentColor" stroke-width="1.1" />
-                <path d="M9 45V24c0-8.3 6.7-15 15-15h21" fill="none" stroke="currentColor" stroke-width=".6" opacity=".6" />
+                <path d="M3 45V21C3 11 11 3 21 3h24" fill="none" stroke="currentColor" stroke-width="1.1" pathLength="1" />
+                <path d="M9 45V24c0-8.3 6.7-15 15-15h21" fill="none" stroke="currentColor" stroke-width=".6" opacity=".6" pathLength="1" />
                 <path d="M15 6c.9 2 2.8 3.1 5 3.1-2.2.1-4.1 1.2-5 3.2-.9-2-2.8-3.1-5-3.2 2.2 0 4.1-1.1 5-3.1Z" fill="currentColor" transform="translate(-1 6)" />
               </svg>
             ))}
@@ -314,8 +341,15 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
         </div>
         <div class="foot__art">
           <Pic name="mandap" class="art-mandap" sizes="min(87vw, 560px)" />
+          <span class="halo halo--seated" aria-hidden="true"></span>
+          <Glints />
           <Pic name="couple2" class="art-couple art-couple--seated float" sizes="min(55vw, 360px)" alt={`${inv.groom.latin} and ${inv.bride.latin}`} />
+          <button class="bless-btn" type="button" tabindex="-1" aria-hidden="true"></button>
         </div>
+        <button class="bless-btn bless-pill" type="button" lang="en">
+          <svg viewBox="0 0 24 24" aria-hidden="true">{[0, 72, 144, 216, 288].map((r) => <ellipse cx="12" cy="6.2" rx="2.7" ry="4.4" transform={`rotate(${r} 12 12)`} />)}<circle cx="12" cy="12" r="2" class="eye" /></svg>
+          Shower your blessings
+        </button>
         <p class="foot__line">{inv.groom.short} ♥ {inv.bride.short} · {inv.muhurtham.dateShort}</p>
       </footer>
     </main>
@@ -405,6 +439,7 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
           const parts = [...stage.querySelectorAll('.env > *')];
           const flap = stage.querySelector('.env__flap-wrap');
           const seal = stage.querySelector('.env__seal');
+          const skipBtn = document.querySelector('.stage__skip');
           const wait = (ms) => new Promise((r) => setTimeout(r, ms));
           const ease = 'cubic-bezier(.65, 0, .2, 1)';
           let done = false;
@@ -470,7 +505,9 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
             main.inert = false;
             setTimeout(showCue, 700);
             stage.classList.add('is-done');
+            skipBtn.remove();
             setTimeout(() => stage.remove(), 450);
+            dispatchEvent(new Event('suvi:landed')); // the petal shower (blessings.ts)
           };
           // grow the card to full screen; when it lands it lines up exactly with the page
           const grow = (from, ms) => {
@@ -511,6 +548,8 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
           };
           // wait (briefly) for the script font so the monogram never flashes in a fallback face
           Promise.race([document.fonts.ready, wait(1500)]).then(run);
+          // for guests who have seen it before: go straight to the invitation
+          skipBtn.addEventListener('click', (e) => { e.stopPropagation(); finish(); });
         }
 
         btn.addEventListener('click', () => {
