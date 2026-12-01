@@ -151,7 +151,6 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
             <span class="halo" aria-hidden="true"></span>
             <Glints />
             <Pic name="couple" class="art-couple float" sizes="min(41vw, 215px)" alt={`${inv.groom.latin} and ${inv.bride.latin}`} eager crisp />
-            <button class="bless-btn" type="button" aria-label="Shower flower petals on the couple"></button>
           </div>
 
           <div class="card hero__card enter rise" style="--d:.55s" lang="en">
@@ -325,12 +324,7 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
           <span class="halo halo--seated" aria-hidden="true"></span>
           <Glints />
           <Pic name="couple2" class="art-couple art-couple--seated float" sizes="min(55vw, 360px)" alt={`${inv.groom.latin} and ${inv.bride.latin}`} crisp />
-          <button class="bless-btn" type="button" tabindex="-1" aria-hidden="true"></button>
         </div>
-        <button class="bless-btn bless-pill" type="button" lang="en">
-          <svg viewBox="0 0 24 24" aria-hidden="true">{[0, 72, 144, 216, 288].map((r) => <ellipse cx="12" cy="6.2" rx="2.7" ry="4.4" transform={`rotate(${r} 12 12)`} />)}<circle cx="12" cy="12" r="2" class="eye" /></svg>
-          Shower your blessings
-        </button>
         <p class="foot__line">{inv.groom.short} ♥ {inv.bride.short} · {inv.muhurtham.dateShort}</p>
       </footer>
     </main>
@@ -486,7 +480,6 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
             setTimeout(showCue, 700);
             stage.classList.add('is-done');
             setTimeout(() => stage.remove(), 450);
-            dispatchEvent(new Event('suvi:landed')); // the petal shower (blessings.ts)
           };
           // grow the card to full screen; when it lands it lines up exactly with the page
           const grow = (from, ms) => {

@@ -23,7 +23,7 @@ After any text change, run `npm run build && npm run verify:fonts`. Fonts are su
 
 The page uses the reference site's artwork: garland, mandapam, couple, paper texture, ornament, favicon and OG image.
 
-The two couple illustrations are encoded at higher quality than the rest (`hq` in `scripts/optimize-art.mjs`: q68 vs q52, a light sharpen after downscaling, sizes up to their native width) and are marked `crisp` in `Pic.astro`, so 3x phones get a true 3x image instead of the downsized one the other art uses. A 3x phone downloads ~66 KB for the hero couple and ~190 KB for the footer couple (lazy-loaded).
+The two couple illustrations are the heart of the card, so they are shipped for clarity rather than minimum bytes (`hq` in `scripts/optimize-art.mjs`, `crisp` in `Pic.astro`). Measured at 3x zoom: a file shrunk to exactly the size it is drawn looks soft even at q90, because the browser has nothing left to downscale; a file ~1.5x larger stays crisp. So `Pic` asks the browser for 1.5x the display size, sizes go up to the artwork's native width, and the 3x-phone downsizing the other art uses is switched off. A 3x phone downloads ~127 KB for the hero couple and ~360 KB for the footer couple (lazy-loaded); lower `q` in the script if bytes matter more.
 
 To replace any piece, put the new file in `assets/` under the same name and run `npm run art`. Transparent PNG or WebP works for the illustrations.
 
@@ -46,7 +46,7 @@ Added on top of the original design, each piece only where it improves on a simp
 
 **Why not Three.js?** The smallest useful Three.js renderer (WebGLRenderer + instancing + ShaderMaterial) is ~130 KB gzipped. This whole page is ~250 KB. The petals are one quad drawn many times, so the shader is written directly: ~5 KB gzipped, loaded after the page has loaded. Reach for Three.js if a real 3D model (glTF) is ever added.
 
-**Moments:** a few petals drift down, softer over the text column. Nothing is thrown automatically; tapping the couple (or "Shower your blessings") throws a small burst from where you tapped.
+**Petals:** a few drift down, softer over the text column. They are the only thing in the engine; nothing is tapped or thrown.
 
 **Safety nets** (all in `blessings.ts`): no WebGL2 → the original CSS petals stay; `prefers-reduced-motion` → no WebGL, no parallax; a slow device (average frame > 38 ms) halves the petals, and if still slow (> 45 ms) it removes itself and the CSS petals return. Petals dim over the central text column. `?softgl` in the URL lets headless/software browsers run the shader for testing.
 

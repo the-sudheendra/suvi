@@ -613,9 +613,7 @@ html.velvet { background-color: #220505; color: #f6e8cc; scrollbar-color: #9a6b1
 .halo { position: absolute; z-index: 0; left: 50%; bottom: 5%; width: 80%; aspect-ratio: 1; translate: -50% 0; border-radius: 50%; pointer-events: none;
   background: radial-gradient(closest-side, #ffe6a8b3, #ffd27a59 42%, #ffd27a00 72%); animation: breathe 6s ease-in-out infinite; }
 .halo--seated { bottom: 8%; }
-.halo.flare { animation: flare 1.1s ease-out; }
 @keyframes breathe { 0%, 100% { opacity: .7; scale: 1; } 50% { opacity: 1; scale: 1.07; } }
-@keyframes flare { 0% { opacity: .8; scale: 1; } 25% { opacity: 1; scale: 1.28; } 100% { opacity: .75; scale: 1; } }
 .velvet .halo { mix-blend-mode: screen; background: radial-gradient(closest-side, #ffb85a8c, #ff8a3a38 45%, #ff8a3a00 72%); }
 
 .glint { position: absolute; z-index: 1; width: 20px; height: 20px; margin: -10px 0 0 -10px; pointer-events: none; opacity: 0; will-change: transform, opacity;
@@ -626,18 +624,6 @@ html.velvet { background-color: #220505; color: #f6e8cc; scrollbar-color: #9a6b1
   68% { opacity: 1; transform: scale(1) rotate(45deg); }
   80% { opacity: 0; transform: scale(.45) rotate(90deg); }
 }
-
-/* ---------- blessing: tap the couple ---------- */
-.bless-btn { position: absolute; inset: 0; z-index: 3; padding: 0; border: 0; border-radius: 18px; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.bless-btn:focus-visible { outline: 2px solid var(--gold-500); outline-offset: 4px; }
-.bless-pill { position: static; inset: auto; display: flex; align-items: center; gap: 9px; margin: 22px auto 0; padding: 10px 20px 10px 16px; border: 1px solid #b98a2f99; border-radius: 999px;
-  font-family: var(--f-num); font-size: 11.5px; letter-spacing: .26em; text-transform: uppercase; line-height: 1.3; color: var(--gold-700); transition: transform .15s ease, background-color .3s; }
-.bless-pill:active { transform: scale(.96); }
-.bless-pill svg { width: 17px; height: 17px; fill: #e8961c; }
-.bless-pill .eye { fill: #7b1e1e; }
-.velvet .bless-pill { border-color: #d9b36a80; color: #e6c47e; }
-.velvet .bless-pill svg { fill: #f0a81e; }
-.velvet .bless-pill .eye { fill: #4d0d0d; }
 
 /* ---------- the countdown: a thin temple-cornice edge top and bottom ---------- */
 /* a row of small gopuram triangles, as on a temple cornice */

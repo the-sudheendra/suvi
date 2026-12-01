@@ -27,3 +27,13 @@ export const capSizes = (sizes: string) =>
       return m ? `${m[1]} calc(${m[2]} * 0.667)` : `calc(${e} * 0.667)`;
     })
     .join(', ');
+
+// "min(41vw, 215px)" → "calc(min(41vw, 215px) * 1.5)": ask the browser for an image ~1.5x larger than
+// it is drawn, so it downscales a sharp source instead of showing a pre-shrunk, softer one.
+export const scaleSizes = (sizes: string, k: number) =>
+  entries(sizes)
+    .map((e) => {
+      const m = /^(\([^)]*\))\s+(.+)$/.exec(e);
+      return m ? `${m[1]} calc(${m[2]} * ${k})` : `calc(${e} * ${k})`;
+    })
+    .join(', ');
