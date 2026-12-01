@@ -27,15 +27,6 @@ const iv = inv.invitationText;
 // '31 December 2026' → { day: '31', month: 'December', year: '2026' }
 const [dDay, dMonth, dYear] = inv.muhurtham.date.split(' ');
 const dateParts = { day: dDay, month: dMonth, year: dYear };
-// Kolam (rangoli) mandala behind the countdown, generated here so it costs no extra file.
-// pathLength=1 on every stroke lets CSS draw each one in with a plain dash offset.
-const f = (n: number) => +n.toFixed(1);
-const petalPath = (R: number, w: number) => `M0 0C${f(-R * w)} ${f(-R * .28)} ${f(-R * (w - .02))} ${f(-R * .8)} 0 ${-R}C${f(R * (w - .02))} ${f(-R * .8)} ${f(R * w)} ${f(-R * .28)} 0 0Z`;
-let kolamIdx = 0;
-const kolamPetals = ([[8, 150, 0, .36], [8, 118, 22.5, .3], [16, 80, 0, .24]] as [number, number, number, number][]).flatMap(([n, R, off, w]) =>
-  Array.from({ length: n }, (_, i) => ({ d: petalPath(R, w), r: f(off + (i * 360) / n), i: kolamIdx++ })));
-const kolamRings = [62, 160, 168].map((r) => ({ r, i: kolamIdx++ }));
-const kolamDots = Array.from({ length: 36 }, (_, i) => ({ x: f(180 * Math.cos((i * Math.PI) / 18)), y: f(180 * Math.sin((i * Math.PI) / 18)), i }));
 const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${inv.bride.short} ✦ ${inv.muhurtham.dateShort} ✦ `;
 ---
 <!doctype html>
@@ -192,13 +183,6 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
       <section class="sec sec--maroon" aria-labelledby="count-title">
         <div class="temple temple--top" aria-hidden="true"></div>
         <div class="temple temple--bottom" aria-hidden="true"></div>
-        <div class="kolam" data-reveal aria-hidden="true">
-          <svg viewBox="-190 -190 380 380" fill="none" stroke="currentColor" stroke-width=".9">
-            {kolamPetals.map((p) => <path d={p.d} transform={`rotate(${p.r})`} pathLength="1" style={`--i:${p.i}`} />)}
-            {kolamRings.map((c) => <circle r={c.r} pathLength="1" style={`--i:${c.i}`} />)}
-            {kolamDots.map((d) => <circle class="dot" cx={d.x} cy={d.y} r="2" fill="currentColor" stroke="none" style={`--i:${d.i}`} />)}
-          </svg>
-        </div>
         <div class="glow-blob" aria-hidden="true"></div>
         <div class="wrap center rel">
           <header data-reveal>

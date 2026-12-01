@@ -37,16 +37,16 @@ Added on top of the original design, each piece only where it improves on a simp
 
 | Piece | Where | Technique | Why not something simpler |
 |---|---|---|---|
-| Marigold / rose petals, showers | `src/scripts/blessings.ts` | Raw WebGL2, one instanced draw call | Real 3D tumbling, depth of field, light and scroll parallax in depth. CSS can't do this. |
+| A few marigold / rose petals | `src/scripts/blessings.ts` | Raw WebGL2, one instanced draw call | Real 3D tumbling, soft depth of field and light. Deliberately sparse: 7 on phones, 12 on laptops (the original had 14). |
 | Parallax of garland, mandapam, couple | `src/scripts/depth.ts` + `.hero .toran__drop … translate` in `global.css` | CSS `translate` driven by 3 variables | The artwork is already layered; no 3D scene is needed. |
 | Lamp-light halo, glints on the gold | `.halo`, `Glints.astro` | CSS | Static art + a little light. |
-| Kolam mandala, temple borders | `.kolam`, `.temple` | SVG generated in `index.astro`, CSS stroke-draw | Zero JS. |
+| Temple-cornice edge on the countdown band | `.temple` | CSS | A thin, static gold edge. |
 | Invitation corner flourishes | `.invite__corner` | CSS stroke-draw | Zero JS. |
 | "Skip the intro" | `.stage__skip` | Button | Returning guests shouldn't wait 10 s. |
 
 **Why not Three.js?** The smallest useful Three.js renderer (WebGLRenderer + instancing + ShaderMaterial) is ~130 KB gzipped. This whole page is ~250 KB. The petals are one quad drawn many times, so the shader is written directly: ~5 KB gzipped, loaded after the page has loaded. Reach for Three.js if a real 3D model (glTF) is ever added.
 
-**Moments:** the petals fall during the intro; a shower begins the instant the card lands; reaching the footer showers the couple; tapping the couple (or "Shower your blessings") throws a burst from where you tapped.
+**Moments:** a few petals drift down, softer over the text column. Nothing is thrown automatically; tapping the couple (or "Shower your blessings") throws a small burst from where you tapped.
 
 **Safety nets** (all in `blessings.ts`): no WebGL2 → the original CSS petals stay; `prefers-reduced-motion` → no WebGL, no parallax, the kolam and corners show fully drawn; a slow device (average frame > 38 ms) halves the petals, and if still slow (> 45 ms) it removes itself and the CSS petals return. Petals dim over the central text column. `?softgl` in the URL lets headless/software browsers run the shader for testing.
 

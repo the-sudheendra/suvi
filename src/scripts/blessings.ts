@@ -8,7 +8,7 @@
 //  · scroll     petals sit at different depths, so they slide at different speeds as you scroll
 //  · wind       a gust follows scroll speed; nearer petals are pushed further
 //  · light      one warm key light: petals darken edge-on, glow when backlit, and flash a sheen
-//  · shower     the card landing, reaching the footer, or tapping the couple throws a shower
+//  · bless      tapping the couple (or "Shower your blessings") throws a small burst; nothing falls unasked
 //  · text       petals dim over the central text column so nothing is ever hard to read
 //
 // Falls back to the CSS petals (Petals.astro) when WebGL2 is missing or software-rendered,
@@ -70,7 +70,7 @@ void main() {
   float spin = .35 + fract(sd * 13.7) * .9;
   vec3 ang = vec3(sin(age * 1.1 + sd * 30.) * 1.2, age * spin + sd * 17., sin(age * .5 + sd * 9.) * .9 + sd * 6.2832);
   mat3 R = rot(ang);
-  float sz = iB.y * mix(.6, 1.7, d) * uScale * (fract(sd * 7.31) < .10 ? 1.35 : 1.);  // marigold blooms are bigger than single petals
+  float sz = iB.y * mix(.6, 1.7, d) * uScale * (fract(sd * 7.31) < .06 ? 1.35 : 1.);  // marigold blooms are bigger than single petals
   vec3 q = R * vec3(aC, 0.) * sz * .5;
   vec2 sp = pos + q.xy;
   gl_Position = vec4(sp.x / uRes.x * 2. - 1., 1. - sp.y / uRes.y * 2., 0., 1.);
@@ -79,9 +79,9 @@ void main() {
 
   float blur = smoothstep(.68, 1., d) + (1. - smoothstep(0., .18, d)) * .5;
   float c = abs(pos.x - uRes.x * .5) / uHalf;                       // 0 at the middle of the text column
-  float guard = mix(.5, 1., smoothstep(.8, 1.2, c));               // keep the reading column calm
+  float guard = mix(.3, 1., smoothstep(.75, 1.15, c));               // keep the reading column calm
   float haze = mix(.78, 1., smoothstep(0., .35, d));
-  vP = vec4(vis * guard * haze * mix(1., .62, blur), blur, sd, d);
+  vP = vec4(vis * guard * haze * mix(.85, .5, blur), blur, sd, d);
 }`;
 
 const FRAG = `#version 300 es
@@ -106,7 +106,7 @@ void main() {
   float spec = pow(max(reflect(-L, N).z, 0.), 16.);
 
   float cov; vec3 base;
-  if (h < .10) {                              // a whole marigold bloom
+  if (h < .06) {                              // a whole marigold bloom
     float r = length(p), th = atan(p.y, p.x);
     float edge = .80 + .09 * cos(th * 13. + sd * 20.) + .05 * cos(th * 26.);
     cov = 1. - smoothstep(edge - soft, edge + soft, r);
@@ -164,8 +164,8 @@ function init() {
   const uRes = U('uRes'), uT = U('uT'), uScroll = U('uScroll'), uWind = U('uWind'), uScale = U('uScale'), uHalf = U('uHalf');
 
   const narrow = innerWidth < 700;
-  let amb = narrow ? 20 : 38;
-  const POOL = narrow ? 80 : 140; // shower petals; instance order is [shower pool][ambient]
+  let amb = narrow ? 7 : 12;                 // fewer than the original 14 CSS petals: a hint of movement, not a storm
+  const POOL = narrow ? 36 : 48;  // petals for the tap-to-bless burst; instance order is [shower pool][ambient]
   const total = POOL + amb;
   const data = new Float32Array(total * FLOATS);
   const NEVER = 1e9;
@@ -176,7 +176,7 @@ function init() {
   for (let i = 0; i < amb; i++) {
     const r = Math.random();
     const x0 = narrow ? (r < 0.5 ? rand(0, 0.22) : r < 0.9 ? rand(0.78, 1) : Math.random()) : Math.random();
-    set(POOL + i, [x0, depth(), Math.random(), 0, rand(38, 62), rand(15, 23), 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
+    set(POOL + i, [x0, depth(), Math.random(), 0, rand(24, 38), rand(12, 17), 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
   }
 
   const vao = gl.createVertexArray();
@@ -229,19 +229,12 @@ function init() {
     }
     upload();
   };
-  const rain = (n: number) => {
-    const t = now();
-    emit(n, (d) => {
-      const vt = rand(120, 210) * (0.65 + 0.6 * d);
-      return [0, d, Math.random(), t + rand(0, 2.8), vt, rand(15, 24), (H + 220) / vt, 1, rand(-0.05, 1.05) * W, -rand(30, 180), rand(-25, 25), rand(120, 280), sm, 0, 0, 0];
-    });
-  };
   const burst = (ox: number, oy: number, n = 46) => {
     const t = now();
     emit(n, (d) => {
       const ang = -Math.PI / 2 + rand(-1.15, 1.15), sp = rand(180, 620) * (0.6 + 0.5 * d);
       const vt = rand(90, 160) * (0.65 + 0.6 * d);
-      return [0, d, Math.random(), t, vt, rand(15, 24), clamp((H - oy) / vt + 2.5, 4, 11), 1, ox, oy, Math.cos(ang) * sp, Math.sin(ang) * sp, sm, 0, 0, 0];
+      return [0, d, Math.random(), t, vt, rand(13, 19), clamp((H - oy) / vt + 2.5, 4, 11), 1, ox, oy, Math.cos(ang) * sp, Math.sin(ang) * sp, sm, 0, 0, 0];
     });
   };
   const flare = () => {
@@ -297,14 +290,6 @@ function init() {
     setTimeout(() => root.classList.add('gl-petals'), 900); // CSS petals step aside once these have faded in
   });
 
-  addEventListener('suvi:landed', () => rain(narrow ? 64 : 100)); // the card lands: a shower from above
-  const end = document.querySelector('.foot__art');
-  if (end) {
-    const io = new IntersectionObserver((es) => {
-      if (es.some((e) => e.isIntersecting)) { io.disconnect(); rain(narrow ? 56 : 90); flare(); }
-    }, { threshold: 0.55 });
-    io.observe(end);
-  }
   document.querySelectorAll<HTMLElement>('.bless-btn').forEach((b) =>
     b.addEventListener('click', (e) => {
       // the footer pill throws from the couple above it; the couple itself throws from the tap
@@ -312,7 +297,7 @@ function init() {
       const art = b.classList.contains('bless-pill') ? document.querySelector('.foot__art') : null;
       const r = (art || b).getBoundingClientRect();
       const fromMiddle = e.detail === 0 || !!art;
-      burst(fromMiddle ? r.left + r.width / 2 : e.clientX, fromMiddle ? r.top + r.height * 0.6 : e.clientY, narrow ? 40 : 56);
+      burst(fromMiddle ? r.left + r.width / 2 : e.clientX, fromMiddle ? r.top + r.height * 0.6 : e.clientY, narrow ? 22 : 30);
       flare();
       navigator.vibrate?.(10);
     })
