@@ -78,7 +78,7 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
   </head>
   <body>
     <!-- ============ INTRO: glimpse → envelope → card unpacks into the page ============
-         A tap anywhere starts the music (phones need that first touch); "Skip" jumps to the card. -->
+         A tap anywhere starts the music (phones need that first touch). -->
     <div class="stage" aria-hidden="true">
       <canvas class="stage__fx"></canvas>
       <div class="stage__dust"></div>
@@ -115,9 +115,6 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
         </div>
       </div>
     </div>
-
-    <!-- outside .stage (which is aria-hidden) so keyboard and screen-reader users can use it -->
-    <button class="stage__skip" type="button" lang="en">Skip the intro</button>
 
     <script>import '../scripts/intro-fx.ts';</script>
     <!-- after the page has loaded: WebGL petals + parallax (both skip themselves under reduced motion) -->
@@ -423,7 +420,6 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
           const parts = [...stage.querySelectorAll('.env > *')];
           const flap = stage.querySelector('.env__flap-wrap');
           const seal = stage.querySelector('.env__seal');
-          const skipBtn = document.querySelector('.stage__skip');
           const wait = (ms) => new Promise((r) => setTimeout(r, ms));
           const ease = 'cubic-bezier(.65, 0, .2, 1)';
           let done = false;
@@ -489,7 +485,6 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
             main.inert = false;
             setTimeout(showCue, 700);
             stage.classList.add('is-done');
-            skipBtn.remove();
             setTimeout(() => stage.remove(), 450);
             dispatchEvent(new Event('suvi:landed')); // the petal shower (blessings.ts)
           };
@@ -532,8 +527,6 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
           };
           // wait (briefly) for the script font so the monogram never flashes in a fallback face
           Promise.race([document.fonts.ready, wait(1500)]).then(run);
-          // for guests who have seen it before: go straight to the invitation
-          skipBtn.addEventListener('click', (e) => { e.stopPropagation(); finish(); });
         }
 
         btn.addEventListener('click', () => {

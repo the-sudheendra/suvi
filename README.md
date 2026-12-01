@@ -43,7 +43,6 @@ Added on top of the original design, each piece only where it improves on a simp
 | Temple-cornice edge on the countdown band | `.temple` | CSS | A thin, static gold edge. |
 | Light sweeping over the countdown silk | `.sec--maroon::before` | CSS (transform + opacity) | One soft highlight every ~14 s, resting in between; static under reduced motion. |
 | Invitation corner flourishes | `.invite__corner` | CSS stroke-draw | Zero JS. |
-| "Skip the intro" | `.stage__skip` | Button | Returning guests shouldn't wait 10 s. |
 
 **Why not Three.js?** The smallest useful Three.js renderer (WebGLRenderer + instancing + ShaderMaterial) is ~130 KB gzipped. This whole page is ~250 KB. The petals are one quad drawn many times, so the shader is written directly: ~5 KB gzipped, loaded after the page has loaded. Reach for Three.js if a real 3D model (glTF) is ever added.
 

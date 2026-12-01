@@ -652,16 +652,6 @@ html.velvet { background-color: #220505; color: #f6e8cc; scrollbar-color: #9a6b1
 .js .invite.in .invite__corner path:nth-child(-n+2) { stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 1.8s cubic-bezier(.5, 0, .2, 1) .35s; }
 .js .invite.in .invite__corner path:nth-child(3) { transition: opacity .8s ease 1.6s; }
 
-/* ---------- intro: a quiet way past it for returning guests ---------- */
-.stage__skip { position: fixed; z-index: 46; top: calc(14px + env(safe-area-inset-top)); right: calc(14px + env(safe-area-inset-right)); padding: 8px 14px; border: 0; border-radius: 999px; cursor: pointer;
-  background: #6e0a0566; color: #f1dca8; font-family: var(--f-num); font-size: 11px; letter-spacing: .3em; text-transform: uppercase; opacity: 0; pointer-events: none; transition: opacity .6s ease; -webkit-tap-highlight-color: transparent; }
-.stage.run ~ .stage__skip { opacity: .7; pointer-events: auto; transition-delay: 2s; }
-.stage__skip:hover, .stage__skip:focus-visible { opacity: 1; }
-.stage__skip:focus-visible { outline: 2px solid #f1dca8; outline-offset: 2px; }
-.stage.opening ~ .stage__skip, .stage.is-growing ~ .stage__skip { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .4s ease, visibility 0s .4s; }
-/* no JS, no intro, no skip */
-html:not(.js) .stage__skip { display: none; }
-
 @media (prefers-reduced-motion: reduce) {
   .bless-canvas, .halo, .glint { display: none; }
   .js .invite:not(.in) .invite__corner path { stroke-dashoffset: 0 !important; opacity: 1 !important; }
