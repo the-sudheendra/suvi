@@ -100,20 +100,12 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
         <p class="intro__name intro__name--2"><b>{inv.bride.latin.slice(0, 2)}</b><span>{inv.bride.latin.slice(2)}</span></p>
         <p class="intro__date">31 · 12 · 2026</p>
       </div>
-      <div class="rays"></div>
       <div class="env">
-        <div class="env__floor"></div>
-        <div class="env__back"><div class="env__lining"></div></div>
-        <div class="env__glow"></div>
-        <div class="env__pocket-wrap"><div class="env__pocket"><i class="env__sheen"></i></div></div>
-        <!-- the flap has two faces so its underside (a gold-patterned lining) shows once it turns over -->
-        <div class="env__flap-wrap"><div class="env__hinge">
-          <div class="fw fw--out"><div class="env__flap"></div></div>
-          <div class="fw fw--in"><div class="env__flap env__flap--lining"></div></div>
-        </div></div>
-        <div class="env__seal"><div class="seal__half seal__half--l"><span>SuVi</span></div><div class="seal__half seal__half--r"><span>SuVi</span></div></div>
+        <div class="env__back"></div>
+        <div class="env__pocket-wrap"><div class="env__pocket"></div></div>
+        <div class="env__flap-wrap"><div class="env__flap"></div></div>
+        <div class="env__seal"><span>SuVi</span></div>
       </div>
-      <p class="env__hint" lang="en">Tap to open</p>
       <!-- the card: a full-size replica of the top of the invitation, shown scaled down -->
       <div class="unpack-card">
         <div class="hero tex unpack-card__hero">
@@ -445,11 +437,7 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
           const card = stage.querySelector('.unpack-card');
           const back = stage.querySelector('.env__back');
           const parts = [...stage.querySelectorAll('.env > *')];
-          const flapWrap = stage.querySelector('.env__flap-wrap'); // stacking order (it goes behind the card once open)
-          const flap = stage.querySelector('.env__hinge');         // the part that turns, hinged at its top edge
-          const faceOut = stage.querySelector('.fw--out');
-          const faceIn = stage.querySelector('.fw--in');
-          const glow = stage.querySelector('.env__glow');
+          const flap = stage.querySelector('.env__flap-wrap');
           const seal = stage.querySelector('.env__seal');
           const skipBtn = document.querySelector('.stage__skip');
           const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -476,9 +464,7 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
           const r0 = { left: (innerWidth - envW) / 2, top: envCy - envH / 2, bottom: envCy + envH / 2 };
           const x = r0.left + (envW - cw * s) / 2;
           const y0 = r0.top + envH * 0.07;                                         // inside the envelope
-          // pulled out. On wide screens the card is short: never pull it so far that its bottom edge
-          // rises above the V of the pocket (that would show the inside of the envelope under it)
-          const y1 = Math.max(16, r0.top + envH * 0.58 - cardH, Math.min(y0 - envH * 0.6, r0.bottom - pocketPad - cardH));
+          const y1 = Math.max(16, Math.min(y0 - envH * 0.6, r0.bottom - pocketPad - cardH)); // pulled out
           const radius = (14 / s).toFixed(1);
           const clipAt = (y) => `inset(0 0 ${Math.max(0, ch - (r0.bottom - pocketPad - y) / s).toFixed(1)}px 0 round ${radius}px)`;
           const at = (y) => `translate(${x}px, ${y}px) scale(${s})`;
@@ -525,7 +511,7 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
           };
           // grow the card to full screen; when it lands it lines up exactly with the page
           const grow = (from, ms) => {
-            card.style.zIndex = 8; // above everything in the stage
+            card.style.zIndex = 6;
             card.style.opacity = 1;
             stage.classList.add('is-growing');
             parts.forEach((el) => el.animate([{ opacity: getComputedStyle(el).opacity, transform: getComputedStyle(el).transform === 'none' ? 'none' : getComputedStyle(el).transform }, { opacity: 0, transform: 'translateY(40vh)' }], { duration: ms * 0.75, easing: 'cubic-bezier(.5, 0, .9, .5)', fill: 'forwards' }));
@@ -534,11 +520,6 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
               { duration: ms, easing: ease, fill: 'forwards' }
             ).finished.then(finish);
           };
-          // tap anywhere (once the envelope has landed) to open it
-          let ready = false, openNow;
-          const tapped = new Promise((r) => (openNow = r));
-          stage.addEventListener('click', () => { if (ready) openNow(); });
-          addEventListener('keydown', (e) => { if (ready && (e.key === 'Enter' || e.key === ' ') && !(e.target.closest && e.target.closest('button'))) openNow(); });
           const run = async () => {
             if (reduce) { await wait(1400); return finish(); }
             fitGlimpse();
@@ -547,66 +528,23 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
             const off = intro.getBoundingClientRect().top + intro.offsetHeight / 2 - (hash.getBoundingClientRect().top + hash.offsetHeight / 2);
             stage.style.setProperty('--hash-off', off + 'px');
             stage.dataset.runAt = String(performance.now()); // timeline origin for the sparkle canvas (intro-fx.ts)
-            stage.classList.add('run'); // CSS: glimpse + names (0–3.9s), the envelope arrives (4.1–5.2s)
-            await wait(5250);
-            if (done) return;
-
-            // The envelope has landed: the seal pulses and "Tap to open" appears. A tap (anywhere)
-            // opens it at once; if nobody taps it opens by itself after a short moment.
-            stage.classList.add('ready');
-            ready = true;
-            await Promise.race([tapped, wait(1500)]);
-            if (done) return;
-            ready = false;
+            stage.classList.add('run'); // CSS: glimpse + names (0–3.9s), envelope rises (4.15–5.05s)
+            await wait(5600); // the envelope settles, then opens by itself
             stage.classList.add('opening');
-
-            // stop the idle float (smoothly, so nothing jumps)
-            parts.forEach((el) => {
-              const cur = getComputedStyle(el).translate;
-              el.style.animationName = el.classList.contains('env__floor') ? 'floor-in' : 'env-in';
-              el.animate([{ translate: cur === 'none' ? '0px 0px' : cur }, { translate: '0px 0px' }], { duration: 240, easing: 'ease-out' });
-            });
-
-            // 1 · the seal is pressed and cracks in two; gold sparks fly from it
-            const sr = seal.getBoundingClientRect();
-            navigator.vibrate?.([14, 30, 10]);
-            await seal.animate([{ transform: 'scale(1)' }, { transform: 'scale(.9)' }], { duration: 140, easing: 'ease-out', fill: 'forwards' }).finished;
-            if (done) return;
-            dispatchEvent(new CustomEvent('suvi:seal', { detail: { x: sr.left + sr.width / 2, y: sr.top + sr.height / 2 } }));
-            const [hl, hr] = seal.querySelectorAll('.seal__half');
-            const fall = { duration: 760, easing: 'cubic-bezier(.35, 0, .85, .55)', fill: 'forwards' };
-            hl.animate([{ transform: 'none', opacity: 1 }, { transform: 'translate(-22px, 70px) rotate(-30deg)', opacity: 0 }], fall);
-            hr.animate([{ transform: 'none', opacity: 1 }, { transform: 'translate(24px, 86px) rotate(34deg)', opacity: 0 }], fall);
-            await wait(200);
-            if (done) return;
-
-            // 2 · the flap turns over in perspective, shaded by its angle; light spills out of the envelope
-            stage.classList.add('lit');
-            const FLT = 'drop-shadow(0 1.5px 0 #e7c77a) drop-shadow(0 8px 10px #0005) ';
-            const flapT = { duration: 900, easing: 'cubic-bezier(.45, 0, .25, 1)', fill: 'forwards' };
-            flap.animate([
-              { transform: 'perspective(1000px) rotateX(0deg)' },
-              { transform: 'perspective(1000px) rotateX(180deg)' },
-            ], flapT);
-            // once past upright the flap lies behind the card and the pocket
-            flapWrap.animate([{ zIndex: 5 }, { zIndex: 5, offset: 0.5 }, { zIndex: 1, offset: 0.501 }, { zIndex: 1 }], flapT);
-            faceOut.animate([{ filter: FLT + 'brightness(1)' }, { filter: FLT + 'brightness(.5)', offset: 0.5 }, { filter: FLT + 'brightness(.5)' }], flapT);
-            faceIn.animate([{ filter: FLT + 'brightness(.5)' }, { filter: FLT + 'brightness(.5)', offset: 0.5 }, { filter: FLT + 'brightness(1.12)' }], flapT);
-            glow.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1100, easing: 'ease-out', fill: 'forwards', delay: 250 });
+            seal.animate([{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(1.12)', opacity: 1, offset: 0.35 }, { transform: 'scale(.6)', opacity: 0 }], { duration: 520, easing: 'ease-in', fill: 'forwards' });
             await wait(380);
-            if (done) return;
-            const mr = back.getBoundingClientRect(); // the mouth of the envelope: its top edge
-            dispatchEvent(new CustomEvent('suvi:mouth', { detail: { x: mr.left, y: mr.top, w: mr.width } }));
-            await wait(320); // the card starts to slide while the flap is finishing its turn
-            if (done) return;
-
-            // 3 · the card is drawn out of the pocket, then grows to become the page
+            flap.animate([
+              { transform: 'perspective(1000px) rotateX(0deg)', zIndex: 4 },
+              { transform: 'perspective(1000px) rotateX(90deg)', zIndex: 4, offset: 0.5 },
+              { transform: 'perspective(1000px) rotateX(90.1deg)', zIndex: 1, offset: 0.501 },
+              { transform: 'perspective(1000px) rotateX(180deg)', zIndex: 1 },
+            ], { duration: 760, easing: 'cubic-bezier(.45, 0, .25, 1)', fill: 'forwards' });
+            await wait(640);
             card.style.opacity = 1;
-            await card.animate([{ transform: at(y0), clipPath: clipAt(y0) }, { transform: at(y1), clipPath: clipAt(y1) }], { duration: 1250, easing: ease, fill: 'forwards' }).finished;
-            if (done) return;
-            await wait(150);
-            if (done) return;
-            grow(at(y1), 1150);
+            // pull the card out: it slides up while emerging from the pocket
+            await card.animate([{ transform: at(y0), clipPath: clipAt(y0) }, { transform: at(y1), clipPath: clipAt(y1) }], { duration: 1500, easing: ease, fill: 'forwards' }).finished;
+            await wait(350);
+            grow(at(y1), 1300);
           };
           // wait (briefly) for the script font so the monogram never flashes in a fallback face
           Promise.race([document.fonts.ready, wait(1500)]).then(run);

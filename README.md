@@ -50,19 +50,6 @@ Added on top of the original design, each piece only where it improves on a simp
 
 **Safety nets** (all in `blessings.ts`): no WebGL2 → the original CSS petals stay; `prefers-reduced-motion` → no WebGL, no parallax, the kolam and corners show fully drawn; a slow device (average frame > 38 ms) halves the petals, and if still slow (> 45 ms) it removes itself and the CSS petals return. Petals dim over the central text column. `?softgl` in the URL lets headless/software browsers run the shader for testing.
 
-## The envelope and opening
-
-Sequence (all in `index.astro` + `global.css`; sparks in `src/scripts/intro-fx.ts`):
-
-| Time | What |
-|---|---|
-| 0 – 3.9 s | Unchanged: #SuVi glimpse, the names written in gold, sparkle vines |
-| 4.1 – 5.2 s | The envelope arrives from depth with a small overshoot, then floats on a breathing shadow |
-| 5.2 s → | The seal pulses and "Tap to open" appears. **A tap anywhere opens it now; otherwise it opens by itself after 1.5 s** (Enter/Space also work; taps before this moment are ignored) |
-| open | The wax seal cracks in two with a spark burst (and a short vibration on phones) → the flap turns over in real perspective, shaded by its angle, revealing a gold-patterned lining → light spills out, rays fan out, sparks rise along the opening → the card is drawn out of the pocket → it grows to become the page → petal shower |
-
-The envelope is CSS 3D rather than WebGL on purpose: the card is live HTML (Telugu text, responsive artwork), which can't be a WebGL texture without a screenshotting library. The stacking order matters: back → light → card → pocket → flap → seal, in one stacking context, so the card can sit *inside* the envelope. That is why the idle float uses the `translate` property and the flap has a separate hinge element (`.env__hinge`): the entrance and opening use `transform`, and the two must not fight. "Skip the intro" and `prefers-reduced-motion` behave as before.
-
 ## Deploying
 
 The site is static and deploys to GitHub Pages on every push to `main` (`.github/workflows/deploy.yml`); `dist/` also works on any static host.

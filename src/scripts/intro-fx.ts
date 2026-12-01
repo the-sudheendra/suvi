@@ -144,21 +144,6 @@ function run(stage: HTMLElement, canvas: HTMLCanvasElement, ctx: CanvasRendering
     ctx.drawImage(img, x - s / 2, y - s / 2, s, s);
   };
 
-  // The envelope opens (events sent by the inline script in index.astro):
-  //   suvi:seal   the wax seal cracks: a burst of sparks from it
-  //   suvi:mouth  the flap lifts: sparks rise along the envelope's open edge, and a line of light flashes
-  let mouth: { x: number; y: number; w: number; t: number } | null = null;
-  const rise = (x: number, y: number, n: number) => {
-    for (let i = 0; i < n && sparks.length < 420; i++)
-      sparks.push({ x: x + rnd(-6, 6), y: y + rnd(-4, 4), vx: rnd(-34, 34), vy: -rnd(90, 300), life: 0, max: rnd(0.8, 1.6), size: rnd(6, 15) });
-  };
-  addEventListener('suvi:seal', ((e: CustomEvent<{ x: number; y: number }>) => emit(e.detail.x, e.detail.y, 40, 190, 1)) as EventListener);
-  addEventListener('suvi:mouth', ((e: CustomEvent<{ x: number; y: number; w: number }>) => {
-    const { x, y, w } = e.detail;
-    mouth = { x, y, w, t: performance.now() / 1000 };
-    for (let i = 0; i < 70; i++) rise(x + rnd(0, w), y, 1);
-  }) as EventListener);
-
   const names = [...stage.querySelectorAll<HTMLElement>('.intro__name span')];
   const hash = stage.querySelector<HTMLElement>('.intro__hash');
   let burst = false;
@@ -239,12 +224,6 @@ function run(stage: HTMLElement, canvas: HTMLCanvasElement, ctx: CanvasRendering
           draw(DOT, x, r.top + r.height * 0.55, 40, 0.9);
         }
       }
-    }
-    // a line of light along the envelope's mouth as the flap lifts
-    if (mouth) {
-      const k = 1 - (ts - mouth.t) / 1.1;
-      if (k <= 0) mouth = null;
-      else for (let i = 0; i <= 14; i++) draw(DOT, mouth.x + (mouth.w * i) / 14, mouth.y, 70 * k + 24, 0.55 * k);
     }
     // sparks
     for (let i = sparks.length - 1; i >= 0; i--) {
