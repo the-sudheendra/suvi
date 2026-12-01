@@ -666,3 +666,18 @@ html:not(.js) .stage__skip { display: none; }
   .bless-canvas, .halo, .glint { display: none; }
   .js .invite:not(.in) .invite__corner path { stroke-dashoffset: 0 !important; opacity: 1 !important; }
 }
+
+
+/* ---------- countdown band: a slow sweep of warm light across the silk ----------
+   One soft diagonal highlight glides across the maroon every ~14 s and rests in between, like
+   light moving over silk. It sits behind the content and is composited (transform + opacity only).
+   Static and invisible under prefers-reduced-motion. */
+.sec--maroon::before { content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 220%; pointer-events: none; opacity: 0; transform: translateX(-45%); will-change: transform, opacity;
+  background: linear-gradient(105deg, transparent 32%, #ffd68c08 41%, #ffe3a824 50%, #ffd68c08 59%, transparent 68%);
+  animation: silk-sweep 14s ease-in-out 1.5s infinite; }
+@keyframes silk-sweep {
+  0%, 22% { opacity: 0; transform: translateX(-45%); }
+  34% { opacity: 1; }
+  66% { opacity: 1; }
+  78%, 100% { opacity: 0; transform: translateX(45%); }
+}

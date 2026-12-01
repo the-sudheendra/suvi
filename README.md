@@ -41,6 +41,7 @@ Added on top of the original design, each piece only where it improves on a simp
 | Parallax of garland, mandapam, couple | `src/scripts/depth.ts` + `.hero .toran__drop … translate` in `global.css` | CSS `translate` driven by 3 variables | The artwork is already layered; no 3D scene is needed. |
 | Lamp-light halo, glints on the gold | `.halo`, `Glints.astro` | CSS | Static art + a little light. |
 | Temple-cornice edge on the countdown band | `.temple` | CSS | A thin, static gold edge. |
+| Light sweeping over the countdown silk | `.sec--maroon::before` | CSS (transform + opacity) | One soft highlight every ~14 s, resting in between; static under reduced motion. |
 | Invitation corner flourishes | `.invite__corner` | CSS stroke-draw | Zero JS. |
 | "Skip the intro" | `.stage__skip` | Button | Returning guests shouldn't wait 10 s. |
 
