@@ -59,6 +59,43 @@ for (const j of jobs) {
     console.log(`${j.name.padEnd(8)} ${String(tw).padStart(5)}w  avif ${(avif.length / 1024).toFixed(1).padStart(6)} KB  webp ${(webp.length / 1024).toFixed(1).padStart(6)} KB`);
   }
 }
+// Small illustrated medallions for the event cards (Muhurtham / Reception), composed from the
+// artwork generated above, so they always match the couple illustrations and cost no extra source files.
+const medallions = [
+  {
+    // the couple standing under the golden mandapam, laid out exactly as in the opening section
+    name: 'event-wedding',
+    build: async () => {
+      const m = await sharp('public/art/mandap-1041.webp').toBuffer({ resolveWithObject: true });
+      const { width: W, height: H } = m.info;
+      const couple = await sharp('public/art/couple-939.webp').resize({ width: Math.round(W * 0.53) }).toBuffer({ resolveWithObject: true });
+      const left = Math.round((W - couple.info.width) / 2);
+      const top = Math.round(H - couple.info.height - H * 0.03);
+      return sharp(m.data).ensureAlpha().composite([{ input: couple.data, left, top }]);
+    },
+  },
+  {
+    // the couple seated on the royal sofa: the faces and upper bodies, centred
+    name: 'event-reception',
+    build: async () => sharp('public/art/couple2-1199.webp').extract({ left: 70, top: 0, width: 1060, height: 1060 }),
+  },
+];
+for (const md of medallions) {
+  if (only && !only.includes(md.name)) continue;
+  const size = 320;
+  const base = await (await md.build()).png().toBuffer(); // flatten the composite first: sharp would otherwise resize before compositing
+  const square = await sharp(base).trim({ threshold: 1 }).resize({ width: size, height: size, fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toBuffer();
+  meta[md.name] = { width: size, height: size, widths: [] };
+  for (const w of [160, 240, 320]) {
+    const r = sharp(square).resize({ width: w });
+    const avif = await r.clone().avif({ quality: 70, effort: 7 }).toBuffer();
+    const webp = await r.clone().webp({ quality: 82, effort: 6 }).toBuffer();
+    await fs.writeFile(path.join(out, `${md.name}-${w}.avif`), avif);
+    await fs.writeFile(path.join(out, `${md.name}-${w}.webp`), webp);
+    meta[md.name].widths.push(w);
+    console.log(`${md.name.padEnd(16)} ${String(w).padStart(4)}w  avif ${(avif.length / 1024).toFixed(1).padStart(5)} KB  webp ${(webp.length / 1024).toFixed(1).padStart(5)} KB`);
+  }
+}
 // Ivory card paper: a lifted crop of the paper texture. Light surfaces are painted with
 // real paper images (not CSS colours) because forced-dark browser filters darken CSS
 // colours but leave photographic images alone.

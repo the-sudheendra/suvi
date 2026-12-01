@@ -37,6 +37,9 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+/* the invitation is read, not copied: no text selection (including press-and-hold on phones) */
+html, body, * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+img { -webkit-user-drag: none; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background-color: #f7efdb; color: #3d2b1f; scrollbar-color: #c99327 #f1e2c2; }
 button { color: inherit; }
 body {
@@ -52,7 +55,6 @@ body {
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
-::selection { background: #b98a2f59; color: #3d2b1f; -webkit-text-fill-color: #3d2b1f; }
 p, h1, h2, h3, dl, dd { margin: 0; }
 a { color: inherit; }
 
@@ -271,7 +273,10 @@ a { color: inherit; }
 .event--main { box-shadow: 0 0 0 1px #8c232366, 0 18px 40px -18px #5a340c59; outline-color: #8c232359; }
 .ribbon { position: absolute; top: 0; right: 0; padding: 3px 14px; border-radius: 0 15px 0 12px; font-size: 12.5px; color: var(--cream); background: var(--maroon-600); }
 .event__head { display: flex; gap: 16px; align-items: flex-start; }
-.event__icon { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 50%; color: var(--cream); background: linear-gradient(var(--maroon-600), var(--maroon-800)); box-shadow: 0 4px 10px -4px #5a101080; }
+/* illustrated medallion: the couple in their setting, framed like a miniature */
+.event__medal { display: grid; place-items: center; flex: none; width: 80px; height: 80px; border-radius: 50%; overflow: hidden;
+  background: url('/art/paper-ivory.webp') center / 240px; box-shadow: 0 0 0 1.5px #b98a2fb3, 0 0 0 5px #fdf8ea, 0 0 0 6px #b98a2f66, 0 6px 14px -6px #5a340c80; }
+.event__art { display: block; width: 80%; height: auto; user-select: none; pointer-events: none; }
 .event__label { font-size: 13px; color: var(--gold-700); }
 .event__title { font-family: var(--f-display); font-weight: 400; font-size: 1.45rem; line-height: 1.35; color: var(--ink); }
 .event__date { margin-top: 4px; font-size: 15.5px; color: var(--maroon-600); }
@@ -504,8 +509,8 @@ html.gated, html.gated body { overflow: hidden; }
    Light text on maroon (countdown, intro, buttons, pills) keeps plain colour, which those
    filters also leave alone. Renders identically when no filter is active. */
 :where(h1, h2, h3, p, span, b, a, dt, dd, em, strong):not(
-    .btn--gold, .btn--maroon, .ribbon, .event__icon, .hairline, .icon-mask, .music__bars, .intro__hash, .num, .music, .cue, .outline-names,
-    .btn--gold *, .btn--maroon *, .ribbon *, .event__icon *, .music *, .cue *, .sec--maroon *, .intro *, .env *) {
+    .btn--gold, .btn--maroon, .ribbon, .hairline, .icon-mask, .music__bars, .intro__hash, .num, .music, .cue, .outline-names,
+    .btn--gold *, .btn--maroon *, .ribbon *, .music *, .cue *, .sec--maroon *, .intro *, .env *) {
   -webkit-text-fill-color: transparent;
   text-shadow: 0 0 0 currentColor;
 }
@@ -545,8 +550,7 @@ html.velvet {
 }
 html.velvet { background-color: #220505; color: #f6e8cc; scrollbar-color: #9a6b1f #220505; }
 .velvet body { background-color: #220505; color: var(--ink); }
-.velvet ::selection { background: #d9b36a59; color: #fff6e0; -webkit-text-fill-color: #fff6e0; }
-
+.velvet 
 /* surfaces */
 .velvet .tex, .velvet .tex--80, .velvet .tex--70, .velvet .sec--band, .velvet .sec--paper { background: var(--d-velvet); }
 .velvet .hero.tex { background: radial-gradient(ellipse 120% 70% at 50% 62%, #5e1717 0%, #3a0b0b 45%, #240606 100%); }
@@ -570,7 +574,7 @@ html.velvet { background-color: #220505; color: #f6e8cc; scrollbar-color: #9a6b1
 .velvet .btn--maroon { box-shadow: 0 10px 24px -10px #000000b3, inset 0 0 0 1px #d9b36a66; }
 .velvet .btn--outline { color: #e6c47e; border-color: #d9b36a80; }
 .velvet .ribbon { background: #8a5e18; color: #fff3d6; }
-.velvet .event__icon { box-shadow: 0 0 0 1px #d9b36a99, 0 4px 10px -4px #000000b3; }
+.velvet .event__medal { background: radial-gradient(circle at 50% 35%, #5e1717, #2f0909); box-shadow: 0 0 0 1.5px #d9b36acc, 0 0 0 5px #2f0909, 0 0 0 6px #d9b36a66, 0 6px 14px -6px #000000cc; }
 .velvet .icon-mask { background-color: #b98a2f; } /* mask icons paint as a background: keep them mid-gold */
 
 /* text that was maroon */
