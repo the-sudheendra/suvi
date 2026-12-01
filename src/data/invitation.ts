@@ -77,7 +77,7 @@ export type WeddingEvent = {
   mapsQuery: string;
   startISO: string;
   endISO: string;
-  art: 'event-wedding' | 'event-reception'; // medallion illustration (public/art)
+  icon: 'yagna' | 'hall';
   calendarTitle: string;
 };
 
@@ -94,7 +94,7 @@ export const events: WeddingEvent[] = [
     mapsQuery: invitation.venue.mapsQuery,
     startISO: '2026-12-31T03:56:00+05:30',
     endISO: '2026-12-31T05:56:00+05:30',
-    art: 'event-wedding',
+    icon: 'yagna',
     calendarTitle: 'Sudheendra & Vidhathri — Wedding Muhurtham',
   },
   {
@@ -108,7 +108,7 @@ export const events: WeddingEvent[] = [
     mapsQuery: 'Saraswathi Function Hall, Banswada, Telangana',
     startISO: '2027-01-02T19:00:00+05:30',
     endISO: '2027-01-02T22:00:00+05:30',
-    art: 'event-reception',
+    icon: 'hall',
     calendarTitle: 'Sudheendra & Vidhathri — Wedding Reception',
   },
 ];
