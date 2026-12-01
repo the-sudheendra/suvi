@@ -48,7 +48,7 @@ Added on top of the original design, each piece only where it improves on a simp
 
 **Moments:** a few petals drift down, softer over the text column. Nothing is thrown automatically; tapping the couple (or "Shower your blessings") throws a small burst from where you tapped.
 
-**Safety nets** (all in `blessings.ts`): no WebGL2 → the original CSS petals stay; `prefers-reduced-motion` → no WebGL, no parallax, the kolam and corners show fully drawn; a slow device (average frame > 38 ms) halves the petals, and if still slow (> 45 ms) it removes itself and the CSS petals return. Petals dim over the central text column. `?softgl` in the URL lets headless/software browsers run the shader for testing.
+**Safety nets** (all in `blessings.ts`): no WebGL2 → the original CSS petals stay; `prefers-reduced-motion` → no WebGL, no parallax; a slow device (average frame > 38 ms) halves the petals, and if still slow (> 45 ms) it removes itself and the CSS petals return. Petals dim over the central text column. `?softgl` in the URL lets headless/software browsers run the shader for testing.
 
 ## Deploying
 
