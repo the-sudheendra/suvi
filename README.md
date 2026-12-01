@@ -11,6 +11,7 @@ A single-page Telugu wedding invitation. It's a static Astro site built for an i
 | `npm run preview` | Serve `dist/` locally |
 | `npm run verify:fonts` | Checks that the subset fonts render pixel-identically to the full fonts in Chromium (HarfBuzz) and WebKit (CoreText, as on iPhone). Run after every content change. |
 | `npm run art` | Re-encodes the artwork in `assets/` into AVIF/WebP sizes in `public/art/` and updates `src/data/art.json` |
+| `ART_ONLY=couple,couple2 npm run art` | Same, for just those images (everything else stays byte-identical) |
 
 ## Editing content
 
@@ -21,6 +22,8 @@ After any text change, run `npm run build && npm run verify:fonts`. Fonts are su
 ## Artwork
 
 The page uses the reference site's artwork: garland, mandapam, couple, paper texture, ornament, favicon and OG image.
+
+The two couple illustrations are encoded at higher quality than the rest (`hq` in `scripts/optimize-art.mjs`: q68 vs q52, a light sharpen after downscaling, sizes up to their native width) and are marked `crisp` in `Pic.astro`, so 3x phones get a true 3x image instead of the downsized one the other art uses. A 3x phone downloads ~66 KB for the hero couple and ~190 KB for the footer couple (lazy-loaded).
 
 To replace any piece, put the new file in `assets/` under the same name and run `npm run art`. Transparent PNG or WebP works for the illustrations.
 

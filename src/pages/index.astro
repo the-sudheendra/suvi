@@ -126,7 +126,7 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
             <div class="names"><p class="names__te"><span>{inv.groom.short}</span><span class="heart">❤</span><span>{inv.bride.short}</span></p></div>
             <div class="hero__art">
               <Pic name="mandap" class="art-mandap" sizes="min(76vw, 400px)" eager />
-              <Pic name="couple" class="art-couple" sizes="min(41vw, 215px)" eager />
+              <Pic name="couple" class="art-couple" sizes="min(41vw, 215px)" eager crisp />
             </div>
           </div>
         </div>
@@ -170,7 +170,7 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
             <Pic name="mandap" class="art-mandap" sizes="min(76vw, 400px)" eager />
             <span class="halo" aria-hidden="true"></span>
             <Glints />
-            <Pic name="couple" class="art-couple float" sizes="min(41vw, 215px)" alt={`${inv.groom.latin} and ${inv.bride.latin}`} eager />
+            <Pic name="couple" class="art-couple float" sizes="min(41vw, 215px)" alt={`${inv.groom.latin} and ${inv.bride.latin}`} eager crisp />
             <button class="bless-btn" type="button" aria-label="Shower flower petals on the couple"></button>
           </div>
 
@@ -351,7 +351,7 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
           <Pic name="mandap" class="art-mandap" sizes="min(87vw, 560px)" />
           <span class="halo halo--seated" aria-hidden="true"></span>
           <Glints />
-          <Pic name="couple2" class="art-couple art-couple--seated float" sizes="min(55vw, 360px)" alt={`${inv.groom.latin} and ${inv.bride.latin}`} />
+          <Pic name="couple2" class="art-couple art-couple--seated float" sizes="min(55vw, 360px)" alt={`${inv.groom.latin} and ${inv.bride.latin}`} crisp />
           <button class="bless-btn" type="button" tabindex="-1" aria-hidden="true"></button>
         </div>
         <button class="bless-btn bless-pill" type="button" lang="en">
@@ -476,7 +476,9 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
           const r0 = { left: (innerWidth - envW) / 2, top: envCy - envH / 2, bottom: envCy + envH / 2 };
           const x = r0.left + (envW - cw * s) / 2;
           const y0 = r0.top + envH * 0.07;                                         // inside the envelope
-          const y1 = Math.max(16, Math.min(y0 - envH * 0.6, r0.bottom - pocketPad - cardH)); // pulled out
+          // pulled out. On wide screens the card is short: never pull it so far that its bottom edge
+          // rises above the V of the pocket (that would show the inside of the envelope under it)
+          const y1 = Math.max(16, r0.top + envH * 0.58 - cardH, Math.min(y0 - envH * 0.6, r0.bottom - pocketPad - cardH));
           const radius = (14 / s).toFixed(1);
           const clipAt = (y) => `inset(0 0 ${Math.max(0, ch - (r0.bottom - pocketPad - y) / s).toFixed(1)}px 0 round ${radius}px)`;
           const at = (y) => `translate(${x}px, ${y}px) scale(${s})`;

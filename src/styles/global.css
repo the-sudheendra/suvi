@@ -478,7 +478,7 @@ a { color: inherit; }
 
 /* light spilling out as it opens (opacity driven by the opening sequence) */
 .env__glow { position: absolute; z-index: 2; inset: -55% -35% -5% -35%; border-radius: 50%; pointer-events: none;
-  background: radial-gradient(ellipse 48% 40% at 50% 58%, #fff3cdf2 0%, #ffd77aa6 28%, #ffb03c40 55%, #ffb03c00 76%); mix-blend-mode: screen; }
+  background: radial-gradient(ellipse 48% 40% at 50% 40%, #fff3cdf2 0%, #ffd77aa6 28%, #ffb03c40 55%, #ffb03c00 76%); mix-blend-mode: screen; }
 /* rays fanning out from the mouth of the envelope */
 .rays { position: absolute; z-index: 0; left: 50%; top: calc(var(--env-cy, 54%) - var(--env-h, 200px) * .3); width: 190vmax; height: 190vmax; margin: -95vmax 0 0 -95vmax; pointer-events: none; opacity: 0; will-change: transform, opacity;
   background: repeating-conic-gradient(from 0deg, #ffe39a00 0deg, #ffd98066 4deg, #ffe39a00 9deg, #ffe39a00 18deg);
@@ -743,7 +743,7 @@ html.velvet { background-color: #220505; color: #f6e8cc; scrollbar-color: #9a6b1
 .stage.run ~ .stage__skip { opacity: .7; pointer-events: auto; transition-delay: 2s; }
 .stage__skip:hover, .stage__skip:focus-visible { opacity: 1; }
 .stage__skip:focus-visible { outline: 2px solid #f1dca8; outline-offset: 2px; }
-.stage.is-growing ~ .stage__skip { opacity: 0; pointer-events: none; transition-delay: 0s; }
+.stage.opening ~ .stage__skip, .stage.is-growing ~ .stage__skip { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .4s ease, visibility 0s .4s; }
 /* no JS, no intro, no skip */
 html:not(.js) .stage__skip { display: none; }
 
@@ -753,3 +753,13 @@ html:not(.js) .stage__skip { display: none; }
   .js .kolam .dot { opacity: 1 !important; }
   .js .invite:not(.in) .invite__corner path { stroke-dashoffset: 0 !important; opacity: 1 !important; }
 }
+
+
+/* ---------- dark ("velvet") theme: the opening ----------
+   The vivid vermilion stage is a glare on a phone in dark mode and a jump to the dark page that
+   follows, so the dark stage is deeper velvet crimson. Gold sparks, light rays and the envelope's
+   gold edges also read better against it. The card is a dark card in a dark pocket, so it gets a
+   gold rim and a soft glow to stand apart. */
+.velvet .stage { background: radial-gradient(ellipse 115% 85% at 56% 46%, #b5301b 0%, #9a2011 26%, #70120a 54%, #430707 80%, #210303 100%); }
+.velvet .unpack-card { box-shadow: 0 0 0 1.5px #e7c77a, 0 0 26px 2px #ffb03c4d, 0 30px 60px -20px #000000cc; }
+.velvet .env__floor { background: radial-gradient(closest-side, #140000c0 0%, #14000070 55%, #14000000 100%); }
