@@ -37,6 +37,9 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+/* the invitation is read, not copied: no text selection (including press-and-hold on phones) */
+html, body, * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+img { -webkit-user-drag: none; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background-color: #f7efdb; color: #3d2b1f; scrollbar-color: #c99327 #f1e2c2; }
 button { color: inherit; }
 body {
@@ -52,7 +55,6 @@ body {
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
-::selection { background: #b98a2f59; color: #3d2b1f; -webkit-text-fill-color: #3d2b1f; }
 p, h1, h2, h3, dl, dd { margin: 0; }
 a { color: inherit; }
 
@@ -271,7 +273,10 @@ a { color: inherit; }
 .event--main { box-shadow: 0 0 0 1px #8c232366, 0 18px 40px -18px #5a340c59; outline-color: #8c232359; }
 .ribbon { position: absolute; top: 0; right: 0; padding: 3px 14px; border-radius: 0 15px 0 12px; font-size: 12.5px; color: var(--cream); background: var(--maroon-600); }
 .event__head { display: flex; gap: 16px; align-items: flex-start; }
-.event__icon { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 50%; color: var(--cream); background: linear-gradient(var(--maroon-600), var(--maroon-800)); box-shadow: 0 4px 10px -4px #5a101080; }
+/* illustrated medallion: the couple in their setting, framed like a miniature */
+.event__medal { display: grid; place-items: center; flex: none; width: 80px; height: 80px; border-radius: 50%; overflow: hidden;
+  background: url('/art/paper-ivory.webp') center / 240px; box-shadow: 0 0 0 1.5px #b98a2fb3, 0 0 0 5px #fdf8ea, 0 0 0 6px #b98a2f66, 0 6px 14px -6px #5a340c80; }
+.event__art { display: block; width: 80%; height: auto; user-select: none; pointer-events: none; }
 .event__label { font-size: 13px; color: var(--gold-700); }
 .event__title { font-family: var(--f-display); font-weight: 400; font-size: 1.45rem; line-height: 1.35; color: var(--ink); }
 .event__date { margin-top: 4px; font-size: 15.5px; color: var(--maroon-600); }
@@ -504,8 +509,8 @@ html.gated, html.gated body { overflow: hidden; }
    Light text on maroon (countdown, intro, buttons, pills) keeps plain colour, which those
    filters also leave alone. Renders identically when no filter is active. */
 :where(h1, h2, h3, p, span, b, a, dt, dd, em, strong):not(
-    .btn--gold, .btn--maroon, .ribbon, .event__icon, .hairline, .icon-mask, .music__bars, .intro__hash, .num, .music, .cue, .outline-names,
-    .btn--gold *, .btn--maroon *, .ribbon *, .event__icon *, .music *, .cue *, .sec--maroon *, .intro *, .env *) {
+    .btn--gold, .btn--maroon, .ribbon, .hairline, .icon-mask, .music__bars, .intro__hash, .num, .music, .cue, .outline-names,
+    .btn--gold *, .btn--maroon *, .ribbon *, .music *, .cue *, .sec--maroon *, .intro *, .env *) {
   -webkit-text-fill-color: transparent;
   text-shadow: 0 0 0 currentColor;
 }
@@ -545,8 +550,7 @@ html.velvet {
 }
 html.velvet { background-color: #220505; color: #f6e8cc; scrollbar-color: #9a6b1f #220505; }
 .velvet body { background-color: #220505; color: var(--ink); }
-.velvet ::selection { background: #d9b36a59; color: #fff6e0; -webkit-text-fill-color: #fff6e0; }
-
+.velvet 
 /* surfaces */
 .velvet .tex, .velvet .tex--80, .velvet .tex--70, .velvet .sec--band, .velvet .sec--paper { background: var(--d-velvet); }
 .velvet .hero.tex { background: radial-gradient(ellipse 120% 70% at 50% 62%, #5e1717 0%, #3a0b0b 45%, #240606 100%); }
@@ -570,7 +574,7 @@ html.velvet { background-color: #220505; color: #f6e8cc; scrollbar-color: #9a6b1
 .velvet .btn--maroon { box-shadow: 0 10px 24px -10px #000000b3, inset 0 0 0 1px #d9b36a66; }
 .velvet .btn--outline { color: #e6c47e; border-color: #d9b36a80; }
 .velvet .ribbon { background: #8a5e18; color: #fff3d6; }
-.velvet .event__icon { box-shadow: 0 0 0 1px #d9b36a99, 0 4px 10px -4px #000000b3; }
+.velvet .event__medal { background: radial-gradient(circle at 50% 35%, #5e1717, #2f0909); box-shadow: 0 0 0 1.5px #d9b36acc, 0 0 0 5px #2f0909, 0 0 0 6px #d9b36a66, 0 6px 14px -6px #000000cc; }
 .velvet .icon-mask { background-color: #b98a2f; } /* mask icons paint as a background: keep them mid-gold */
 
 /* text that was maroon */
@@ -613,9 +617,7 @@ html.velvet { background-color: #220505; color: #f6e8cc; scrollbar-color: #9a6b1
 .halo { position: absolute; z-index: 0; left: 50%; bottom: 5%; width: 80%; aspect-ratio: 1; translate: -50% 0; border-radius: 50%; pointer-events: none;
   background: radial-gradient(closest-side, #ffe6a8b3, #ffd27a59 42%, #ffd27a00 72%); animation: breathe 6s ease-in-out infinite; }
 .halo--seated { bottom: 8%; }
-.halo.flare { animation: flare 1.1s ease-out; }
 @keyframes breathe { 0%, 100% { opacity: .7; scale: 1; } 50% { opacity: 1; scale: 1.07; } }
-@keyframes flare { 0% { opacity: .8; scale: 1; } 25% { opacity: 1; scale: 1.28; } 100% { opacity: .75; scale: 1; } }
 .velvet .halo { mix-blend-mode: screen; background: radial-gradient(closest-side, #ffb85a8c, #ff8a3a38 45%, #ff8a3a00 72%); }
 
 .glint { position: absolute; z-index: 1; width: 20px; height: 20px; margin: -10px 0 0 -10px; pointer-events: none; opacity: 0; will-change: transform, opacity;
@@ -627,27 +629,7 @@ html.velvet { background-color: #220505; color: #f6e8cc; scrollbar-color: #9a6b1
   80% { opacity: 0; transform: scale(.45) rotate(90deg); }
 }
 
-/* ---------- blessing: tap the couple ---------- */
-.bless-btn { position: absolute; inset: 0; z-index: 3; padding: 0; border: 0; border-radius: 18px; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.bless-btn:focus-visible { outline: 2px solid var(--gold-500); outline-offset: 4px; }
-.bless-pill { position: static; inset: auto; display: flex; align-items: center; gap: 9px; margin: 22px auto 0; padding: 10px 20px 10px 16px; border: 1px solid #b98a2f99; border-radius: 999px;
-  font-family: var(--f-num); font-size: 11.5px; letter-spacing: .26em; text-transform: uppercase; line-height: 1.3; color: var(--gold-700); transition: transform .15s ease, background-color .3s; }
-.bless-pill:active { transform: scale(.96); }
-.bless-pill svg { width: 17px; height: 17px; fill: #e8961c; }
-.bless-pill .eye { fill: #7b1e1e; }
-.velvet .bless-pill { border-color: #d9b36a80; color: #e6c47e; }
-.velvet .bless-pill svg { fill: #f0a81e; }
-.velvet .bless-pill .eye { fill: #4d0d0d; }
-
-/* ---------- the countdown: a kolam that draws itself, framed by temple borders ---------- */
-.kolam { position: absolute; left: 50%; top: 52%; width: min(135vw, 640px); translate: -50% -50%; color: #d9b36a; pointer-events: none; }
-.kolam svg { display: block; width: 100%; height: auto; opacity: .3; animation: kolam-turn 300s linear infinite; }
-@keyframes kolam-turn { to { transform: rotate(360deg); } }
-.js .kolam[data-reveal] { transform: none; transition: opacity 1.4s var(--ease); }
-.js .kolam svg path, .js .kolam svg circle:not(.dot) { stroke-dasharray: 1; stroke-dashoffset: 1; }
-.js .kolam .dot { opacity: 0; }
-.js .kolam.in svg path, .js .kolam.in svg circle:not(.dot) { stroke-dashoffset: 0; transition: stroke-dashoffset 2.6s cubic-bezier(.5, 0, .2, 1) calc(var(--i) * .07s); }
-.js .kolam.in .dot { opacity: 1; transition: opacity .8s ease calc(1.6s + var(--i) * .035s); }
+/* ---------- the countdown: a thin temple-cornice edge top and bottom ---------- */
 /* a row of small gopuram triangles, as on a temple cornice */
 .temple { position: absolute; left: 0; right: 0; z-index: 1; height: 16px; pointer-events: none; opacity: .75;
   background: left bottom / 28px 16px repeat-x url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='16' viewBox='0 0 28 16'%3E%3Cpath d='M1 15 14 3 27 15' fill='none' stroke='%23d9b36a' stroke-width='1.1'/%3E%3Ccircle cx='14' cy='10' r='1.3' fill='%23d9b36a'/%3E%3Cpath d='M0 15.500h28' stroke='%23d9b36a' stroke-width='1'/%3E%3C/svg%3E"); }
@@ -660,19 +642,22 @@ html.velvet { background-color: #220505; color: #f6e8cc; scrollbar-color: #9a6b1
 .js .invite.in .invite__corner path:nth-child(-n+2) { stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 1.8s cubic-bezier(.5, 0, .2, 1) .35s; }
 .js .invite.in .invite__corner path:nth-child(3) { transition: opacity .8s ease 1.6s; }
 
-/* ---------- intro: a quiet way past it for returning guests ---------- */
-.stage__skip { position: fixed; z-index: 46; top: calc(14px + env(safe-area-inset-top)); right: calc(14px + env(safe-area-inset-right)); padding: 8px 14px; border: 0; border-radius: 999px; cursor: pointer;
-  background: #6e0a0566; color: #f1dca8; font-family: var(--f-num); font-size: 11px; letter-spacing: .3em; text-transform: uppercase; opacity: 0; pointer-events: none; transition: opacity .6s ease; -webkit-tap-highlight-color: transparent; }
-.stage.run ~ .stage__skip { opacity: .7; pointer-events: auto; transition-delay: 2s; }
-.stage__skip:hover, .stage__skip:focus-visible { opacity: 1; }
-.stage__skip:focus-visible { outline: 2px solid #f1dca8; outline-offset: 2px; }
-.stage.opening ~ .stage__skip, .stage.is-growing ~ .stage__skip { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .4s ease, visibility 0s .4s; }
-/* no JS, no intro, no skip */
-html:not(.js) .stage__skip { display: none; }
-
 @media (prefers-reduced-motion: reduce) {
   .bless-canvas, .halo, .glint { display: none; }
-  .js .kolam svg path, .js .kolam svg circle:not(.dot) { stroke-dashoffset: 0 !important; }
-  .js .kolam .dot { opacity: 1 !important; }
   .js .invite:not(.in) .invite__corner path { stroke-dashoffset: 0 !important; opacity: 1 !important; }
+}
+
+
+/* ---------- countdown band: a slow sweep of warm light across the silk ----------
+   One soft diagonal highlight glides across the maroon every ~14 s and rests in between, like
+   light moving over silk. It sits behind the content and is composited (transform + opacity only).
+   Static and invisible under prefers-reduced-motion. */
+.sec--maroon::before { content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 220%; pointer-events: none; opacity: 0; transform: translateX(-45%); will-change: transform, opacity;
+  background: linear-gradient(105deg, transparent 32%, #ffd68c08 41%, #ffe3a824 50%, #ffd68c08 59%, transparent 68%);
+  animation: silk-sweep 14s ease-in-out 1.5s infinite; }
+@keyframes silk-sweep {
+  0%, 22% { opacity: 0; transform: translateX(-45%); }
+  34% { opacity: 1; }
+  66% { opacity: 1; }
+  78%, 100% { opacity: 0; transform: translateX(45%); }
 }

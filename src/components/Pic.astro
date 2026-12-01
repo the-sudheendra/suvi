@@ -3,7 +3,7 @@
 // width/height attributes reserve the box so nothing shifts while it loads.
 import art from '../data/art.json';
 import { url } from '../lib-url';
-import { HI_DPR, capSizes } from '../lib-img';
+import { HI_DPR, capSizes, scaleSizes } from '../lib-img';
 interface Props {
   name: keyof typeof art;
   sizes: string;
@@ -11,7 +11,7 @@ interface Props {
   class?: string;
   eager?: boolean;
   priority?: boolean;
-  /** skip the 3x-phone downsizing (lib-img.ts): for the couples, where sharpness matters more than bytes */
+  /** for the couples, where sharpness matters more than bytes: no 3x-phone downsizing, and ask for an image 1.5x larger than it is drawn */
   crisp?: boolean;
 }
 const { name, sizes, alt = '', class: cls = '', eager = false, priority = false, crisp = false } = Astro.props;
@@ -19,16 +19,17 @@ const a = art[name];
 const set = (ext: string) => a.widths.map((w) => `${url(`/art/${name}-${w}.${ext}`)} ${w}w`).join(', ');
 const h = Math.round((a.height / a.width) * a.widths[a.widths.length - 1]);
 const hiSizes = capSizes(sizes); // 3x phones fetch the 2x file (see lib-img.ts)
+const imgSizes = crisp ? scaleSizes(sizes, 1.5) : sizes;
 ---
 <picture>
   {!crisp && <source type="image/avif" media={HI_DPR} srcset={set('avif')} sizes={hiSizes} />}
-  <source type="image/avif" srcset={set('avif')} sizes={sizes} />
+  <source type="image/avif" srcset={set('avif')} sizes={imgSizes} />
   {!crisp && <source type="image/webp" media={HI_DPR} srcset={set('webp')} sizes={hiSizes} />}
   <img
     class={cls}
     src={url(`/art/${name}-${a.widths[a.widths.length - 1]}.webp`)}
     srcset={set('webp')}
-    sizes={sizes}
+    sizes={imgSizes}
     width={a.widths[a.widths.length - 1]}
     height={h}
     alt={alt}

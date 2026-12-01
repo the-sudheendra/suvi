@@ -13,12 +13,13 @@ await fs.mkdir(out, { recursive: true });
 const jobs = [
   { name: 'garland', src: 'assets/illustrations/garland-top.webp', widths: [640, 1080, 1536], trim: true, q: 40 },
   // the couple's own illustration; its 'transparent' background is a checkerboard baked into the pixels
-  // `hq`: the couples are the heart of the card, so they get a much higher quality than the rest
-  // (q68 vs q52: ~+4 dB, beyond that the gain flattens), a light sharpen after downscaling, and
-  // sizes up to the file's native width, so a 3x phone gets a real 3x image rather than an upscale.
-  { name: 'couple', src: 'assets/illustrations/suvi_pic.png', widths: [480, 720, 960], trim: true, keyChecker: true, hq: true, q: 68 },
+  // `hq`: the couples are the heart of the card. Measured at 3x zoom: a file pre-shrunk to the exact
+  // display size looks soft (even at q90), because the browser has nothing left to downscale; a file
+  // ~1.5x larger than it is drawn stays crisp. So these get sizes up to native width, q76-78, no
+  // sharpening, and Pic.astro asks for 1.5x the display size (`crisp`).
+  { name: 'couple', src: 'assets/illustrations/suvi_pic.png', widths: [480, 720, 960], trim: true, keyChecker: true, hq: true, q: 78 },
   // second couple illustration (seated on the swing-sofa) for the footer; also a baked-in checkerboard
-  { name: 'couple2', src: 'assets/illustrations/couple2.png', widths: [520, 800, 1200], trim: true, keyChecker: true, hq: true, q: 68 },
+  { name: 'couple2', src: 'assets/illustrations/couple2.png', widths: [560, 840, 1200], trim: true, keyChecker: true, hq: true, q: 76 },
   // small deity images under the invocation. Shiva–Parvati–Ganapathi was cut out of its painted
   // background with macOS Vision: swift scripts/tools/vision-cutout.swift image.png shiva-family.subject.png
   { name: 'shiva-family', src: 'assets/illustrations/shiva-family.subject.png', widths: [128, 192, 256], trim: true },
@@ -47,8 +48,7 @@ for (const j of jobs) {
   meta[j.name] = { width, height, widths: [] };
   for (const w of j.widths) {
     const tw = Math.min(w, width);
-    let r = sharp(base.data).resize({ width: tw });
-    if (j.hq && tw < width) r = sharp(await r.toBuffer()).sharpen({ sigma: 0.5, m1: 0.8, m2: 1.5 }); // restore the crispness a downscale takes off fine outlines
+    const r = sharp(base.data).resize({ width: tw });
     const formats = j.formats ?? ['avif', 'webp'];
     const avif = formats.includes('avif') ? await r.clone().avif({ quality: j.q ?? 52, effort: 7, ...(j.hq ? { chromaSubsampling: '4:4:4' } : {}) }).toBuffer() : Buffer.alloc(0);
     const webp = await r.clone().webp({ quality: j.hq ? 84 : 74, effort: 6, alphaQuality: j.hq ? 92 : 80, ...(j.hq ? { smartSubsample: true } : {}) }).toBuffer();
@@ -57,6 +57,43 @@ for (const j of jobs) {
     meta[j.name].widths.push(tw);
     total += avif.length;
     console.log(`${j.name.padEnd(8)} ${String(tw).padStart(5)}w  avif ${(avif.length / 1024).toFixed(1).padStart(6)} KB  webp ${(webp.length / 1024).toFixed(1).padStart(6)} KB`);
+  }
+}
+// Small illustrated medallions for the event cards (Muhurtham / Reception), composed from the
+// artwork generated above, so they always match the couple illustrations and cost no extra source files.
+const medallions = [
+  {
+    // the couple standing under the golden mandapam, laid out exactly as in the opening section
+    name: 'event-wedding',
+    build: async () => {
+      const m = await sharp('public/art/mandap-1041.webp').toBuffer({ resolveWithObject: true });
+      const { width: W, height: H } = m.info;
+      const couple = await sharp('public/art/couple-939.webp').resize({ width: Math.round(W * 0.53) }).toBuffer({ resolveWithObject: true });
+      const left = Math.round((W - couple.info.width) / 2);
+      const top = Math.round(H - couple.info.height - H * 0.03);
+      return sharp(m.data).ensureAlpha().composite([{ input: couple.data, left, top }]);
+    },
+  },
+  {
+    // the couple seated on the royal sofa: the faces and upper bodies, centred
+    name: 'event-reception',
+    build: async () => sharp('public/art/couple2-1199.webp').extract({ left: 70, top: 0, width: 1060, height: 1060 }),
+  },
+];
+for (const md of medallions) {
+  if (only && !only.includes(md.name)) continue;
+  const size = 320;
+  const base = await (await md.build()).png().toBuffer(); // flatten the composite first: sharp would otherwise resize before compositing
+  const square = await sharp(base).trim({ threshold: 1 }).resize({ width: size, height: size, fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toBuffer();
+  meta[md.name] = { width: size, height: size, widths: [] };
+  for (const w of [160, 240, 320]) {
+    const r = sharp(square).resize({ width: w });
+    const avif = await r.clone().avif({ quality: 70, effort: 7 }).toBuffer();
+    const webp = await r.clone().webp({ quality: 82, effort: 6 }).toBuffer();
+    await fs.writeFile(path.join(out, `${md.name}-${w}.avif`), avif);
+    await fs.writeFile(path.join(out, `${md.name}-${w}.webp`), webp);
+    meta[md.name].widths.push(w);
+    console.log(`${md.name.padEnd(16)} ${String(w).padStart(4)}w  avif ${(avif.length / 1024).toFixed(1).padStart(5)} KB  webp ${(webp.length / 1024).toFixed(1).padStart(5)} KB`);
   }
 }
 // Ivory card paper: a lifted crop of the paper texture. Light surfaces are painted with

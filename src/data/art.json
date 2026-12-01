@@ -21,8 +21,8 @@
     "width": 1199,
     "height": 1190,
     "widths": [
-      520,
-      800,
+      560,
+      840,
       1199
     ]
   },
@@ -66,6 +66,24 @@
     "height": 1340,
     "widths": [
       720
+    ]
+  },
+  "event-wedding": {
+    "width": 320,
+    "height": 320,
+    "widths": [
+      160,
+      240,
+      320
+    ]
+  },
+  "event-reception": {
+    "width": 320,
+    "height": 320,
+    "widths": [
+      160,
+      240,
+      320
     ]
   }
 }
