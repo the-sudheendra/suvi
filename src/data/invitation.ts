@@ -49,9 +49,6 @@ export const invitation = {
     muhurthamLabel: 'Muhurtham',
     // blessing sloka (Telugu script), shown as two lines in a framed panel
     slokaTitle: 'ఆశీర్వచనము',
-    // English gist under the sloka, for guests who don't read Telugu (set to '' to hide)
-    slokaMeaning:
-      'May Sudheendra and Vidhathri, blessed with happiness and good fortune, live a hundred years — united in love for each other, may they enjoy a happy married life.',
     body: [
       'చిరంజీవీ సుధీంద్రః విధాత్రీ చ సుఖసౌభాగ్యసంపన్నౌ భవేతాం శరదాం శతమ్।',
       'అన్యోన్యప్రేమసంయుక్తౌ సుఖీ దాంపత్యమాప్నుతామ్॥',

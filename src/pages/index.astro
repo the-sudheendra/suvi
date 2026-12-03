@@ -255,7 +255,6 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
                 const [, verse, danda] = line.match(/^(.*?)([।॥]*)$/)!;
                 return <span>{verse}<span class="blessing__danda">{danda}</span></span>;
               })}</p>
-              {iv.slokaMeaning && <p class="blessing__meaning" lang="en">{iv.slokaMeaning}</p>}
             </figure>
             <p class="invite__signoff" data-reveal style="--d:.1s">{iv.signoff}</p>
             <p class="invite__family" data-reveal style="--d:.2s">{iv.families[0]} <span class="amp">&amp;</span> {iv.families[1]}</p>
