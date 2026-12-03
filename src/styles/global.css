@@ -591,7 +591,9 @@ html.velvet { background-color: #220505; color: #f6e8cc; scrollbar-color: #9a6b1
 /* text that was maroon */
 .velvet .h2, .velvet .subhead, .velvet .title, .velvet .verse, .velvet .panchang dd, .velvet .closing, .velvet .invite__title, .velvet .invite__name, .velvet .invite__family, .velvet .datebox, .velvet .datebox__day { color: var(--d-head); }
 .velvet .invocation, .velvet .time, .velvet .invite__deity, .velvet .invite__time, .velvet .event__date { color: var(--d-accent); }
-.velvet .outline-names { -webkit-text-stroke-color: #d9b36a73; }
+.velvet .outline-names { -webkit-text-stroke-color: #e2bf76c7; }
+/* small gold ornaments: the light theme's #b98a2f is too dark on velvet */
+.velvet .diamond, .velvet .heart, .velvet .invite__with, .velvet .amp, .velvet .weds { color: #e2bf76; }
 
 /* blessing sloka: gold lettering and ornaments on velvet */
 .velvet .blessing__lotus, .velvet .blessing__flourish { color: #d9b36a; }
@@ -608,6 +610,27 @@ html.velvet { background-color: #220505; color: #f6e8cc; scrollbar-color: #9a6b1
   color: #f3d38a; -webkit-text-fill-color: #f3d38a;
 }
 .velvet .num { color: #f2d083; -webkit-text-fill-color: #f2d083; }
+
+/* =====================================================================
+   SAMSUNG INTERNET (dark) — its dark mode dulls any text colour below roughly 82% HSL
+   lightness into olive/brown, whatever the page asks, and leaves lighter text alone.
+   So for Samsung every gold / peach text colour is lifted to >= 84% lightness, keeping
+   its hue (gold headings, peach dates, cream body), so it looks as rich as in Chrome.
+   ===================================================================== */
+html.samsung.velvet {
+  --d-head: #ffe2ad;    /* headings, names, sloka, countdown */
+  --d-accent: #ffd3bf;  /* dates, times, invocation */
+  --gold-700: #ffe0b0;  /* eyebrows, labels, kickers */
+  --gold-300: #ffe0b0;
+  --ink-muted: #f2e2c6; /* notes, addresses */
+  --ink-soft: #f6e8cc;
+}
+.samsung.velvet .num { color: #ffe2ad; -webkit-text-fill-color: #ffe2ad; }
+.samsung.velvet .foil, .samsung.velvet .env__seal span { color: #fff3d0; -webkit-text-fill-color: #fff3d0; }
+.samsung.velvet .diamond, .samsung.velvet .heart, .samsung.velvet .invite__with, .samsung.velvet .amp, .samsung.velvet .weds,
+.samsung.velvet .count-date, .samsung.velvet .btn--outline, .samsung.velvet .blessing__danda { color: #ffe0b0; }
+.samsung.velvet .count-sub { color: #f3e3c3; }
+.samsung.velvet .outline-names { -webkit-text-stroke-color: #ffe2ad; }
 
 /* Samsung Internet's dark mode dulls mid-light golds (#f3d38a, #e8cf98 …) into olive, while it leaves
    very pale text (#ffe7a8 and lighter) alone. So in Samsung only, the intro uses paler golds;
