@@ -252,6 +252,19 @@ a { color: inherit; }
 .invite__addr { font-size: 14.5px; color: var(--ink-muted); }
 
 .invite__body { margin: 0 auto; max-width: 20rem; font-size: 15.5px; line-height: 1.9; color: var(--ink-soft); }
+/* blessing sloka: a framed ivory panel with a double gold rule and a lotus crest */
+.blessing { position: relative; margin: 30px auto 0; max-width: 22rem; padding: 18px 16px 20px; border: 1px solid #b98a2f8c; border-radius: 16px;
+  background: radial-gradient(120% 90% at 50% 0%, #fffaf0 0%, #f8ecd2 100%);
+  box-shadow: inset 0 0 0 4px #fffaf0b3, inset 0 0 0 5px #b98a2f40, 0 6px 18px -12px #5a101040; }
+.blessing__lotus { display: block; width: 40px; height: auto; margin: 0 auto; color: var(--gold-500); }
+.blessing__title { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 4px; font-family: var(--f-display); font-size: 15px; line-height: 1.6; color: var(--gold-700); }
+.blessing__title::before, .blessing__title::after { content: ''; width: 2.2rem; height: 1px; background: linear-gradient(90deg, transparent, #b98a2f99); }
+.blessing__title::after { transform: scaleX(-1); }
+.blessing__sloka { margin-top: 10px; font-family: var(--f-display); font-size: min(19px, 5.4cqi); line-height: 1.85; color: var(--maroon-700); }
+.blessing__sloka > span { display: block; text-wrap: balance; }
+.blessing__danda { margin-left: .08em; font-family: var(--f-body); color: var(--gold-700); }
+/* a small gold diamond between the two halves of the verse */
+.blessing__sloka > span + span::before { content: ''; display: block; width: 5px; height: 5px; margin: 8px auto 6px; background: var(--gold-400); transform: rotate(45deg); }
 .invite__signoff { margin-top: 22px; font-family: var(--f-num); font-size: 11.5px; letter-spacing: .22em; text-transform: uppercase; color: var(--gold-700); }
 .invite__family { font-family: var(--f-script); font-size: min(2rem, 9cqi); white-space: nowrap; line-height: 1.3; color: var(--maroon-700); }
 .invite__families { margin-top: 2px; font-family: var(--f-num); font-size: 11.5px; letter-spacing: .32em; text-transform: uppercase; color: var(--gold-700); }

@@ -47,8 +47,12 @@ export const invitation = {
     groomRelation: 'eldest son of',
     brideRelation: 'eldest daughter of',
     muhurthamLabel: 'Muhurtham',
-    body:
-      'At this auspicious muhurtham fixed by learned Vedic scholars, kindly grace the occasion, shower your blessings on the couple, and accept our sandalwood and tambulam.',
+    // blessing sloka (Telugu script), shown as two lines in a framed panel
+    slokaTitle: 'ఆశీర్వచనము',
+    body: [
+      'చిరంజీవీ సుధీంద్రః విధాత్రీ చ సుఖసౌభాగ్యసంపన్నౌ భవేతాం శరదాం శతమ్।',
+      'అన్యోన్యప్రేమసంయుక్తౌ సుఖీ దాంపత్యమాప్నుతామ్॥',
+    ],
     signoff: 'With love & warm regards',
     families: ['Murugula', 'Dandapanthula'],
   },

@@ -244,8 +244,18 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
               <p class="invite__addr">{inv.venue.address}</p>
             </div>
 
-            <Ornament class="ornament--sm" />
-            <p class="invite__body" data-reveal>{iv.body}</p>
+            <figure class="blessing" data-reveal lang="te">
+              <svg class="blessing__lotus" viewBox="0 0 48 26" fill="currentColor" aria-hidden="true">
+                <path d="M24 1c5 7 5 15 0 23-5-8-5-16 0-23Z" />
+                <path d="M23 24c-7-2-12-8-14-15 6 2 11 7 14 15Zm2 0c7-2 12-8 14-15-6 2-11 7-14 15Z" opacity=".8" />
+                <path d="M22 25c-9 1-16-2-21-8 7 0 15 3 21 8Zm4 0c9 1 16-2 21-8-7 0-15 3-21 8Z" opacity=".55" />
+              </svg>
+              <figcaption class="blessing__title">{iv.slokaTitle}</figcaption>
+              <p class="blessing__sloka">{iv.body.map((line) => {
+                const [, verse, danda] = line.match(/^(.*?)([।॥]*)$/)!;
+                return <span>{verse}<span class="blessing__danda">{danda}</span></span>;
+              })}</p>
+            </figure>
             <p class="invite__signoff" data-reveal style="--d:.1s">{iv.signoff}</p>
             <p class="invite__family" data-reveal style="--d:.2s">{iv.families[0]} <span class="amp">&amp;</span> {iv.families[1]}</p>
             <p class="invite__families" data-reveal style="--d:.25s">Families</p>
