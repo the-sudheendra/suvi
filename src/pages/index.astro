@@ -356,11 +356,10 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
     <audio id="bgm" src={url('/audio/wedding-song.m4a')} loop preload="none" playsinline></audio>
     <!-- "there's more below": shown once the card has landed, gone as soon as the guest scrolls -->
     <button class="cue" type="button" aria-label="Scroll down to read the invitation"><Icon name="chevron-down" class="cue__icon" stroke={2} /></button>
-    <!-- always visible after the intro: a "Play music" pill until the song starts (phones need a tap),
-         then a round play / pause toggle -->
+    <!-- always visible after the intro: a pulsing play button until the song starts (phones need a tap),
+         then a play / pause toggle -->
     <button class="music" type="button" aria-pressed="false" aria-label="Play music" title="Play / pause music">
       <svg class="music__play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.6v12.8a1 1 0 0 0 1.52.85l10.3-6.4a1 1 0 0 0 0-1.7L9.52 4.75A1 1 0 0 0 8 5.6Z" /></svg>
-      <span class="music__label">Play music</span>
       <svg class="music__bars" viewBox="0 0 22 18" aria-hidden="true"><rect x="1" width="3" height="18" rx="1.5" /><rect x="7" width="3" height="18" rx="1.5" /><rect x="13" width="3" height="18" rx="1.5" /><rect x="19" width="3" height="18" rx="1.5" /></svg>
     </button>
 

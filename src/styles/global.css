@@ -359,13 +359,9 @@ a { color: inherit; }
 .music:active { transform: scale(.94); }
 .music:focus-visible { outline: 2px solid var(--gold-500); outline-offset: 4px; }
 .music__play { width: 19px; height: 19px; margin-left: 2px; }
-.music__label { display: none; }
 .music.is-on .music__play { display: none; }
-/* before the song has ever played: a labelled pill with a soft gold pulse, so guests know there is music */
-html:not(.music-started) .music { width: auto; padding: 0 15px 0 12px; border-radius: 999px; grid-auto-flow: column; gap: 6px; animation: music-pulse 2.2s ease-out 1s infinite; }
-html:not(.music-started) .music__label { display: block; font-family: var(--f-num); font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; line-height: 1; white-space: nowrap; color: #fff0cc; }
-/* very narrow phones: the label would touch the centred scroll arrow, so keep just the pulsing play button */
-@media (max-width: 359px) { html:not(.music-started) .music { width: 48px; padding: 0; } html:not(.music-started) .music__label { display: none; } }
+/* before the song has ever played: a soft gold pulse around the play button, so guests know there is music */
+html:not(.music-started) .music { animation: music-pulse 2.2s ease-out 1s infinite; }
 @keyframes music-pulse {
   0% { box-shadow: 0 0 0 3px #8d5c1580, 0 0 0 3px #e2bf76b3, 0 10px 24px -8px rgba(90, 16, 16, .7); }
   70%, 100% { box-shadow: 0 0 0 3px #8d5c1580, 0 0 0 16px #e2bf7600, 0 10px 24px -8px rgba(90, 16, 16, .7); }
