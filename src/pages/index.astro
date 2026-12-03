@@ -245,7 +245,7 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
             </div>
 
             <Ornament class="ornament--sm" />
-            <p class="invite__body" data-reveal>{iv.body}</p>
+            <p class="invite__body invite__sloka" data-reveal lang="te">{iv.body.map((line) => <span>{line}</span>)}</p>
             <p class="invite__signoff" data-reveal style="--d:.1s">{iv.signoff}</p>
             <p class="invite__family" data-reveal style="--d:.2s">{iv.families[0]} <span class="amp">&amp;</span> {iv.families[1]}</p>
             <p class="invite__families" data-reveal style="--d:.25s">Families</p>
