@@ -609,6 +609,14 @@ html.velvet { background-color: #220505; color: #f6e8cc; scrollbar-color: #9a6b1
 }
 .velvet .num { color: #f2d083; -webkit-text-fill-color: #f2d083; }
 
+/* Samsung Internet's dark mode dulls mid-light golds (#f3d38a, #e8cf98 …) into olive, while it leaves
+   very pale text (#ffe7a8 and lighter) alone. So in Samsung only, the intro uses paler golds;
+   the Su / Vi accent stays the brightest text on the card. Other browsers keep the richer golds. */
+.samsung.velvet .intro__hash, .samsung.velvet .intro__name b { color: #fff3d0; -webkit-text-fill-color: #fff3d0; }
+.samsung.velvet .intro__name { color: #ffe7a8; }
+.samsung.velvet .intro__of, .samsung.velvet .intro__amp, .samsung.velvet .intro__date { color: #ffeabb; }
+.samsung.velvet .stage__music-hint { color: #fff0cc; }
+
 /* CSS-coloured petals become brown blobs under forced dark; the intro sparkles stay */
 .velvet .petals { display: none; }
 

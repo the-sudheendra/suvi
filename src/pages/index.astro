@@ -67,6 +67,7 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
         // leaves an already-dark page alone. Set before first paint, so there is no flash.
         const dark = matchMedia('(prefers-color-scheme: dark)');
         const samsung = /SamsungBrowser/i.test(navigator.userAgent);
+        root.classList.toggle('samsung', samsung);
         const apply = () => {
           const on = samsung || dark.matches;
           root.classList.toggle('velvet', on);
