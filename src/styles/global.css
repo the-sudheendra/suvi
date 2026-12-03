@@ -358,13 +358,20 @@ a { color: inherit; }
 }
 .music:active { transform: scale(.94); }
 .music:focus-visible { outline: 2px solid var(--gold-500); outline-offset: 4px; }
-.music__note { width: 20px; height: 20px; }
+.music__play { width: 19px; height: 19px; margin-left: 2px; }
+.music.is-on .music__play { display: none; }
+/* before the song has ever played: a soft gold pulse around the play button, so guests know there is music */
+html:not(.music-started) .music { animation: music-pulse 2.2s ease-out 1s infinite; }
+@keyframes music-pulse {
+  0% { box-shadow: 0 0 0 3px #8d5c1580, 0 0 0 3px #e2bf76b3, 0 10px 24px -8px rgba(90, 16, 16, .7); }
+  70%, 100% { box-shadow: 0 0 0 3px #8d5c1580, 0 0 0 16px #e2bf7600, 0 10px 24px -8px rgba(90, 16, 16, .7); }
+}
+@media (prefers-reduced-motion: reduce) { html:not(.music-started) .music { animation: none; } }
 .music__bars { display: none; width: 22px; height: 18px; fill: currentColor; } /* SVG: light shapes survive forced-dark filters */
 .music__bars rect { transform-box: fill-box; transform-origin: 50% 100%; animation: eq 1s ease-in-out infinite; }
 .music__bars rect:nth-child(2) { animation-delay: -.3s; }
 .music__bars rect:nth-child(3) { animation-delay: -.6s; }
 .music__bars rect:nth-child(4) { animation-delay: -.15s; }
-.music.is-on .music__note { display: none; }
 .music.is-on .music__bars { display: block; }
 @keyframes eq { 0%, 100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } }
 @keyframes ping { from { transform: scale(1); opacity: .9; } to { transform: scale(1.5); opacity: 0; } }
@@ -500,9 +507,9 @@ html.gated, html.gated body { overflow: hidden; }
 .gated .hero .enter, .gated .hero .toran__drop { animation-play-state: paused; }
 .js .hero .toran__drop { animation: none; } /* the intro garland already dropped in */
 
-/* music: only a small mute toggle, shown once the song is playing */
+/* music button: hidden only while the opening intro plays (it has its own "tap for music" hint) */
 .music { display: none; }
-.music-started .music { display: grid; }
+.js:not(.gated) .music, .music-started .music { display: grid; }
 
 @media (prefers-reduced-motion: reduce) {
   .run .intro > *, .run .intro { animation: none !important; opacity: 1; }
