@@ -255,6 +255,16 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
                 const [, verse, danda] = line.match(/^(.*?)([।॥]*)$/)!;
                 return <span>{verse}<span class="blessing__danda">{danda}</span></span>;
               })}</p>
+              <svg class="blessing__flourish" viewBox="0 0 160 14" fill="currentColor" aria-hidden="true">
+                <defs>
+                  <linearGradient id="bl-fade" x1="0" x2="1"><stop offset="0" stop-color="currentColor" stop-opacity="0" /><stop offset="1" stop-color="currentColor" /></linearGradient>
+                </defs>
+                <path d="M4 7c26 0 44-4 62 0" fill="none" stroke="url(#bl-fade)" stroke-width=".9" />
+                <path d="M4 7c26 0 44-4 62 0" fill="none" stroke="url(#bl-fade)" stroke-width=".9" transform="matrix(-1 0 0 1 160 0)" />
+                <circle cx="80" cy="7" r="2.4" />
+                <circle cx="72" cy="7" r="1.1" opacity=".75" />
+                <circle cx="88" cy="7" r="1.1" opacity=".75" />
+              </svg>
             </figure>
             <p class="invite__signoff" data-reveal style="--d:.1s">{iv.signoff}</p>
             <p class="invite__family" data-reveal style="--d:.2s">{iv.families[0]} <span class="amp">&amp;</span> {iv.families[1]}</p>
