@@ -5,6 +5,7 @@ import art from '../data/art.json';
 import Petals from '../components/Petals.astro';
 import Ornament from '../components/Ornament.astro';
 import Icon from '../components/Icon.astro';
+import EventIcon from '../components/EventIcon.astro';
 import Glints from '../components/Glints.astro';
 import { url } from '../lib-url';
 import { HI_DPR, LO_DPR, capSizes } from '../lib-img';
@@ -66,6 +67,7 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
         // leaves an already-dark page alone. Set before first paint, so there is no flash.
         const dark = matchMedia('(prefers-color-scheme: dark)');
         const samsung = /SamsungBrowser/i.test(navigator.userAgent);
+        root.classList.toggle('samsung', samsung);
         const apply = () => {
           const on = samsung || dark.matches;
           root.classList.toggle('velvet', on);
@@ -286,7 +288,7 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
               <article class={`card event ${ev.ribbon ? 'event--main' : ''}`} data-reveal style={`--d:${i * 0.08}s`}>
                 {ev.ribbon && <span class="ribbon">{ev.ribbon}</span>}
                 <div class="event__head">
-                  <span class="event__icon"><span class="event__glyph" style={`--ic:url(${url(`/art/icon-${ev.icon}.png`)})`}></span></span>
+                  <span class="event__icon"><EventIcon name={ev.icon} /></span>
                   <div>
                     <p class="event__label">{ev.label}</p>
                     <h3 class="event__title">{ev.title}</h3>
