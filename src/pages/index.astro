@@ -494,6 +494,34 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
           };
           cue.addEventListener('click', () => scrollBy({ top: innerHeight * 0.8, behavior: 'smooth' }));
 
+          // Auto-scroll: a few seconds after the page opens it drifts down on its own. Any touch,
+          // wheel, key or drag hands control straight back to the guest and it never resumes.
+          let stopped = false;
+          const takeOver = () => {
+            stopped = true;
+            ['touchstart', 'pointerdown', 'wheel', 'keydown', 'mousedown'].forEach((t) => removeEventListener(t, takeOver));
+          };
+          const autoScroll = () => {
+            if (reduce) return;
+            let pos = scrollY, last = 0;
+            const speed = 38; // px per second
+            const stop = () => { stopped = true; };
+            if (stopped) return;
+            const step = (t) => {
+              if (stopped) return;
+              const dt = last ? Math.min(t - last, 50) : 16;
+              last = t;
+              // the page moved by something other than us (scrollbar drag, cue tap): back off
+              if (Math.abs(scrollY - pos) > 3) return stop();
+              const max = document.documentElement.scrollHeight - innerHeight;
+              if (pos >= max - 1) return stop();
+              pos = Math.min(max, pos + speed * dt / 1000);
+              scrollTo(0, pos);
+              requestAnimationFrame(step);
+            };
+            requestAnimationFrame(step);
+          };
+
           const finish = () => {
             if (done) return;
             done = true;
@@ -502,6 +530,8 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
             if (lift) scrollTo(0, lift);
             main.inert = false;
             setTimeout(showCue, 700);
+            ['touchstart', 'pointerdown', 'wheel', 'keydown', 'mousedown'].forEach((t) => addEventListener(t, takeOver, { passive: true }));
+            setTimeout(autoScroll, 3500);
             stage.classList.add('is-done');
             setTimeout(() => stage.remove(), 450);
           };
