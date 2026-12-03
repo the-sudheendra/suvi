@@ -521,7 +521,7 @@ html.gated, html.gated body { overflow: hidden; }
    Telugu below-base forms (్ర …) and vowel marks above the line render completely.
    Light text on maroon (countdown, intro, buttons, pills) keeps plain colour, which those
    filters also leave alone. Renders identically when no filter is active. */
-:where(h1, h2, h3, p, span, b, a, dt, dd, em, strong, figcaption):not(
+:where(h1, h2, h3, p, span, b, a, dt, dd, em, strong):not(
     .btn--gold, .btn--maroon, .ribbon, .event__icon, .hairline, .icon-mask, .music__bars, .intro__hash, .num, .music, .cue, .outline-names,
     .btn--gold *, .btn--maroon *, .ribbon *, .event__icon *, .music *, .cue *, .sec--maroon *, .intro *, .env *) {
   -webkit-text-fill-color: transparent;
@@ -603,6 +603,8 @@ html.velvet { background-color: #220505; color: #f6e8cc; scrollbar-color: #9a6b1
 }
 .velvet .blessing__lotus { color: #d9b36a; }
 .velvet .blessing__title { color: var(--gold-700); }
+/* the heading is a figcaption, outside the forced-dark-proof text rule: give it the same treatment */
+.blessing__title { -webkit-text-fill-color: transparent; text-shadow: 0 0 0 currentColor; }
 .velvet .blessing__title::before, .velvet .blessing__title::after { background: linear-gradient(90deg, transparent, #d9b36a99); }
 .velvet .blessing__sloka { color: var(--d-head); }
 .velvet .blessing__danda { color: #d9b36a; }
