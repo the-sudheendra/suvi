@@ -65,7 +65,7 @@ export const invitation = {
     mapsQuery: 'Keerthi Gardens Function Palace, near Bhadrakali Temple, Warangal, Telangana',
   },
 
-  closingWord: 'శుభమస్తు',
+  closingWord: 'May All Be Auspicious',
 };
 
 export type WeddingEvent = {
