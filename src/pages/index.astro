@@ -18,7 +18,7 @@ import {
 } from '../data/invitation';
 
 const main = events[0];
-const title = `${inv.groom.short} ♥ ${inv.bride.short} — ${inv.title}`;
+const title = `${inv.groom.latin} ♥ ${inv.bride.latin} — ${inv.title}`;
 const description = `${inv.groom.latin} & ${inv.bride.latin} · ${inv.muhurtham.weekday}, ${inv.muhurtham.date} · ${inv.muhurtham.time} · ${inv.venue.name}, Warangal`;
 // ?v= changes whenever the preview image changes, so WhatsApp/Facebook fetch the new one
 const ogImage = (Astro.site ? new URL(url('/og.jpg'), Astro.site).href : url('/og.jpg')) + '?v=2';
@@ -28,7 +28,7 @@ const iv = inv.invitationText;
 // '31 December 2026' → { day: '31', month: 'December', year: '2026' }
 const [dDay, dMonth, dYear] = inv.muhurtham.date.split(' ');
 const dateParts = { day: dDay, month: dMonth, year: dYear };
-const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${inv.bride.short} ✦ ${inv.muhurtham.dateShort} ✦ `;
+const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.latin} ♥ ${inv.bride.latin} ✦ ${inv.muhurtham.dateShort} ✦ `;
 ---
 <!doctype html>
 <html lang="te">
@@ -107,8 +107,8 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
             <p class="invocation">{inv.invocation}</p>
             <div class="deities"><Pic name="shiva-family" class="deity" sizes="84px" eager /><Pic name="venkateswara" class="deity deity--center" sizes="80px" eager /><Pic name="narasimha" class="deity" sizes="60px" eager /></div>
             <p class="benediction">{inv.benediction.map((w, i) => <>{i > 0 && <span class="diamond">♦</span>}{w}</>)}</p>
-            <div><h2 class="title">{inv.title}</h2></div>
-            <div class="names"><p class="names__te"><span>{inv.groom.short}</span><span class="heart">❤</span><span>{inv.bride.short}</span></p></div>
+            <div><h2 class="title" lang="en">{inv.title}</h2></div>
+            <div class="names"><p class="names__te" lang="en"><span>{inv.groom.latin}</span><span class="heart">❤</span><span>{inv.bride.latin}</span></p></div>
             <div class="hero__art">
               <Pic name="mandap" class="art-mandap" sizes="min(76vw, 400px)" eager />
               <Pic name="couple" class="art-couple" sizes="min(41vw, 215px)" eager crisp />
@@ -141,11 +141,11 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
             {inv.benediction.map((w, i) => <>{i > 0 && <span class="diamond">♦</span>}{w}</>)}
           </p>
           <div class="enter lift">
-            <h1 id="hero-title" class="title">{inv.title}</h1>
+            <h1 id="hero-title" class="title" lang="en">{inv.title}</h1>
           </div>
           <div class="names enter pop" style="--d:.35s">
-            <p class="names__te">
-              <span>{inv.groom.short}</span><span class="heart">❤</span><span>{inv.bride.short}</span>
+            <p class="names__te" lang="en">
+              <span>{inv.groom.latin}</span><span class="heart">❤</span><span>{inv.bride.latin}</span>
             </p>
           </div>
           <div class="hero__art enter rise" style="--d:.45s">
@@ -185,8 +185,8 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
         <div class="wrap center rel">
           <header data-reveal>
             <p class="eyebrow eyebrow--gold" lang="en">The auspicious hour draws near</p>
-            <h2 id="count-title" class="h2 h2--cream" lang="en">Until the Auspicious Muhurtham</h2>
-            <p class="count-sub" lang="en">until Jeelakarra–Bellam unites {inv.groom.latin} &amp; {inv.bride.latin}</p>
+            <h2 id="count-title" class="h2 h2--cream" lang="en">Until Jeelakarra–Bellam</h2>
+            <p class="count-sub" lang="en">{inv.groom.latin} &amp; {inv.bride.latin} are united</p>
           </header>
           <div class="countdown" data-reveal style="--d:.15s" data-target={inv.muhurtham.startISO} role="timer" aria-label="Time left until the wedding muhurtham" lang="en">
             <div class="tile"><span class="num" data-u="d">--</span><span class="unit">Days</span></div>
@@ -279,8 +279,8 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
       <section class="sec sec--band" aria-labelledby="events-title">
         <div class="wrap">
           <header class="center" data-reveal>
-            <p class="eyebrow" lang="en">The Celebrations</p>
-            <h2 id="events-title" class="h2">వివాహ వేడుకలు</h2>
+            <p class="eyebrow" lang="en">Save the Date</p>
+            <h2 id="events-title" class="h2" lang="en">Wedding Celebrations</h2>
             <div class="hairline short"></div>
           </header>
           <div class="events" lang="en">
@@ -313,8 +313,8 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
       <section class="sec tex tex--70 venue" aria-labelledby="venue-title">
         <div class="wrap center">
           <header data-reveal>
-            <p class="eyebrow" lang="en">The Venue</p>
-            <h2 id="venue-title" class="h2">{inv.venue.heading}</h2>
+            <p class="eyebrow" lang="en">Join Us At</p>
+            <h2 id="venue-title" class="h2" lang="en">{inv.venue.heading}</h2>
             <p class="venue-name venue-name--lg" lang="en">{inv.venue.name}</p>
             <p class="note" lang="en">{inv.venue.address}</p>
           </header>
@@ -336,7 +336,7 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
             <span>{marquee.repeat(3)}</span><span>{marquee.repeat(3)}</span>
           </div>
         </div>
-        <p class="outline-names" aria-hidden="true">{inv.groom.short} ♥ {inv.bride.short}</p>
+        <p class="outline-names" aria-hidden="true" lang="en">{inv.groom.latin} ♥ {inv.bride.latin}</p>
         <div class="wrap center foot__body">
           <p class="closing" id="closing-title" data-reveal>{inv.closingWord}</p>
           <p class="names__en names__en--foot" lang="en" data-reveal style="--d:.25s">{inv.groom.latin} <span class="weds">weds</span> {inv.bride.latin}</p>
@@ -347,7 +347,7 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.short} ♥ ${i
           <Glints />
           <Pic name="couple2" class="art-couple art-couple--seated float" sizes="min(55vw, 360px)" alt={`${inv.groom.latin} and ${inv.bride.latin}`} crisp />
         </div>
-        <p class="foot__line">{inv.groom.short} ♥ {inv.bride.short} · {inv.muhurtham.dateShort}</p>
+        <p class="foot__line" lang="en">{inv.groom.latin} ♥ {inv.bride.latin} · {inv.muhurtham.dateShort}</p>
       </footer>
     </main>
 
