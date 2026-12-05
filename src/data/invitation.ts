@@ -1,5 +1,5 @@
 // All invitation content lives here. Edit this file to change any text on the page.
-// Sacred text (invocation, benediction, ashirvachanam sloka, closing blessing) stays in Telugu; everything else is English.
+// Sacred text (invocation, benediction, ashirvachanam sloka) stays in Telugu; everything else is English.
 // Times are IST (+05:30). The ISO strings drive the countdown and calendar files.
 
 export const invitation = {
@@ -65,7 +65,6 @@ export const invitation = {
     mapsQuery: 'Keerthi Gardens Function Palace, near Bhadrakali Temple, Warangal, Telangana',
   },
 
-  closingWord: 'శుభమస్తు',
 };
 
 export type WeddingEvent = {

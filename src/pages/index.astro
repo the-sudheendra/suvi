@@ -108,7 +108,7 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.te} ♥ ${inv.
             <div class="deities"><Pic name="shiva-family" class="deity" sizes="84px" eager /><Pic name="venkateswara" class="deity deity--center" sizes="80px" eager /><Pic name="narasimha" class="deity" sizes="60px" eager /></div>
             <p class="benediction">{inv.benediction.map((w, i) => <>{i > 0 && <span class="diamond">♦</span>}{w}</>)}</p>
             <div><h2 class="title" lang="en">{inv.title}</h2></div>
-            <div class="names"><p class="names__te" lang="en"><span>{inv.groom.latin}</span><span class="heart">❤</span><span>{inv.bride.latin}</span></p></div>
+            <div class="names"><p class="names__te" lang="en"><span>{inv.groom.latin}</span><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="currentColor"/></svg><span>{inv.bride.latin}</span></p></div>
             <div class="hero__art">
               <Pic name="mandap" class="art-mandap" sizes="min(76vw, 400px)" eager />
               <Pic name="couple" class="art-couple" sizes="min(41vw, 215px)" eager crisp />
@@ -145,7 +145,7 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.te} ♥ ${inv.
           </div>
           <div class="names enter pop" style="--d:.35s">
             <p class="names__te" lang="en">
-              <span>{inv.groom.latin}</span><span class="heart">❤</span><span>{inv.bride.latin}</span>
+              <span>{inv.groom.latin}</span><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="currentColor"/></svg><span>{inv.bride.latin}</span>
             </p>
           </div>
           <div class="hero__art enter rise" style="--d:.45s">
@@ -185,8 +185,8 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.te} ♥ ${inv.
         <div class="wrap center rel">
           <header data-reveal>
             <p class="eyebrow eyebrow--gold" lang="en">The auspicious hour draws near</p>
-            <h2 id="count-title" class="h2 h2--cream" lang="en">Until Jeelakarra–Bellam</h2>
-            <p class="count-sub" lang="en">{inv.groom.latin} &amp; {inv.bride.latin} are united</p>
+            <h2 id="count-title" class="h2 h2--cream h2--count" lang="en">Until <span class="nw">Jeelakarra–Bellam</span></h2>
+            <p class="count-sub" lang="en">unites {inv.groom.latin} &amp; {inv.bride.latin}</p>
           </header>
           <div class="countdown" data-reveal style="--d:.15s" data-target={inv.muhurtham.startISO} role="timer" aria-label="Time left until the wedding muhurtham" lang="en">
             <div class="tile"><span class="num" data-u="d">--</span><span class="unit">Days</span></div>
@@ -330,7 +330,7 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.te} ♥ ${inv.
       </section>
 
       <!-- ============ FOOTER ============ -->
-      <footer class="foot tex" aria-labelledby="closing-title">
+      <footer class="foot tex" aria-labelledby="foot-names">
         <div class="marquee" aria-hidden="true">
           <div class="marquee__track">
             <span>{marquee.repeat(3)}</span><span>{marquee.repeat(3)}</span>
@@ -338,8 +338,7 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.te} ♥ ${inv.
         </div>
         <p class="outline-names" aria-hidden="true" lang="en">{inv.groom.latin} ♥ {inv.bride.latin}</p>
         <div class="wrap center foot__body">
-          <p class="closing" id="closing-title" data-reveal>{inv.closingWord}</p>
-          <p class="names__en names__en--foot" lang="en" data-reveal style="--d:.25s">{inv.groom.latin} <span class="weds">weds</span> {inv.bride.latin}</p>
+          <p class="names__en names__en--foot" id="foot-names" lang="en" data-reveal style="--d:.25s">{inv.groom.latin} <span class="weds">weds</span> {inv.bride.latin}</p>
         </div>
         <div class="foot__art">
           <Pic name="mandap" class="art-mandap" sizes="min(87vw, 560px)" />
