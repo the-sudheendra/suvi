@@ -728,3 +728,16 @@ html.samsung.velvet {
 .h2[lang="en"] { font-family: var(--f-num); text-transform: uppercase; letter-spacing: .1em; font-size: clamp(1.4rem, 6.4vw, 1.8rem); line-height: 1.5; }
 .outline-names[lang="en"] { font-family: var(--f-script); font-size: min(11vw, 4.6rem); }
 .intro__hash, .env__seal span { font-family: var(--f-elegant); font-style: italic; font-weight: 700; letter-spacing: .02em; }
+
+/* ---------- premium finish: antique gold foil on the hero title and names, slow light sweep ---------- */
+.title[lang="en"], .names__te[lang="en"] .nm {
+  background: linear-gradient(105deg, #6e1414 0%, #8a2222 30%, #b3862c 46%, #f3d98b 50%, #b3862c 54%, #8a2222 70%, #6e1414 100%);
+  background-size: 250% 100%; background-position: 100% 0;
+  -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+  animation: foil 7s ease-in-out 1.2s infinite;
+}
+.names__te[lang="en"] .nm { background-image: linear-gradient(105deg, #2c1a12 0%, #3b2418 30%, #b3862c 46%, #f3d98b 50%, #b3862c 54%, #3b2418 70%, #2c1a12 100%); }
+@keyframes foil { 0%, 35% { background-position: 100% 0; } 75%, 100% { background-position: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .title[lang="en"], .names__te[lang="en"] .nm { animation: none; background-position: 50% 0; } }
+.names__en--foot { font-size: clamp(1.45rem, 7vw, 2.1rem); font-family: var(--f-elegant); font-style: italic; font-weight: 600; letter-spacing: .01em; }
+.names__en--foot .weds { font-size: .55em; letter-spacing: .3em; text-transform: uppercase; font-style: normal; font-family: var(--f-num); color: var(--gold-500); padding-inline: .3em; }
