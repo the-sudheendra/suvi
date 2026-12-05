@@ -330,16 +330,13 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.te} ♥ ${inv.
       </section>
 
       <!-- ============ FOOTER ============ -->
-      <footer class="foot tex" aria-labelledby="foot-names">
+      <footer class="foot tex" aria-label="Sudheendra and Vidhathri">
         <div class="marquee" aria-hidden="true">
           <div class="marquee__track">
             <span>{marquee.repeat(3)}</span><span>{marquee.repeat(3)}</span>
           </div>
         </div>
         <p class="outline-names" aria-hidden="true" lang="en">{inv.groom.latin} ♥ {inv.bride.latin}</p>
-        <div class="wrap center foot__body">
-          <p class="names__en names__en--foot" id="foot-names" lang="en" data-reveal style="--d:.25s">{inv.groom.latin} <span class="weds">weds</span> {inv.bride.latin}</p>
-        </div>
         <div class="foot__art">
           <Pic name="mandap" class="art-mandap" sizes="min(87vw, 560px)" />
           <span class="halo halo--seated" aria-hidden="true"></span>
