@@ -305,10 +305,6 @@ a { color: inherit; }
 
 /* ---------- footer ---------- */
 .foot { position: relative; padding-top: 24px; background: url('/art/texture-720.webp') center / cover; overflow: hidden; }
-.marquee { overflow: hidden; border-block: 1px solid #8d5c1566; background: url('/art/paper-ivory.webp') center / 480px; padding: 10px 0; }
-.marquee__track { display: flex; width: max-content; animation: marquee 40s linear infinite; }
-.marquee__track span { padding-right: 0; font-size: 14px; color: var(--gold-700); white-space: pre; }
-@keyframes marquee { to { transform: translateX(-50%); } }
 .outline-names { margin: 40px 0 0; padding-inline: 12px; text-align: center; white-space: nowrap; font-family: var(--f-display); font-size: min(11.5vw, 5rem); line-height: 1.4;
   color: transparent; -webkit-text-stroke: 1.2px rgba(154, 107, 31, .55); opacity: .8; }
 .foot__body { padding-top: 34px; }
@@ -321,7 +317,7 @@ a { color: inherit; }
   .foot__art { animation: rise-in linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
   @keyframes rise-in { from { opacity: .2; transform: translateY(60px) scale(.94); } }
 }
-.foot__line { padding: 14px 16px calc(16px + env(safe-area-inset-bottom)); text-align: center; font-size: 12.5px; color: var(--ink-muted); }
+.foot { padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
 
 /* ---------- scroll reveals (JS adds .js / .in) ---------- */
 .js [data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity .85s var(--ease) var(--d, 0s), transform .85s var(--ease) var(--d, 0s); }
@@ -584,7 +580,6 @@ html.velvet { background-color: #220505; color: #f6e8cc; scrollbar-color: #9a6b1
 }
 .velvet .event--main { box-shadow: 0 0 0 1px #d9b36a80, 0 22px 44px -18px #000000cc; outline-color: #d9b36a80; }
 .velvet .tile { background: linear-gradient(#461111, #2f0909); border-color: #d9b36a80; box-shadow: 0 0 0 3px #d9b36a1f, 0 18px 40px -18px #000000cc; }
-.velvet .marquee { background: #3a0b0b; border-block-color: #d9b36a4d; }
 .velvet .panchang div { background: #3a0b0b; border-color: #d9b36a4d; }
 .velvet .hairline { background: linear-gradient(90deg, transparent, #a87a2a 30%, #b98a2f 50%, #a87a2a 70%, transparent); }
 .velvet .map iframe { filter: brightness(.82) sepia(.3) saturate(.85); }
@@ -726,7 +721,8 @@ html.samsung.velvet {
 .title[lang="en"] { font-family: var(--f-elegant); font-style: italic; font-weight: 500; text-transform: none; letter-spacing: .01em; font-size: clamp(2.3rem, 11.2vw, 3.3rem); line-height: 1.2; padding-left: 0; }
 .names__te[lang="en"] { font-family: var(--f-elegant); font-style: italic; font-weight: 500; text-transform: none; letter-spacing: .01em; font-size: clamp(2rem, 9vw, 2.9rem); gap: .3em; }
 .h2[lang="en"] { font-family: var(--f-num); text-transform: uppercase; letter-spacing: .1em; font-size: clamp(1.4rem, 6.4vw, 1.8rem); line-height: 1.5; }
-.outline-names[lang="en"] { font-family: var(--f-script); font-size: min(11vw, 4.6rem); }
+.outline-names[lang="en"] { display: flex; flex-direction: column; align-items: center; margin-top: 56px; font-family: var(--f-script); font-size: clamp(3.4rem, 18vw, 6rem); line-height: 1.05; }
+.outline-names[lang="en"] .heart { width: .38em; height: .38em; margin: .1em 0 .06em; color: var(--gold-500); transform: none; -webkit-text-stroke: 0; opacity: 1; }
 .intro__hash, .env__seal span { font-family: var(--f-elegant); font-style: italic; font-weight: 700; letter-spacing: .02em; }
 
 .names__en--foot { font-size: clamp(1.45rem, 7vw, 2.1rem); font-family: var(--f-elegant); font-style: italic; font-weight: 600; letter-spacing: .01em; }
