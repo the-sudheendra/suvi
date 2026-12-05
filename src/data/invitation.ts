@@ -9,6 +9,7 @@ export const invitation = {
   benediction: ['శ్రీరస్తు', 'శుభమస్తు', 'అవిఘ్నమస్తు'],
 
   groom: {
+    te: 'సుధీంద్ర',
     latin: 'Sudheendra',
     role: 'The Groom',
     prefix: 'Chi.',
@@ -17,6 +18,7 @@ export const invitation = {
     relation: 'Eldest son of',
   },
   bride: {
+    te: 'విధాత్రి',
     latin: 'Vidhathri',
     role: 'The Bride',
     prefix: 'Chi. La. Sow.',
