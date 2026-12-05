@@ -728,3 +728,8 @@ html.samsung.velvet {
 .names__en--foot { font-size: clamp(1.45rem, 7vw, 2.1rem); font-family: var(--f-elegant); font-style: italic; font-weight: 600; letter-spacing: .01em; }
 .names__en--foot .weds { font-size: .55em; letter-spacing: .3em; text-transform: uppercase; font-style: normal; font-family: var(--f-num); color: var(--gold-500); padding-inline: .3em; }
 .h2--count[lang="en"] { font-size: clamp(1.2rem, 5.4vw, 1.7rem); }
+/* opening screen: calm solid gold in every theme (same as the dark theme), no fast gradient sweep */
+.intro__hash, .intro__name b, .env__seal span {
+  background: none; -webkit-background-clip: border-box; background-clip: border-box;
+  color: #f3d38a; -webkit-text-fill-color: #f3d38a;
+}
