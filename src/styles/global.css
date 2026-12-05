@@ -3,6 +3,7 @@
 @font-face { font-family: 'Krushna'; src: url('/fonts/sree-krushnadevaraya.ttf'); font-display: block; }
 @font-face { font-family: 'Tiro'; src: url('/fonts/tiro-telugu.ttf'); font-display: swap; }
 @font-face { font-family: 'Vibes'; src: url('/fonts/great-vibes.ttf'); font-display: block; }
+@font-face { font-family: 'Cormorant'; src: url('/fonts/cormorant-italic.ttf'); font-style: italic; font-weight: 300 700; font-display: block; }
 @font-face { font-family: 'Marcellus'; src: url('/fonts/marcellus.ttf'); font-display: swap; }
 
 :root {
@@ -25,6 +26,7 @@
   --f-display: 'Krushna', 'Tiro', 'Noto Serif Telugu', serif;
   --f-body: 'Tiro', 'Noto Serif Telugu', 'Kohinoor Telugu', serif;
   --f-script: 'Vibes', cursive;
+  --f-elegant: 'Cormorant', 'Vibes', serif;
   --f-num: 'Marcellus', 'Tiro', serif;
   --garland-w: 135vw; /* rendered width of the reference garland */
   /* Forced-dark features (Chrome "darken websites", Samsung Internet dark mode,
@@ -721,7 +723,8 @@ html.samsung.velvet {
 }
 
 /* ---------- English headings: Latin fonts instead of the Telugu display face ---------- */
-.title[lang="en"] { font-family: var(--f-num); text-transform: uppercase; letter-spacing: .14em; font-size: clamp(1.05rem, 5.2vw, 1.7rem); line-height: 1.5; padding-left: .14em; }
-.names__te[lang="en"] { font-family: var(--f-num); text-transform: uppercase; letter-spacing: .12em; font-size: clamp(1rem, 4.9vw, 1.8rem); gap: .5em; }
+.title[lang="en"] { font-family: var(--f-elegant); font-style: italic; font-weight: 600; text-transform: none; letter-spacing: .01em; font-size: clamp(2.3rem, 11.2vw, 3.3rem); line-height: 1.2; padding-left: 0; }
+.names__te[lang="en"] { font-family: var(--f-elegant); font-style: italic; font-weight: 600; text-transform: none; letter-spacing: .01em; font-size: clamp(2rem, 9vw, 2.9rem); gap: .3em; }
 .h2[lang="en"] { font-family: var(--f-num); text-transform: uppercase; letter-spacing: .1em; font-size: clamp(1.4rem, 6.4vw, 1.8rem); line-height: 1.5; }
 .outline-names[lang="en"] { font-family: var(--f-script); font-size: min(11vw, 4.6rem); }
+.intro__hash, .env__seal span { font-family: var(--f-elegant); font-style: italic; font-weight: 700; letter-spacing: .02em; }
