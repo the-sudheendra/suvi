@@ -1,15 +1,14 @@
 // All invitation content lives here. Edit this file to change any text on the page.
-// Section headers are Telugu; section content is English.
+// Sacred text (invocation, benediction, ashirvachanam sloka, closing blessing) stays in Telugu; everything else is English.
 // Times are IST (+05:30). The ISO strings drive the countdown and calendar files.
 
 export const invitation = {
   // hero (Telugu)
   invocation: 'శ్రీ లక్ష్మీ నరసింహ ప్రసన్న',
-  title: 'వివాహ ఆహ్వానము',
+  title: 'Wedding Invitation',
   benediction: ['శ్రీరస్తు', 'శుభమస్తు', 'అవిఘ్నమస్తు'],
 
   groom: {
-    short: 'సుధీంద్ర',
     latin: 'Sudheendra',
     role: 'The Groom',
     prefix: 'Chi.',
@@ -18,7 +17,6 @@ export const invitation = {
     relation: 'Eldest son of',
   },
   bride: {
-    short: 'విధాత్రి',
     latin: 'Vidhathri',
     role: 'The Bride',
     prefix: 'Chi. La. Sow.',
@@ -58,7 +56,7 @@ export const invitation = {
   },
 
   venue: {
-    heading: 'కళ్యాణ వేదిక',
+    heading: 'The Wedding Venue',
     name: 'Keerthi Gardens Function Palace',
     address: 'Near Sri Bhadrakali Temple, Warangal',
     // Used for Google Maps search/directions. Replace with "lat,lng" once the exact pin is known.
