@@ -28,7 +28,6 @@ const iv = inv.invitationText;
 // '31 December 2026' → { day: '31', month: 'December', year: '2026' }
 const [dDay, dMonth, dYear] = inv.muhurtham.date.split(' ');
 const dateParts = { day: dDay, month: dMonth, year: dYear };
-const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.te} ♥ ${inv.bride.te} ✦ ${inv.muhurtham.dateShort} ✦ `;
 ---
 <!doctype html>
 <html lang="te">
@@ -331,19 +330,13 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.te} ♥ ${inv.
 
       <!-- ============ FOOTER ============ -->
       <footer class="foot tex" aria-label="Sudheendra and Vidhathri">
-        <div class="marquee" aria-hidden="true">
-          <div class="marquee__track">
-            <span>{marquee.repeat(3)}</span><span>{marquee.repeat(3)}</span>
-          </div>
-        </div>
-        <p class="outline-names" aria-hidden="true" lang="en">{inv.groom.latin} ♥ {inv.bride.latin}</p>
+        <p class="outline-names" aria-hidden="true" lang="en"><span>{inv.groom.latin}</span><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="currentColor"/></svg><span>{inv.bride.latin}</span></p>
         <div class="foot__art">
           <Pic name="mandap" class="art-mandap" sizes="min(87vw, 560px)" />
           <span class="halo halo--seated" aria-hidden="true"></span>
           <Glints />
           <Pic name="couple2" class="art-couple art-couple--seated float" sizes="min(55vw, 360px)" alt={`${inv.groom.latin} and ${inv.bride.latin}`} crisp />
         </div>
-        <p class="foot__line" lang="en">{inv.groom.latin} ♥ {inv.bride.latin} · {inv.muhurtham.dateShort}</p>
       </footer>
     </main>
 
