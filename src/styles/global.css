@@ -152,7 +152,7 @@ a { color: inherit; }
 .title { margin-top: 14px; font-family: var(--f-display); font-weight: 400; font-size: clamp(2.6rem, 12.5vw, 3.3rem); line-height: 1.3; color: var(--maroon-700); }
 .names { margin-top: 14px; }
 .names__te { display: flex; align-items: center; justify-content: center; gap: .35em; font-family: var(--f-display); font-size: clamp(1.9rem, 9vw, 3rem); line-height: 1.3; color: var(--ink); }
-.heart { font-family: var(--f-num); font-size: .5em; color: var(--gold-500); transform: translateY(.18em); }
+.heart { flex: none; width: .5em; height: .5em; color: var(--gold-500); transform: translateY(.06em); }
 .names__en { font-family: var(--f-script); font-size: clamp(1.9rem, 8.5vw, 2.8rem); line-height: 1.2; color: var(--gold-700); }
 .hero__art { position: relative; width: 87%; margin: 22px auto 0; }
 .art-mandap { display: block; width: 100%; height: auto; user-select: none; pointer-events: none; }

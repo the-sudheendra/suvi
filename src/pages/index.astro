@@ -108,7 +108,7 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.te} ♥ ${inv.
             <div class="deities"><Pic name="shiva-family" class="deity" sizes="84px" eager /><Pic name="venkateswara" class="deity deity--center" sizes="80px" eager /><Pic name="narasimha" class="deity" sizes="60px" eager /></div>
             <p class="benediction">{inv.benediction.map((w, i) => <>{i > 0 && <span class="diamond">♦</span>}{w}</>)}</p>
             <div><h2 class="title" lang="en">{inv.title}</h2></div>
-            <div class="names"><p class="names__te" lang="en"><span>{inv.groom.latin}</span><span class="heart">❤</span><span>{inv.bride.latin}</span></p></div>
+            <div class="names"><p class="names__te" lang="en"><span>{inv.groom.latin}</span><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="currentColor"/></svg><span>{inv.bride.latin}</span></p></div>
             <div class="hero__art">
               <Pic name="mandap" class="art-mandap" sizes="min(76vw, 400px)" eager />
               <Pic name="couple" class="art-couple" sizes="min(41vw, 215px)" eager crisp />
@@ -145,7 +145,7 @@ const marquee = `${inv.benediction.join(' ✦ ')} ✦ ${inv.groom.te} ♥ ${inv.
           </div>
           <div class="names enter pop" style="--d:.35s">
             <p class="names__te" lang="en">
-              <span>{inv.groom.latin}</span><span class="heart">❤</span><span>{inv.bride.latin}</span>
+              <span>{inv.groom.latin}</span><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="currentColor"/></svg><span>{inv.bride.latin}</span>
             </p>
           </div>
           <div class="hero__art enter rise" style="--d:.45s">
