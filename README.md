@@ -11,6 +11,7 @@ A single-page Telugu wedding invitation. It's a static Astro site built for an i
 | `npm run preview` | Serve `dist/` locally |
 | `npm run verify:fonts` | Checks that the subset fonts render pixel-identically to the full fonts in Chromium (HarfBuzz) and WebKit (CoreText, as on iPhone). Run after every content change. |
 | `npm run art` | Re-encodes the artwork in `assets/` into AVIF/WebP sizes in `public/art/` and updates `src/data/art.json` |
+| `npm run og` | Re-renders the link-preview card `public/og-card.jpg` from `invitation.ts` and the artwork |
 | `ART_ONLY=couple,couple2 npm run art` | Same, for just those images (everything else stays byte-identical) |
 
 ## Editing content
@@ -29,7 +30,7 @@ To replace any piece, put the new file in `assets/` under the same name and run 
 
 - `assets/illustrations/suvi_pic.png` is the couple illustration. Its fake checkerboard background is converted to real transparency automatically by `npm run art`.
 - `public/audio/wedding-song.m4a` is the background song (AAC, loops). It plays after the guest's first tap, or via the ♪ button, and isn't downloaded before then.
-- `public/og.jpg` is the WhatsApp/Facebook preview image, 1200×630.
+- `public/og-card.jpg` is the WhatsApp/Facebook/X preview image, 1200×630 (`npm run og`).
 
 ## The cinematic layer
 
@@ -54,11 +55,11 @@ Added on top of the original design, each piece only where it improves on a simp
 
 The site is static and deploys to GitHub Pages on every push to `main` (`.github/workflows/deploy.yml`); `dist/` also works on any static host.
 
-Set the public URL at build time so link previews work:
+Link previews use the absolute `SHARE_URL` in `src/data/invitation.ts`; change it there if the site moves.
 
-```
-SITE_URL=https://your-domain.example npm run build
-```
+## Personalised links
+
+`?guest=Name` (or `?g=Name`) shows "Warmly inviting Name" in the opening section. The preview card is the same for every guest.
 
 ## Performance
 

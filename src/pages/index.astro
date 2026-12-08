@@ -11,6 +11,7 @@ import { url } from '../lib-url';
 import { HI_DPR, LO_DPR, capSizes } from '../lib-img';
 import {
   invitation as inv,
+  SHARE_URL,
   events,
   googleCalendarUrl,
   directionsUrl,
@@ -19,9 +20,10 @@ import {
 
 const main = events[0];
 const title = `${inv.groom.latin} ♥ ${inv.bride.latin} — ${inv.title}`;
-const description = `${inv.groom.latin} & ${inv.bride.latin} · ${inv.muhurtham.weekday}, ${inv.muhurtham.date} · ${inv.muhurtham.time} · ${inv.venue.name}, Warangal`;
-// ?v= changes whenever the preview image changes, so WhatsApp/Facebook fetch the new one
-const ogImage = (Astro.site ? new URL(url('/og.jpg'), Astro.site).href : url('/og.jpg')) + '?v=2';
+const description = `You're warmly invited! ${inv.muhurtham.weekday}, ${inv.muhurtham.date}, ${inv.muhurtham.time} · ${inv.venue.name}, Warangal`;
+// Link previews need absolute URLs in the static HTML. Rename the file if the card changes after
+// sharing has started: WhatsApp and Facebook cache the preview by URL.
+const ogImage = `${SHARE_URL}og-card.jpg`;
 const garlandSet = art.garland.widths.map((w) => `${url(`/art/garland-${w}.avif`)} ${w}w`).join(', ');
 const garlandSizes = '(min-width: 640px) 100vw, 135vw';
 const iv = inv.invitationText;
@@ -40,14 +42,18 @@ const dateParts = { day: dDay, month: dMonth, year: dYear };
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content={SHARE_URL} />
     <meta property="og:locale" content="te_IN" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    {Astro.site && <meta property="og:url" content={new URL(url('/'), Astro.site).href} />}
+    <meta property="og:image:type" content="image/jpeg" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
     <link rel="icon" href={url('/favicon.ico')} sizes="any" />
     <!-- same candidate as the <picture> picks: 3x phones get the 2x file (lib-img.ts) -->
     <link rel="preload" as="image" type="image/avif" imagesrcset={garlandSet} imagesizes={garlandSizes} media={LO_DPR} fetchpriority="high" />
@@ -108,6 +114,7 @@ const dateParts = { day: dDay, month: dMonth, year: dYear };
             <p class="benediction">{inv.benediction.map((w, i) => <>{i > 0 && <span class="diamond">♦</span>}{w}</>)}</p>
             <div><h2 class="title" lang="en">{inv.title}</h2></div>
             <div class="names"><p class="names__te" lang="en"><span>{inv.groom.latin}</span><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="currentColor"/></svg><span>{inv.bride.latin}</span></p></div>
+            <p class="guest" lang="en" hidden><span class="guest__lead">Warmly inviting</span><span class="guest__name"></span></p>
             <div class="hero__art">
               <Pic name="mandap" class="art-mandap" sizes="min(76vw, 400px)" eager />
               <Pic name="couple" class="art-couple" sizes="min(41vw, 215px)" eager crisp />
@@ -147,6 +154,7 @@ const dateParts = { day: dDay, month: dMonth, year: dYear };
               <span>{inv.groom.latin}</span><svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="currentColor"/></svg><span>{inv.bride.latin}</span>
             </p>
           </div>
+          <p class="guest enter fade" lang="en" style="--d:.4s" hidden><span class="guest__lead">Warmly inviting</span><span class="guest__name"></span></p>
           <div class="hero__art enter rise" style="--d:.45s">
             <Pic name="mandap" class="art-mandap" sizes="min(76vw, 400px)" eager />
             <span class="halo" aria-hidden="true"></span>
@@ -339,6 +347,22 @@ const dateParts = { day: dDay, month: dMonth, year: dYear };
         </div>
       </footer>
     </main>
+
+    <!-- personalised links: ?guest=Name (or ?g=Name). Runs before the intro measures the hero. -->
+    <script is:inline>
+      (() => {
+        const params = new URLSearchParams(location.search); // decodes both + and %20
+        // control and direction-override characters become spaces; cap at 80 without splitting a character
+        const clean = (v) => Array.from((v || '').replace(/[\p{Cc}\u202A-\u202E\u2066-\u2069]/gu, ' ').replace(/\s+/g, ' ').trim()).slice(0, 80).join('').trim();
+        const guest = clean(params.get('guest')) || clean(params.get('g'));
+        if (!guest) return;
+        document.querySelectorAll('.guest').forEach((el) => {
+          el.querySelector('.guest__name').textContent = guest; // text only, never HTML
+          el.hidden = false;
+        });
+        document.title = `${guest}, you're invited · ${document.title}`;
+      })();
+    </script>
 
     <!-- background music -->
     <!-- background music: the wedding-card tune, on a loop -->

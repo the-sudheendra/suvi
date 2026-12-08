@@ -38,11 +38,14 @@ const runs = new Set();
 for (const f of htmlFiles) textRuns(await fs.readFile(f, 'utf8')).forEach((r) => runs.add(r));
 
 const ttfs = (await fs.readdir(fontDir)).filter((f) => f.endsWith('.ttf'));
+// Guest names (?guest=) are only known in the browser, so the font that draws them
+// keeps all of Latin-1, not just the letters already on the page.
+const anyName = Array.from({ length: 224 }, (_, i) => String.fromCharCode(i + 32)).filter((c) => !/\p{Cc}/u.test(c)).concat('’', '‘', '–', '—');
 const map = {};
 let total = 0;
 for (const f of ttfs) {
   const src = await fs.readFile(path.join(fontDir, f));
-  const { gids, units } = glyphsFor(src, [...runs]);
+  const { gids, units } = glyphsFor(src, f === 'cormorant-italic.ttf' ? [...runs, ...anyName] : [...runs]);
   for (const g of await closureGlyphs(src, units)) gids.add(g); // Indic shaper probe glyphs
   const woff2 = await subsetByGlyphs(src, gids, units);
   const hash = crypto.createHash('sha256').update(woff2).digest('hex').slice(0, 10);

@@ -3,3 +3,5 @@ dist/
 .astro/
 .DS_Store
 assets/illustrations/*.cutout.png
+# private: guest names and phone numbers, never commit
+local-tools/

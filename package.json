@@ -9,6 +9,7 @@
     "preview": "astro preview",
     "verify:fonts": "node scripts/verify-fonts.mjs",
     "art": "node scripts/optimize-art.mjs",
+    "og": "node scripts/og-card.mjs",
     "test:music": "node scripts/test-music.mjs",
     "measure": "node scripts/measure-load.mjs"
   },

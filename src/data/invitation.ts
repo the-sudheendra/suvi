@@ -2,6 +2,9 @@
 // Sacred text (invocation, benediction, ashirvachanam sloka) stays in Telugu; everything else is English.
 // Times are IST (+05:30). The ISO strings drive the countdown and calendar files.
 
+// Public address of the invitation, used for link previews (and by the private sender tool).
+export const SHARE_URL = 'https://the-sudheendra.github.io/suvi/';
+
 export const invitation = {
   // hero (Telugu)
   invocation: 'శ్రీ లక్ష్మీ నరసింహ ప్రసన్న',
